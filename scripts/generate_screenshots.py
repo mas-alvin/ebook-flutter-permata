@@ -72,7 +72,7 @@ Future<void> _pumpAndSave(
   WidgetTester tester,
   Widget child,
   String outFile, {
-  Size size = const Size(360, 480),
+  Size size = const Size(320, 540),
 }) async {
   debugDisableShadows = false;
   tester.view.physicalSize = Size(size.width * 2, size.height * 2);
@@ -163,7 +163,7 @@ void main() {
         ),
       ),
       'raw/ss_05_halo_flutter.png',
-      size: const Size(360, 400),
+      size: const Size(320, 540),
     );
   });
 
@@ -190,14 +190,14 @@ void main() {
         ),
       ),
       'raw/ss_06_scaffold_dasar.png',
-      size: const Size(360, 320),
+      size: const Size(320, 540),
     );
   });
 
   testWidgets('06_kartu_sapaan', (tester) async {
     Widget kartuSapaan(String nama, String peran) {
       return Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         child: ListTile(
           leading: CircleAvatar(
             backgroundColor: const Color(0xFF02569B),
@@ -213,17 +213,21 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Daftar Anggota')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Daftar Anggota'),
+        ),
         body: Column(
           children: [
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             kartuSapaan('Rina Putri', 'Mahasiswa Informatika'),
             kartuSapaan('Budi Santoso', 'Pemula Belajar Flutter'),
           ],
         ),
       ),
       'raw/ss_06_kartu_sapaan.png',
-      size: const Size(360, 260),
+      size: const Size(320, 540),
     );
   });
 
@@ -231,6 +235,11 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Kotak Container'),
+        ),
         body: Center(
           child: Container(
             margin: const EdgeInsets.all(20),
@@ -259,7 +268,7 @@ void main() {
         ),
       ),
       'raw/ss_07_container_box.png',
-      size: const Size(360, 200),
+      size: const Size(320, 540),
     );
   });
 
@@ -278,26 +287,35 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Menu Row & Column')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Menu Row & Column'),
+        ),
         body: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  tombolMenu(Icons.home, 'Beranda'),
-                  tombolMenu(Icons.menu_book, 'Materi'),
-                  tombolMenu(Icons.person, 'Profil'),
-                ],
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      tombolMenu(Icons.home, 'Beranda'),
+                      tombolMenu(Icons.menu_book, 'Materi'),
+                      tombolMenu(Icons.person, 'Profil'),
+                    ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
       'raw/ss_07_row_column.png',
-      size: const Size(360, 210),
+      size: const Size(320, 540),
     );
   });
 
@@ -305,12 +323,17 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Lapis Stack & Positioned'),
+        ),
         body: Center(
           child: Stack(
             children: [
               Container(
-                width: 280,
-                height: 130,
+                width: 270,
+                height: 135,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: const Color(0xFF02569B),
@@ -349,7 +372,7 @@ void main() {
         ),
       ),
       'raw/ss_07_stack_badge.png',
-      size: const Size(360, 190),
+      size: const Size(320, 540),
     );
   });
 
@@ -357,40 +380,46 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Jenis Tombol Flutter')),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ElevatedButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.save),
-                    label: const Text('Simpan Data'),
-                  ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.edit),
-                    label: const Text('Edit Profil'),
-                  ),
-                  const SizedBox(height: 6),
-                  TextButton(
-                    onPressed: () {},
-                    child: const Text('Lewati Langkah Ini'),
-                  ),
-                ],
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Jenis Tombol Flutter'),
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.save),
+                      label: const Text('Simpan Data'),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: () {},
+                      icon: const Icon(Icons.edit),
+                      label: const Text('Edit Profil'),
+                    ),
+                    const SizedBox(height: 6),
+                    TextButton(
+                      onPressed: () {},
+                      child: const Text('Lewati Langkah Ini'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
       'raw/ss_08_buttons_card.png',
-      size: const Size(360, 310),
+      size: const Size(320, 540),
     );
   });
 
@@ -398,6 +427,11 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Kartu Identitas'),
+        ),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -409,15 +443,15 @@ void main() {
                 side: const BorderSide(color: Color(0xFFCBD5E1)),
               ),
               child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                 child: Row(
                   children: [
                     CircleAvatar(
-                      radius: 24,
+                      radius: 22,
                       backgroundColor: Color(0xFFE0F2FE),
                       child: Icon(Icons.person, color: Color(0xFF02569B)),
                     ),
-                    SizedBox(width: 14),
+                    SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -438,7 +472,7 @@ void main() {
         ),
       ),
       'raw/ss_08_kartu_magang.png',
-      size: const Size(360, 140),
+      size: const Size(320, 540),
     );
   });
 
@@ -447,7 +481,11 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Anggota Kelas Flutter')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Anggota Kelas Flutter'),
+        ),
         body: ListView.separated(
           padding: const EdgeInsets.symmetric(vertical: 8),
           itemCount: anggota.length,
@@ -463,7 +501,7 @@ void main() {
         ),
       ),
       'raw/ss_09_listview_kontak.png',
-      size: const Size(360, 320),
+      size: const Size(320, 540),
     );
   });
 
@@ -477,14 +515,18 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Modul Belajar')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Modul Belajar'),
+        ),
         body: GridView.builder(
           padding: const EdgeInsets.all(14),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
-            childAspectRatio: 1.4,
+            childAspectRatio: 1.25,
           ),
           itemCount: modul.length,
           itemBuilder: (context, i) {
@@ -502,7 +544,7 @@ void main() {
         ),
       ),
       'raw/ss_09_gridview_katalog.png',
-      size: const Size(360, 310),
+      size: const Size(320, 540),
     );
   });
 
@@ -511,8 +553,13 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Daftar Tugas Harian')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Daftar Tugas Harian'),
+        ),
         body: ListView.builder(
+          padding: const EdgeInsets.symmetric(vertical: 8),
           itemCount: tugas.length,
           itemBuilder: (context, index) {
             return ListTile(
@@ -523,11 +570,13 @@ void main() {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {},
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
           child: const Icon(Icons.add),
         ),
       ),
       'raw/ss_12_todo_app.png',
-      size: const Size(360, 290),
+      size: const Size(320, 540),
     );
   });
 
@@ -536,7 +585,11 @@ void main() {
     await _pumpAndSave(
       tester,
       Scaffold(
-        appBar: AppBar(title: const Text('Formulir Pendaftaran')),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF02569B),
+          foregroundColor: Colors.white,
+          title: const Text('Formulir Pendaftaran'),
+        ),
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Form(
@@ -573,7 +626,7 @@ void main() {
         ),
       ),
       'raw/ss_13_form_validasi.png',
-      size: const Size(360, 315),
+      size: const Size(320, 540),
     );
     await tester.tap(find.text('Daftar Sekarang'));
     await tester.pumpAndSettle();
@@ -612,7 +665,12 @@ void main() {
                   children: [
                     Icon(Icons.menu_book, color: Color(0xFF02569B)),
                     SizedBox(width: 8),
-                    Text('3 Catatan Belajar Tersimpan', style: TextStyle(fontWeight: FontWeight.bold)),
+                    Expanded(
+                      child: Text(
+                        '3 Catatan Tersimpan',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -640,7 +698,7 @@ void main() {
         ),
       ),
       'raw/ss_16_proyek_akhir.png',
-      size: const Size(360, 445),
+      size: const Size(320, 540),
     );
   });
 }
@@ -648,64 +706,202 @@ void main() {
 
 
 def frame_mobile_png(raw_png_path: str, out_png_path: str):
-    """Wrap raw Flutter rendered widget PNG in a crisp, clean light smartphone bezel."""
-    img = Image.open(raw_png_path).convert("RGBA")
-    scale_w = 540
-    ratio = scale_w / img.width
-    content_h = int(round(img.height * ratio))
-    img_resized = img.resize((scale_w, content_h), Image.Resampling.LANCZOS)
-
-    pad_x = 14
-    top_bezel = 34
-    bot_bezel = 20
-    canvas_w = scale_w + pad_x * 2
-    canvas_h = content_h + top_bezel + bot_bezel
-
-    canvas = Image.new("RGBA", (canvas_w, canvas_h), (255, 255, 255, 0))
-    draw = ImageDraw.Draw(canvas)
-
-    # Outer sleek light phone frame
-    draw.rounded_rectangle(
-        [1, 1, canvas_w - 2, canvas_h - 2],
-        radius=26,
-        fill=(248, 250, 252, 255),
-        outline=(148, 163, 184, 255),
-        width=2,
-    )
-    # Inner screen border
-    draw.rectangle(
-        [pad_x - 1, top_bezel - 1, pad_x + scale_w, top_bezel + content_h],
-        outline=(203, 213, 225, 255),
-        width=1,
-    )
-
-    # Minimal status bar (time + speaker notch + signal dots)
+    """Wrap raw Flutter 320x540 golden inside a sleek modern smartphone bezel rendered via Headless Chrome."""
+    # Exact target screen width 360px -> proportional height = 360 * 540 / 320 = 607.5 -> 608px
+    # Top status bar 28px + screen 608px + bottom gesture bar 20px = 656px inner screen
+    # Outer chassis 384px wide x 680px tall (+ side buttons & clean white canvas padding -> 420 x 720 at 2x = 840 x 1440)
+    html_doc = f"""<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  html, body {{
+    width: 420px;
+    height: 720px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Sans', 'Liberation Sans', sans-serif;
+    overflow: hidden;
+  }}
+  .phone-wrap {{
+    position: relative;
+    width: 386px;
+    height: 696px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }}
+  .btn-vol-up {{
+    position: absolute;
+    left: -3px;
+    top: 130px;
+    width: 4px;
+    height: 44px;
+    background: #475569;
+    border-radius: 3px 0 0 3px;
+  }}
+  .btn-vol-dn {{
+    position: absolute;
+    left: -3px;
+    top: 186px;
+    width: 4px;
+    height: 44px;
+    background: #475569;
+    border-radius: 3px 0 0 3px;
+  }}
+  .btn-power {{
+    position: absolute;
+    right: -3px;
+    top: 158px;
+    width: 4px;
+    height: 58px;
+    background: #475569;
+    border-radius: 0 3px 3px 0;
+  }}
+  .chassis {{
+    width: 380px;
+    height: 694px;
+    background: #1e293b;
+    border-radius: 44px;
+    padding: 10px;
+    border: 2px solid #475569;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+    display: flex;
+  }}
+  .screen {{
+    width: 100%;
+    height: 100%;
+    background: #f8fafc;
+    border-radius: 34px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #0f172a;
+  }}
+  .statusbar {{
+    height: 30px;
+    background: #014377;
+    color: #ffffff;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }}
+  .notch {{
+    width: 72px;
+    height: 16px;
+    background: #0f172a;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 7px;
+  }}
+  .cam-lens {{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1e3a8a;
+    border: 1px solid #38bdf8;
+  }}
+  .sb-icons {{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }}
+  .app-viewport {{
+    width: 358px;
+    height: 604px;
+    background: #f8fafc;
+    overflow: hidden;
+    flex-shrink: 0;
+  }}
+  .app-viewport img {{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }}
+  .nav-home-bar {{
+    height: 38px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-top: 1px solid #e2e8f0;
+  }}
+  .nav-pill {{
+    width: 108px;
+    height: 4.5px;
+    border-radius: 3px;
+    background: #64748b;
+  }}
+</style>
+</head>
+<body>
+  <div class="phone-wrap">
+    <div class="btn-vol-up"></div>
+    <div class="btn-vol-dn"></div>
+    <div class="btn-power"></div>
+    <div class="chassis">
+      <div class="screen">
+        <div class="statusbar">
+          <span>09:41</span>
+          <div class="notch"><div class="cam-lens"></div></div>
+          <div class="sb-icons">
+            <svg width="13" height="10" viewBox="0 0 14 10" fill="none">
+              <rect x="0" y="7" width="2.5" height="3" rx="0.6" fill="#fff"/>
+              <rect x="3.8" y="5" width="2.5" height="5" rx="0.6" fill="#fff"/>
+              <rect x="7.6" y="2.5" width="2.5" height="7.5" rx="0.6" fill="#fff"/>
+              <rect x="11.4" y="0" width="2.5" height="10" rx="0.6" fill="#fff"/>
+            </svg>
+            <svg width="20" height="11" viewBox="0 0 22 12" fill="none">
+              <rect x="0.8" y="1.2" width="18" height="9.6" rx="2.4" stroke="#fff" stroke-width="1.3"/>
+              <rect x="2.6" y="3" width="13" height="6" rx="1" fill="#4ade80"/>
+              <rect x="19.6" y="4" width="1.8" height="4" rx="0.6" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+        <div class="app-viewport">
+          <img src="file://{raw_png_path}" alt="Flutter App">
+        </div>
+        <div class="nav-home-bar">
+          <div class="nav-pill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>"""
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tmp:
+        tmp.write(html_doc)
+        tmp_path = tmp.name
     try:
-        font = ImageFont.truetype(
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 12
+        subprocess.run(
+            [
+                CHROME,
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                "--force-device-scale-factor=2",
+                "--window-size=420,720",
+                f"--screenshot={out_png_path}",
+                f"file://{tmp_path}",
+            ],
+            check=True,
+            capture_output=True,
         )
-    except Exception:
-        font = ImageFont.load_default()
-    draw.text((pad_x + 8, 11), "09:41", fill=(51, 65, 85, 255), font=font)
-    # Speaker pill
-    draw.rounded_rectangle(
-        [canvas_w // 2 - 28, 12, canvas_w // 2 + 28, 20],
-        radius=4,
-        fill=(203, 213, 225, 255),
-    )
-    # Tiny WiFi/battery indicator
-    bx = canvas_w - pad_x - 26
-    draw.rounded_rectangle([bx, 12, bx + 20, 22], radius=2, outline=(71, 85, 105, 255), width=1)
-    draw.rectangle([bx + 2, 14, bx + 15, 20], fill=(16, 185, 129, 255))
-
-    canvas.paste(img_resized, (pad_x, top_bezel), img_resized)
-    # Bottom gesture home pill
-    draw.rounded_rectangle(
-        [canvas_w // 2 - 36, canvas_h - 12, canvas_w // 2 + 36, canvas_h - 8],
-        radius=2,
-        fill=(148, 163, 184, 255),
-    )
-    canvas.convert("RGB").save(out_png_path, quality=95)
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
 
 
 def generate_real_flutter_screenshots():

@@ -54,6 +54,17 @@ def build_bab_12_to_end() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_12_todo_app.png", "Screenshot: Tampilan nyata HalamanDaftarTugas dirender oleh Flutter 3.50.1."))
+    parts.append(table_box(
+        ["Istilah State &amp; Interaksi", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Dua Class StatefulWidget</b>", "Pasangan class publik pembungkus luar plus class privat pengelola memori data di dalamnya (awalan <code>_</code> menandai sifat privat file).", "<code>class HalamanDaftarTugas extends StatefulWidget</code> berpasangan dengan <code>class _HalamanDaftarTugasState extends State&lt;HalamanDaftarTugas&gt;</code>."],
+            ["<b><code>createState()</code></b>", "Jembatan penghubung agar Widget publik memanggil class State penyimpan datanya.", "<code>State&lt;HalamanDaftarTugas&gt; createState() =&gt; _HalamanDaftarTugasState();</code>."],
+            ["<b>Variabel State (<code>_tugas</code>)</b>", "Daftar data hidup yang nilainya boleh berubah sewaktu pengguna menekan tombol.", "<code>final List&lt;String&gt; _tugas = ['Setup Flutter SDK', ...];</code>."],
+            ["<b><code>setState(() { ... })</code></b>", "Bel laporan wajib agar Flutter langsung memanggil ulang <code>build()</code> melukis layar terbaru sesudah data diubah.", "<code>setState(() { _tugas.add(...); });</code> di dalam fungsi <code>_tambahTugasBaru</code>."],
+            ["<b><code>initState()</code> &amp; <code>dispose()</code></b>", "<code>initState</code> jalan sekali saat halaman baru dibuka; <code>dispose</code> jalan saat halaman ditutup guna membersihkan memori.", "Dipakai di dalam class <code>_...State</code> bila memasang pengamat seperti <code>TextEditingController</code>."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(ringkasan_bab(12, [
         "Gunakan <code>StatefulWidget</code> ketika layar atau komponen harus memperbarui tampilan setelah menerima ketukan atau data baru.",
@@ -79,6 +90,10 @@ def build_bab_12_to_end() -> str:
     parts.append(def_alinea([
         "Berbeda dengan HTML yang membaca input memakai atribut <code>name</code> saat tombol kirim ditekan, di Flutter kita memasang seorang pengamat khusus bernama <code>TextEditingController</code> ke dalam kotak ketik <code>TextField</code> supaya nilai tulisan di dalamnya bisa dibaca lewat <code>controller.text</code> kapan saja—dan jangan lupa membersihkan controller tersebut di dalam <code>dispose()</code> bila halaman selesai dipakai.",
     ]))
+    parts.append(code_box(
+        "Dart: Menangkap ketikan kotak TextField menggunakan TextEditingController",
+        '// 1. Pasang pengamat di dalam class State:\nfinal _namaController = TextEditingController();\n\n@override\nvoid dispose() {\n  _namaController.dispose(); // Wajib bersih-bersih agar RAM tidak bocor\n  super.dispose();\n}\n\n// 2. Hubungkan controller ke TextField dan baca hasilnya lewat .text:\nTextField(\n  controller: _namaController,\n  decoration: const InputDecoration(labelText: \'Nama Panggilan\', border: OutlineInputBorder()),\n)\n// Cara membaca ketikannya saat tombol disimpan:\n// String isiNama = _namaController.text;'
+    ))
 
     parts.append(sec("sec-13-2", "13.2 Mengamankan Isian Memakai TextFormField, Form, &amp; Validasi"))
     parts.append(def_alinea([
@@ -92,11 +107,25 @@ def build_bab_12_to_end() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_13_form_validasi.png", "Screenshot: Validasi Form Flutter menampilkan bingkai merah dan pesan kesalahan persis di bawah Email tidak sah."))
+    parts.append(table_box(
+        ["Istilah Formulir Flutter", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b><code>GlobalKey&lt;FormState&gt;</code></b>", "Kunci pengontrol jarak jauh untuk menguji validasi semua kolom <code>Form</code> serentak.", "<code>final _formKey = GlobalKey&lt;FormState&gt;();</code> lalu dipasang pada <code>Form(key: _formKey, ...)</code>."],
+            ["<b><code>InputDecoration</code></b>", "Pembentuk bingkai kotak input, tulisan petunjuk <code>labelText</code>, serta ikon depan.", "<code>decoration: const InputDecoration(labelText: 'Alamat Email', border: OutlineInputBorder(), ...)</code>."],
+            ["<b><code>validator</code></b>", "Fungsi pemeriksa tiap ketikan: mengembalikan teks error jika salah, atau <code>null</code> bila sudah benar.", "<code>validator: (v) =&gt; (v == null || !v.contains('@')) ? 'Email wajib...' : null</code>."],
+            ["<b><code>_formKey.currentState!.validate()</code></b>", "Menjalankan seluruh pemeriksaan input sekaligus dan mengembalikan <code>true</code> apabila bebas error.", "Baris <code>if (_formKey.currentState!.validate()) { ... }</code> di dalam tombol."],
+        ],
+        ["25%", "35%", "40%"]
+    ))
 
     parts.append(sec("sec-13-3", "13.3 Menggunakan Checkbox, Switch, &amp; DropdownButton"))
     parts.append(def_alinea([
         "Tidak semua input cocok diketik bebas dengan keyboard karena rawan salah ketik; untuk persetujuan syarat gunakan kotak centang <code>Checkbox</code>, untuk sakelar nyala/mati seperti WiFi pakai <code>Switch</code>, dan untuk memilih satu opsi dari daftar tetap (semisal pilihan jurusan) pakai menu turun <code>DropdownButton&lt;String&gt;</code> yang diperbarui lewat <code>setState()</code>.",
     ]))
+    parts.append(code_box(
+        "Dart: Pola dasar Switch &amp; Checkbox memperbarui nilai lewat onChanged",
+        'bool _setuju = false;\n\nSwitchListTile(\n  title: const Text(\'Aktifkan Notifikasi Belajar\'),\n  value: _setuju,\n  onChanged: (nilaiBaru) {\n    setState(() => _setuju = nilaiBaru);\n  },\n)'
+    ))
 
     parts.append(ringkasan_bab(13, [
         "Gunakan <code>TextEditingController</code> (wajib dibersihkan di <code>dispose()</code>) untuk membaca atau mengubah isi teks secara langsung.",
@@ -139,6 +168,16 @@ def build_bab_12_to_end() -> str:
         "Pastikan di file <code>android/app/src/main/AndroidManifest.xml</code> tercantum izin internet: <code>&lt;uses-permission android:name=\"android.permission.INTERNET\"/&gt;</code> saat rilis Android.",
         allow_break=True
     ))
+    parts.append(table_box(
+        ["Istilah API &amp; Asinkron", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b><code>Future&lt;...&gt;</code> &amp; <code>async</code>/<code>await</code></b>", "<i>Future</i> adalah janji paket data yang belum datang seketika; <code>await</code> menungguinya tiba tanpa memacetkan layar.", "<code>Future&lt;Map&lt;String, dynamic&gt;&gt; ambilDataArtikel() async { final respon = await http.get(...); }</code>."],
+            ["<b><code>http.get</code> &amp; <code>statusCode == 200</code></b>", "Mengirim panggilan ambil data ke alamat URL; angka <code>200</code> adalah kode standar internet berarti sukses.", "<code>await http.get(Uri.parse('https://...'))</code> lalu <code>if (respon.statusCode == 200)</code>."],
+            ["<b><code>jsonDecode(...)</code></b>", "Penerjemah teks mentah format JSON dari server menjadi kamus <code>Map</code> agar mudah diambil dengan kunci <code>data['title']</code>.", "<code>return jsonDecode(respon.body) as Map&lt;String, dynamic&gt;;</code> (berasal dari <code>import 'dart:convert';</code>)."],
+            ["<b><code>FutureBuilder</code> &amp; <code>snapshot</code></b>", "Widget pengawas status kiriman data (sedang memuat / gagal / tiba) yang terangkum di variabel <code>snapshot</code>.", "<code>snapshot.connectionState == ConnectionState.waiting</code> (loading), <code>snapshot.hasError</code> (error), <code>snapshot.data!</code> (siap pakai)."],
+        ],
+        ["25%", "35%", "40%"]
+    ))
 
     parts.append(sec("sec-14-3", "14.3 Menyimpan Pengaturan Lokal Permanen via SharedPreferences"))
     parts.append(def_alinea([
@@ -178,12 +217,24 @@ def build_bab_12_to_end() -> str:
         "Dart: Kotak tombol yang berubah ukuran dan warna mulus dengan AnimatedContainer",
         'AnimatedContainer(\n  duration: const Duration(milliseconds: 350),\n  curve: Curves.easeInOut,\n  width: _melebar ? 220 : 120,\n  height: 50,\n  decoration: BoxDecoration(\n    color: _melebar ? const Color(0xFF02569B) : Colors.blueGrey,\n    borderRadius: BorderRadius.circular(_melebar ? 25 : 8),\n  ),\n  child: const Center(\n    child: Text(\'Sentuh Saya\', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),\n  ),\n)'
     ))
+    parts.append(table_box(
+        ["Istilah Animasi", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b><code>AnimatedContainer</code> &amp; <code>duration</code></b>", "Kotak yang meluncur halus berubah ukuran, warna, maupun lengkungan sudut sepanjang durasi yang ditetapkan.", "<code>AnimatedContainer( duration: const Duration(milliseconds: 350), curve: Curves.easeInOut, ... )</code>."],
+            ["<b>Operator Ternary (<code>? :</code>)</b>", "Cara singkat menulis syarat <i>if/else</i> dalam satu baris untuk menentukan dua nilai berbeda.", "<code>width: _melebar ? 220 : 120</code> (jika <code>_melebar</code> true pakai <code>220</code>, selain itu <code>120</code>)."],
+        ],
+        ["25%", "35%", "40%"]
+    ))
 
     parts.append(sec("sec-15-2", "15.2 Desain Luwes di Layar HP &amp; Tablet via MediaQuery &amp; LayoutBuilder"))
     parts.append(def_alinea([
         "Aplikasi yang terlihat gagah di layar ponsel ramping bisa tampak kosong merentang aneh saat dibuka di tablet atau mode mendatar (<i>landscape</i>). Untuk menyesuaikan jumlah kolom secara adaptif ibarat air mengisi wadah gelas berbeda bentuk, kamu bisa mengintip lebar layar saat ini lewat <code>MediaQuery.sizeOf(context).width</code> atau membaca sisa lebar ruang kotak induk memakai <code>LayoutBuilder</code> (misalnya menampilkan 1 kolom bila lebar &lt; 600 piksel dan 2 kolom bila layar lebih lebar).",
     ]))
     parts.append(illus_fig("bab9_responsive_layout.jpg", "Gambar: Analogi air mengalir Desain Responsif—satu basis kode otomatis menyesuaikan tata letak dari ponsel ke tablet lebar.", max_h="58mm"))
+    parts.append(code_box(
+        "Dart: Menyesuaikan tampilan HP vs Tablet menggunakan MediaQuery &amp; LayoutBuilder",
+        '// 1. Membaca total lebar layar HP lewat MediaQuery:\nfinal lebarLayar = MediaQuery.sizeOf(context).width;\n\n// 2. Mengubah jumlah kolom otomatis menurut ukuran ruang kotak induk:\nLayoutBuilder(\n  builder: (context, ukuran) {\n    final adalahTablet = ukuran.maxWidth >= 600;\n    return adalahTablet ? const TampilanDuaKolom() : const TampilanSatuKolom();\n  },\n)'
+    ))
 
     parts.append(sec("sec-15-3", "15.3 Memburu Bug UI dengan Widget Inspector &amp; Tabel Error Pemula"))
     parts.append(def_alinea([
@@ -239,6 +290,15 @@ def build_bab_12_to_end() -> str:
         "Dart: File lib/models/catatan.dart dan bagian utama beranda_screen.dart",
         '// 1. File: lib/models/catatan.dart\nclass Catatan {\n  final String judul;\n  final String materiBab;\n  const Catatan({required this.judul, required this.materiBab});\n}\n\n// 2. Potongan build() di lib/screens/beranda_screen.dart\nScaffold(\n  appBar: AppBar(\n    backgroundColor: const Color(0xFF02569B),\n    foregroundColor: Colors.white,\n    title: const Text(\'CatatKu — Belajar Flutter\'),\n  ),\n  body: Padding(\n    padding: const EdgeInsets.all(14),\n    child: Column(\n      crossAxisAlignment: CrossAxisAlignment.start,\n      children: [\n        Container(\n          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),\n          decoration: BoxDecoration(\n            color: const Color(0xFFE0F2FE),\n            borderRadius: BorderRadius.circular(10),\n          ),\n          child: Row(\n            children: [\n              const Icon(Icons.menu_book, color: Color(0xFF02569B)),\n              const SizedBox(width: 8),\n              Text(\n                \'${_daftarCatatan.length} Catatan Belajar Tersimpan\',\n                style: const TextStyle(fontWeight: FontWeight.bold),\n              ),\n            ],\n          ),\n        ),\n        const SizedBox(height: 10),\n        Expanded(\n          child: ListView.builder(\n            itemCount: _daftarCatatan.length,\n            itemBuilder: (_, i) => Card(\n              margin: const EdgeInsets.only(bottom: 8),\n              child: ListTile(\n                leading: const Icon(Icons.note_alt, color: Color(0xFF02569B)),\n                title: Text(_daftarCatatan[i].judul, style: const TextStyle(fontWeight: FontWeight.w600)),\n                subtitle: Text(_daftarCatatan[i].materiBab),\n              ),\n            ),\n          ),\n        ),\n      ],\n    ),\n  ),\n  floatingActionButton: FloatingActionButton.extended(\n    onPressed: _bukaLayarTambah,\n    icon: const Icon(Icons.add),\n    label: const Text(\'Tambah\'),\n  ),\n)',
         allow_break=True
+    ))
+    parts.append(table_box(
+        ["Istilah Proyek Akhir", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Model Class (<code>Catatan</code>)</b>", "Cetakan struktur tiap objek catatan berisi tepat 2 kolom (judul &amp; bab) agar rapi dan bebas salah ketik nama kunci.", "<code>class Catatan { final String judul; final String materiBab; ... }</code>."],
+            ["<b><code>Expanded(child: ListView.builder(...))</code></b>", "Memberi batas tinggi pasti kepada daftar gulir agar tidak memicu error <i>unbounded height</i> di dalam <code>Column</code>.", "<code>Expanded( child: ListView.builder(...) )</code>."],
+            ["<b><code>FloatingActionButton.extended</code></b>", "Tombol aksi melayang versi lebar yang mampu menampung ikon sekaligus tulisan label berdampingan.", "<code>FloatingActionButton.extended(onPressed: _bukaLayarTambah, icon: ..., label: const Text('Tambah'))</code>."],
+        ],
+        ["25%", "35%", "40%"]
     ))
 
     parts.append(sec("sec-16-3", "16.3 Menambah Layar Form Catatan &amp; Pengujian Lengkap"))

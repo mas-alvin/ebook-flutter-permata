@@ -33,6 +33,19 @@ def build_bab_6_to_11() -> str:
         "Bayangkan kamu merakit kastel mainan dari ribuan keping balok Lego: satu balok teks diletakkan di dalam balok kotak warna, lalu disusun berbaris di dalam balok halaman utama. Filosofi inti Flutter bekerja persis sama—bukan cuma tombol atau tulisan, hal tak kasatmata seperti bantalan ruang (<code>Padding</code>) dan penengah layar (<code>Center</code>) pun berwujud Widget yang bertumpuk membentuk silsilah Pohon Widget (<i>Widget Tree</i>).",
     ]))
     parts.append(illus_fig("ai_widget_tree_keluarga.png", "Gambar: Analogi Pohon Widget yang menunjukkan hubungan induk-anak dari Scaffold hingga teks dan tombol di layar HP.", max_h="64mm"))
+    parts.append(code_box(
+        "Dart: Contoh nyata Pohon Widget (Parent &rarr; Child) seperti gambar di atas",
+        'Scaffold(                     // Induk teratas 1 layar HP\n  appBar: AppBar(title: const Text(\'Judul\')), // Anak bagian kepala\n  body: Column(               // Induk penyusun ke bawah\n    children: [\n      const Text(\'Halo Dunia\'),              // Anak ke-1 di Column\n      ElevatedButton(onPressed: () {}, child: const Text(\'Mulai\')), // Anak ke-2\n    ],\n  ),\n)'
+    ))
+    parts.append(table_box(
+        ["Istilah Konsep Widget", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Widget</b>", "Setiap elemen tampak di layar maupun pengatur tata letak tak kasatmata.", "<code>Scaffold(...)</code>, <code>AppBar(...)</code>, <code>Column(...)</code>, <code>Text(...)</code>, dan <code>ElevatedButton(...)</code>."],
+            ["<b>Widget Tree (Pohon Widget)</b>", "Susunan sarang bertingkat di mana satu Widget induk membungkus Widget anak.", "<code>Scaffold</code> membungkus <code>Column</code>, lalu <code>Column</code> membungkus <code>Text</code> dan <code>ElevatedButton</code>."],
+            ["<b>Parent &amp; Child</b>", "<i>Parent</i> adalah pembungkus luar; <i>Child</i> adalah isi di dalam properti <code>child:</code> atau <code>children:</code>.", "Pada <code>ElevatedButton(..., child: Text('Mulai'))</code>, <code>ElevatedButton</code> ialah Parent sedangkan <code>Text</code> adalah Child-nya."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(sec("sec-6-2", "6.2 Rangka Utama Satu Layar: MaterialApp &amp; Scaffold"))
     parts.append(def_alinea([
@@ -45,6 +58,16 @@ def build_bab_6_to_11() -> str:
         "Cukup mengisi tiga properti bawaan <code>Scaffold</code> (<code>appBar</code>, <code>body</code>, <code>floatingActionButton</code>), layar berstandar desain Google langsung berdiri rapi."
     ))
     parts.append(ss_fig("ss_06_scaffold_dasar.png", "Screenshot: Hasil render asli kode Scaffold di mesin Flutter 3.50.1."))
+    parts.append(table_box(
+        ["Istilah Scaffold", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Scaffold</b>", "Widget kerangka dasar 1 halaman layar HP standar desain Android/Material.", "<code>Scaffold( appBar: ..., body: ..., floatingActionButton: ... )</code>."],
+            ["<b>AppBar</b>", "Bilah batang judul di bagian paling atas halaman aplikasi.", "<code>appBar: AppBar(backgroundColor: ..., title: const Text('Rangka Layar Scaffold'))</code>."],
+            ["<b>Body</b>", "Area kanvas utama di tengah layar tempat seluruh isi aplikasi diletakkan.", "<code>body: const Center(child: Text('Ini Area Body Utama'))</code>."],
+            ["<b>FloatingActionButton</b>", "Tombol bulat melayang di sudut kanan bawah untuk aksi cepat (seperti tambah data).", "<code>floatingActionButton: FloatingActionButton(onPressed: () {}, child: const Icon(Icons.add))</code>."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(sec("sec-6-3", "6.3 Widget Tampilan Tetap (StatelessWidget) &amp; Cara Memecah Komponen"))
     parts.append(def_alinea([
@@ -56,12 +79,27 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_06_kartu_sapaan.png", "Screenshot: Dua kartu anggota dirender langsung dari widget KartuSapaan di atas."))
+    parts.append(table_box(
+        ["Istilah StatelessWidget", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>StatelessWidget</b>", "Jenis Widget statis (tidak berubah sendiri setelah terlukis di layar) untuk kartu ulang pakai.", "<code>class KartuSapaan extends StatelessWidget { ... }</code>."],
+            ["<b><code>extends</code></b>", "Kata kunci pewarisan agar class kita mendapat kemampuan lengkap Widget Flutter.", "Kata <code>extends</code> di antara <code>KartuSapaan</code> dan <code>StatelessWidget</code>."],
+            ["<b><code>final</code> &amp; Constructor</b>", "<i>final</i> mengunci data kiriman; <i>Constructor</i> menerima nilai <code>nama</code> &amp; <code>peran</code> dari luar.", "<code>final String nama;</code> lalu <code>const KartuSapaan({super.key, required this.nama, ...});</code>."],
+            ["<b><code>@override build()</code></b>", "Fungsi pabrik penggambar tampilan nyata; tanda <code>@override</code> menimpa aturan bawaan.", "<code>@override Widget build(BuildContext context) { return Card(...); }</code>."],
+            ["<b><code>Card</code> &amp; <code>ListTile</code></b>", "<i>Card</i> memberi bingkai kartu membulat; <i>ListTile</i> menata rapi ikon bulat kiri + judul + subjudul.", "<code>return Card( child: ListTile(leading: CircleAvatar(...), title: ..., subtitle: ...) );</code>."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-6-4", "6.4 Mengenal BuildContext &amp; Kata Kunci const Agar Aplikasi Ringan"))
     parts.append(def_alinea([
         "Dua hal kecil yang selalu muncul di tiap class Widget pemula adalah parameter <code>BuildContext context</code> dan kata kunci <code>const</code>. Anggaplah <code>context</code> seperti kartu alamat GPS milik sebuah Widget di dalam pohon hirarki—berkat alamat itulah ia bisa mengintip warna tema atau ukuran layar induknya; sedangkan kata kunci <code>const</code> menandai Widget mati yang isinya tetap (seperti ikon statis atau teks judul) agar Flutter cukup membuatnya sekali di memori tanpa repot melukis ulang berulang kali.",
     ]))
     parts.append(callout("best", "Kebiasaan Sehat Memasang const", "Jika VS Code memunculkan garis biru tipis bergelombang di bawah widget teks atau ukuran seperti <code>SizedBox(height: 12)</code> dengan pesan <i>Prefer const constructors</i>, arahkan kursor lalu tekan <code>Ctrl + .</code> dan pilih <b>Add const modifier</b> untuk merapikannya seketika."))
+    parts.append(code_box(
+        "Dart: Wujud penggunaan nyata BuildContext &amp; const dalam kode",
+        '// 1. BuildContext dipakai membaca warna tema atau ukuran layar induk:\nfinal warnaUtama = Theme.of(context).colorScheme.primary;\n\n// 2. Kata kunci "const" mengunci widget statis supaya hemat memori:\nconst SizedBox(height: 12),\nconst Text(\'Judul Tetap Tidak Berubah\')'
+    ))
 
     parts.append(ringkasan_bab(6, [
         "Hampir setiap komponen tampilan, jarak ruang, hingga pengatur posisi di Flutter berbentuk <b>Widget</b> yang tersusun sebagai <i>Widget Tree</i>.",
@@ -94,6 +132,17 @@ def build_bab_6_to_11() -> str:
         "Perhatian penting: bila <code>Container</code> memakai properti <code>decoration: BoxDecoration(...)</code>, warna <code>color</code> wajib ditaruh <b>di dalam</b> <code>BoxDecoration</code>, tidak boleh langsung di luar agar tidak error!"
     ))
     parts.append(ss_fig("ss_07_container_box.png", "Screenshot: Hasil render nyata kotak Container lengkap margin luar dan padding dalam."))
+    parts.append(table_box(
+        ["Istilah Tata Letak Kotak", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Container</b>", "Kotak pembungkus fleksibel penyedia warna latar, garis pinggir, bantalan dalam, dan jarak luar.", "<code>Container( margin: ..., padding: ..., decoration: ..., child: ... )</code>."],
+            ["<b>Margin vs Padding</b>", "<i>Margin</i> jarak di luar bingkai kotak; <i>Padding</i> jarak bantalan di dalam antara garis dengan teks.", "<code>margin: const EdgeInsets.all(20)</code> dan <code>padding: const EdgeInsets.all(18)</code>."],
+            ["<b>EdgeInsets</b>", "Aturan takaran jarak empat sisi (<code>.all(20)</code> semua sisi, <code>.symmetric(horizontal: 16)</code> kiri-kanan).", "<code>EdgeInsets.all(20)</code>."],
+            ["<b>BoxDecoration</b>", "Pengatur hiasan visual kotak: warna isi, garis tepi <code>Border.all</code>, dan sudut tumpul <code>BorderRadius</code>.", "<code>decoration: BoxDecoration(color: ..., border: Border.all(...), borderRadius: BorderRadius.circular(14))</code>."],
+            ["<b>SizedBox</b>", "Kotak pengganjal kosong tanpa warna untuk memberi celah spasi ringan antar-widget.", "<code>const SizedBox(height: 6)</code> di antara kedua baris <code>Text</code>."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-7-2", "7.2 Menjajarkan Elemen Mendatar (Row) &amp; Menurun (Column)"))
     parts.append(def_alinea([
@@ -106,11 +155,34 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_07_row_column.png", "Screenshot: Tiga tombol ikon+teks terbagi rata menggunakan Row (spaceAround) dan Column."))
+    parts.append(table_box(
+        ["Istilah Row &amp; Column", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Row (Mendatar)</b>", "Menjajar beberapa widget ke samping (kiri ke kanan) lewat daftar <code>children: [...]</code>.", "<code>Row( mainAxisAlignment: MainAxisAlignment.spaceAround, children: [...] )</code>."],
+            ["<b>Column (Menurun)</b>", "Menumpuk beberapa widget ke bawah (atas ke bawah) di dalam daftar <code>children: [...]</code>.", "<code>Column( mainAxisSize: MainAxisSize.min, children: [Icon(...), Text(...)] )</code>."],
+            ["<b>MainAxisAlignment</b>", "Cara meratakan anak di sepanjang arah utama (<code>spaceAround</code>, <code>spaceBetween</code>, <code>center</code>, <code>start</code>).", "<code>mainAxisAlignment: MainAxisAlignment.spaceAround</code> (membagi jarak sela sama rata)."],
+            ["<b>MainAxisSize.min</b>", "Memerintah <code>Column</code> menyusut setinggi isi kontennya saja alih-alih memenuhi seluruh layar.", "<code>mainAxisSize: MainAxisSize.min</code> di awal <code>Column</code>."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-7-3", "7.3 Membagi Ruang Proporsional dengan Expanded, Flexible, &amp; Spacer"))
     parts.append(def_alinea([
         "Pernah melihat tombol atau kalimat panjang di dalam <code>Row</code> mendadak menabrak pinggir layar kanan? Karena ukuran tiap layar HP berbeda-beda, mematok lebar angka piksel mati sering membuat layout sempit di HP kecil. Widget pembungkus <code>Expanded</code> secara pintar menyuruh anak di dalam <code>Row</code> atau <code>Column</code> menyita seluruh sisa ruang yang tersedia secara otomatis (dan dapat dibagi rasio memakai properti <code>flex: 2</code> vs <code>flex: 1</code>), sementara <code>Spacer()</code> mengisi rongga kosong untuk mendorong widget lain ke ujung berlawanan.",
     ]))
+    parts.append(code_box(
+        "Dart: Pembagian rasio lebar dengan Expanded (flex) &amp; pemisah Spacer()",
+        'Row(\n  children: [\n    Expanded(\n      flex: 2, // Mengambil 2 bagian (2/3 sisa lebar)\n      child: ElevatedButton(onPressed: () {}, child: const Text(\'Simpan\')),\n    ),\n    const SizedBox(width: 8),\n    Expanded(\n      flex: 1, // Mengambil 1 bagian (1/3 sisa lebar)\n      child: OutlinedButton(onPressed: () {}, child: const Text(\'Batal\')),\n    ),\n  ],\n)\n\n// Contoh Spacer mendorong widget kanan menjauh ke pojok kanan:\n// Row(children: [Text(\'Judul Kiri\'), Spacer(), Icon(Icons.settings)])'
+    ))
+    parts.append(table_box(
+        ["Istilah Proporsional", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Expanded</b>", "Memaksa widget anak memuai mengisi seluruh sisa tempat kosong agar tak meluber (overflow).", "<code>Expanded( flex: 2, child: ElevatedButton(...) )</code>."],
+            ["<b>Properti <code>flex</code></b>", "Angka perbandingan jatah pembagian ruang di antara sesama widget <code>Expanded</code>.", "<code>flex: 2</code> dibanding <code>flex: 1</code> artinya tombol kiri 2 kali lebih lebar daripada kanan."],
+            ["<b>Spacer()</b>", "Rongga pegas tak terlihat yang mendorong widget sebelum dan sesudahnya ke ujung berlawanan.", "<code>const Spacer()</code> di antara dua widget di dalam <code>children: [...]</code>."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-7-4", "7.4 Menumpuk Elemen Berlapis Memakai Stack &amp; Positioned"))
     parts.append(def_alinea([
@@ -122,6 +194,15 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_07_stack_badge.png", "Screenshot: Hasil render asli kode Stack dan Positioned lencana BARU."))
+    parts.append(table_box(
+        ["Istilah Lapis 3D", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Stack</b>", "Pembungkus penumpuk beberapa widget berlapis (anak ke-1 paling belakang, anak berikutnya di atasnya).", "<code>Stack( children: [ Container(...), Positioned(...) ] )</code>."],
+            ["<b>Positioned</b>", "Penentu koordinat jarak pasti terhadap tepi kotak induk <code>Stack</code> (atas, kanan, bawah, kiri).", "<code>Positioned( top: 12, right: 12, child: ... )</code> meletakkan lencana kuning di pojok kanan atas."],
+            ["<b>CrossAxisAlignment</b>", "Pengatur perataan sumbu menyilang (pada <code>Column</code> mengatur rata kiri/tengah/kanan).", "<code>crossAxisAlignment: CrossAxisAlignment.start</code> (membuat teks rata kiri)."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-7-5", "7.5 Mengatasi Error Klasik Garis Belang Kuning-Hitam (Overflow)"))
     parts.append(def_alinea([
@@ -156,6 +237,18 @@ def build_bab_6_to_11() -> str:
     parts.append(def_alinea([
         "Meskipun widget <code>Text</code> tampak amat sederhana, kejelasan membaca aplikasi ponsel bertumpu pada cara kita mengatur ukuran, ketebalan, serta pencegahan teks kepanjangan yang memotong kartu. Melalui properti <code>style: TextStyle(...)</code>, kamu leluasa mengatur <code>fontSize</code>, <code>fontWeight</code>, warna huruf, jarak spasi baris, hingga memotong aman teks berlebih memakai <code>maxLines: 2</code> lengkap elipsis titik tiga (<code>TextOverflow.ellipsis</code>).",
     ]))
+    parts.append(code_box(
+        "Dart: Menata gaya huruf dan pemangkasan aman teks panjang",
+        'const Text(\n  \'Belajar Merancang Aplikasi Mobile Modern Bersama PERMATA\',\n  maxLines: 2,\n  overflow: TextOverflow.ellipsis,\n  textAlign: TextAlign.left,\n  style: TextStyle(\n    fontSize: 16,\n    fontWeight: FontWeight.bold,\n    color: Color(0xFF0F172A),\n  ),\n)'
+    ))
+    parts.append(table_box(
+        ["Istilah Teks", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>TextStyle</b>", "Objek penyetel tampilan huruf: ukuran, ketebalan, serta warnanya.", "<code>style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: ...)</code>."],
+            ["<b>maxLines &amp; overflow</b>", "Membatasi jumlah baris maksimal dan menukar sisa teks berlebih dengan tanda titik tiga (<code>...</code>).", "<code>maxLines: 2, overflow: TextOverflow.ellipsis</code>."],
+        ],
+        ["23%", "36%", "41%"]
+    ))
 
     parts.append(sec("sec-8-2", "8.2 Menampilkan Ikon &amp; Foto Lokal dengan Pengaturan pubspec.yaml"))
     parts.append(def_alinea([
@@ -165,6 +258,10 @@ def build_bab_6_to_11() -> str:
         "YAML: Mendaftarkan folder assets di pubspec.yaml (perhatikan 2 spasi tepat!)",
         'flutter:\n  uses-material-design: true\n\n  # Dua spasi di depan "assets:", empat spasi di depan "- assets/..."\n  assets:\n    - assets/images/',
         "Setelah menyimpan <code>pubspec.yaml</code>, tekan tombol simpan atau jalankan <code>flutter pub get</code> lalu <b>Hot Restart (R)</b> agar gambar lokal muncul di aplikasi."
+    ))
+    parts.append(code_box(
+        "Dart: Memanggil ikon vektor bawaan &amp; foto aset lokal di dalam UI",
+        '// 1. Ikon vektor bawaan Material (tanpa butuh unduh gambar):\nconst Icon(Icons.school, size: 32, color: Color(0xFF02569B))\n\n// 2. Foto dari folder lokal proyek (wajib didaftarkan di pubspec.yaml dulu):\nImage.asset(\'assets/images/logo.png\', width: 120, fit: BoxFit.contain)'
     ))
 
     parts.append(sec("sec-8-3", "8.3 Ragam Tombol Aksi: ElevatedButton, OutlinedButton, &amp; TextButton"))
@@ -177,6 +274,15 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_08_buttons_card.png", "Screenshot: Tiga tombol Material 3 hasil render langsung dari kode Widget di atas."))
+    parts.append(table_box(
+        ["Istilah Tombol &amp; Aksi", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>ElevatedButton / Outlined / TextButton</b>", "Tiga tingkatan visual tombol (berwarna penuh utama, bergaris pinggir sekunder, teks polos ringan).", "<code>ElevatedButton.icon(...)</code>, <code>OutlinedButton.icon(...)</code>, dan <code>TextButton(...)</code>."],
+            ["<b>Callback <code>onPressed: () {}</code></b>", "Fungsi pemicu aksi yang baru berjalan tepat ketika jari mengetuk tombol; jika diisi <code>null</code> tombol jadi nonaktif.", "<code>onPressed: () { /* Kode aksi tombol saat diklik */ }</code>."],
+            ["<b><code>crossAxisAlignment: stretch</code></b>", "Memerintah seluruh tombol di dalam <code>Column</code> meregang selebar penuh kartu.", "<code>crossAxisAlignment: CrossAxisAlignment.stretch</code>."],
+        ],
+        ["25%", "35%", "40%"]
+    ))
 
     parts.append(sec("sec-8-4", "8.4 Studi Kasus Lengkap: Merakit KartuIdentitasMagang"))
     parts.append(def_alinea([
@@ -226,6 +332,17 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_09_listview_kontak.png", "Screenshot: Daftar anggota kelas hasil render nyata ListView.separated dan ListTile."))
+    parts.append(table_box(
+        ["Istilah Daftar ListView", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>ListView.separated</b>", "Pembuat daftar panjang hemat memori yang otomatis menyelipkan garis pemisah di antara baris.", "<code>ListView.separated( itemCount: ..., separatorBuilder: ..., itemBuilder: ... )</code>."],
+            ["<b>itemCount</b>", "Angka penentu berapa banyak total baris yang harus disiapkan daftar.", "<code>itemCount: anggota.length</code> (otomatis menghitung panjang daftar <code>anggota</code> = 4)."],
+            ["<b>itemBuilder(context, index)</b>", "Fungsi pabrik pembuat satu baris widget yang menerima nomor urut <code>index</code> (mulai 0, 1, 2...).", "<code>itemBuilder: (context, index) { return ListTile(...); }</code>."],
+            ["<b>separatorBuilder &amp; Divider</b>", "Pembuat garis pemisah tipis antarkontak; tanda <code>_</code> dan <code>__</code> artinya parameter tak perlu dipakai.", "<code>separatorBuilder: (_, __) =&gt; const Divider(height: 1)</code>."],
+            ["<b>4 Slot ListTile</b>", "Komponen jadi Material berisi slot ikon kiri (<code>leading</code>), judul (<code>title</code>), anak judul (<code>subtitle</code>), dan ikon kanan (<code>trailing</code>).", "<code>ListTile(leading: CircleAvatar(...), title: Text(...), subtitle: ..., trailing: Icon(...))</code>."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(sec("sec-9-3", "9.3 Merangkai Etalase Banyak Kolom Memakai GridView.builder"))
     parts.append(def_alinea([
@@ -237,6 +354,16 @@ def build_bab_6_to_11() -> str:
         allow_break=True
     ))
     parts.append(ss_fig("ss_09_gridview_katalog.png", "Screenshot: Tampilan kisi 2 kolom nyata hasil GridView.builder."))
+    parts.append(table_box(
+        ["Istilah GridView", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>GridView.builder &amp; gridDelegate</b>", "Pembuat papan kotak berkisi yang aturan jumlah dan jarak kolomnya diatur oleh <code>gridDelegate</code>.", "<code>GridView.builder( gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(...) )</code>."],
+            ["<b>crossAxisCount &amp; Spacing</b>", "<code>crossAxisCount</code> menetapkan jumlah kolom menyamping; <code>Spacing</code> mengatur sela jarak antarkartu.", "<code>crossAxisCount: 2</code>, <code>crossAxisSpacing: 10</code>, <code>mainAxisSpacing: 10</code>."],
+            ["<b>childAspectRatio</b>", "Perbandingan lebar terhadap tinggi tiap kartu (nilai <code>&gt; 1.0</code> membuat kartu lebih melebar datar).", "<code>childAspectRatio: 1.4</code>."],
+            ["<b>Tuple Dart (<code>$1</code> &amp; <code>$2</code>)</b>", "Pasangan nilai ringkas dalam kurung <code>('Nama', Icons.code)</code>: item pertama <code>.$1</code>, kedua <code>.$2</code>.", "<code>Icon(modul[i].$2)</code> mengambil ikon, <code>Text(modul[i].$1)</code> mengambil judul."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(ringkasan_bab(9, [
         "Pakailah <code>ListView.builder</code> atau <code>ListView.separated</code> untuk daftar panjang karena merender hemat sesuai area layar (<i>lazy loading</i>).",
@@ -280,6 +407,15 @@ def build_bab_6_to_11() -> str:
     parts.append(code_box(
         "Dart: Membaca warna utama dan gaya judul langsung dari tema aktif",
         '// Di dalam metode Widget build(BuildContext context):\nfinal skema = Theme.of(context).colorScheme;\n\nContainer(\n  padding: const EdgeInsets.all(14),\n  color: skema.primaryContainer, // Warna lembut otomatis menyesuaikan terang/gelap\n  child: Text(\n    \'Kartu Mengikuti Tema!\',\n    style: TextStyle(color: skema.onPrimaryContainer, fontWeight: FontWeight.bold),\n  ),\n)'
+    ))
+    parts.append(table_box(
+        ["Istilah Tema &amp; Warna", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>ThemeData &amp; ColorScheme.fromSeed</b>", "Resep racikan otomatis seluruh palet warna harmonis cukup bermodal 1 warna bibit awal.", "<code>ColorScheme.fromSeed(seedColor: const Color(0xFF02569B), brightness: ...)</code>."],
+            ["<b>ThemeMode.system</b>", "Menghormati otomatis apakah HP pengguna sedang dalam Mode Terang atau Mode Gelap.", "<code>themeMode: ThemeMode.system</code> di dalam <code>MaterialApp</code>."],
+            ["<b>Theme.of(context).colorScheme</b>", "Mengambil palet warna yang sedang aktif lewat alamat pohon <code>context</code> agar seragam di semua halaman.", "<code>final skema = Theme.of(context).colorScheme;</code> lalu memakai <code>skema.primaryContainer</code>."],
+        ],
+        ["25%", "35%", "40%"]
     ))
 
     parts.append(ringkasan_bab(10, [
@@ -332,6 +468,20 @@ def build_bab_6_to_11() -> str:
     parts.append(def_alinea([
         "Ketika aplikasi berkembang hingga puluhan halaman, menuliskan <code>MaterialPageRoute(...)</code> panjang di puluhan tombol menjadi kurang praktis. Untuk alamat halaman yang terorganisir, Flutter mengizinkan pendaftaran peta nama rute sederhana seperti <code>'/profil'</code> di <code>MaterialApp</code>, dan untuk aplikasi produksi besar (terutama yang mendukung tautan web URL atau <i>Deep Link</i>), komunitas resmi menganjurkan paket pustaka deklaratif bernama <code>go_router</code>.",
     ]))
+    parts.append(code_box(
+        "Dart: Mendaftarkan Named Routes sederhana &amp; membukanya dengan pushNamed",
+        'MaterialApp(\n  initialRoute: \'/\',\n  routes: {\n    \'/\': (_) => const HalamanBeranda(),\n    \'/profil\': (_) => const HalamanProfil(),\n  },\n)\n\n// Berpindah ke halaman profil cukup menyebut namanya:\n// Navigator.pushNamed(context, \'/profil\');'
+    ))
+    parts.append(table_box(
+        ["Istilah Navigasi", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Navigator.push &amp; MaterialPageRoute</b>", "Mendorong layar baru ke puncak tumpukan dengan animasi geser standar Android/iOS.", "<code>Navigator.push(context, MaterialPageRoute(builder: (_) =&gt; const LayarDetail(...)))</code>."],
+            ["<b>Navigator.pop</b>", "Menutup layar teratas (pulang ke layar sebelumnya) sambil opsional membawa pesan balasan.", "<code>Navigator.pop(context, 'Selesai dibaca!')</code>."],
+            ["<b><code>async</code> &amp; <code>await</code> di Navigasi</b>", "Menunggu hingga layar kedua ditutup memakai <code>pop()</code> sebelum membaca nilai balasannya.", "<code>onPressed: () async { final hasil = await Navigator.push(...); }</code>."],
+            ["<b>Named Routes</b>", "Pemberian nama alamat pendek seperti URL untuk memudahkan pemanggilan rute berulang.", "<code>routes: {'/profil': (_) =&gt; const HalamanProfil()}</code> dan <code>pushNamed</code>."],
+        ],
+        ["25%", "35%", "40%"]
+    ))
 
     parts.append(ringkasan_bab(11, [
         "Navigasi Flutter bekerja layaknya tumpukan kartu: <code>Navigator.push()</code> menumpuk layar baru di atas, <code>Navigator.pop()</code> menutupnya untuk kembali.",

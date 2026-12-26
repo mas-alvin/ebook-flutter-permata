@@ -310,6 +310,17 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         '// Teks setelah tanda "//" adalah catatan pengingat bagi manusia (diabaikan komputer)\nvoid main() {\n  print("Halo! Ini kode Dart pertamaku.");\n  print("Hari ini saya siap belajar Flutter.");\n}',
         "Untuk mencoba cepat tanpa menginstal apa pun terlebih dahulu, kamu dapat membuka situs resmi <code>dartpad.dev</code> lewat browser, tempel kode di atas, lalu tekan tombol <b>Run</b>."
     ))
+    parts.append(table_box(
+        ["Istilah pada Kode", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Fungsi Masuk (Entry Point)</b>", "Pintu gerbang pertama yang selalu dicari komputer saat menjalankan program.", "<code>void main() { ... }</code> — semua instruksi diletakkan di antara kurung <code>{</code> dan <code>}</code>."],
+            ["<b>Kata Kunci <code>void</code></b>", "Penanda bahwa fungsi ini cukup bekerja menjalankan perintah tanpa mengirim nilai balikan.", "Kata <code>void</code> tepat di sebelah kiri tulisan <code>main()</code>."],
+            ["<b>Perintah Cetak</b>", "Alat untuk menampilkan kalimat ke jendela terminal/konsol.", "<code>print(\"Halo!...\");</code> — teks yang dicetak wajib diapit tanda kutip."],
+            ["<b>Titik Koma (<code>;</code>)</b>", "Tanda berhenti di akhir kalimat instruksi (mirip tanda titik pada kalimat Indonesia).", "Simbol <code>;</code> di paling belakang setiap baris <code>print(...);</code>."],
+            ["<b>Komentar (<code>//</code>)</b>", "Catatan pengingat khusus manusia yang tidak akan dieksekusi oleh komputer.", "Baris <code>// Teks setelah tanda...</code> di baris paling atas."],
+        ],
+        ["24%", "36%", "40%"]
+    ))
 
     parts.append(sec("sec-2-2", "2.2 Variabel (Kotak Data) &amp; Tipe Data Dasar (String, int, bool)"))
     parts.append(def_alinea([
@@ -321,6 +332,16 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         "Dart: Membuat variabel berbagai tipe dan menampilkannya",
         'void main() {\n  String namaSiswa = "Rina Putri"; // Teks wajib di dalam tanda kutip\n  int umur = 19;                   // Bilangan bulat tanpa titik\n  double ipk = 3.85;               // Pecahan memakai titik, bukan koma\n  bool statusAktif = true;         // Hanya true atau false\n\n  // Menyelipkan nilai variabel ke dalam kalimat pakai tanda "$"\n  print("Nama: $namaSiswa, Umur: $umur tahun");\n  print("IPK: $ipk | Aktif: $statusAktif");\n}',
         "Keluaran di layar konsol: <code>Nama: Rina Putri, Umur: 19 tahun</code> lalu <code>IPK: 3.85 | Aktif: true</code>."
+    ))
+    parts.append(table_box(
+        ["Istilah Konsep", "Artinya Apa?", "Kodingannya yang Mana? (Rumus: Tipe + Nama = Nilai;)"],
+        [
+            ["<b>Tipe Data</b>", "Aturan jenis isi kotak supaya komputer tahu apakah isinya huruf, angka bulat, desimal, atau status.", "Kata paling kiri: <code>String</code> (teks), <code>int</code> (angka bulat), <code>double</code> (angka koma titik), <code>bool</code> (benar/salah)."],
+            ["<b>Variabel</b>", "Nama label kardus tempat menampung datanya agar mudah dipanggil kembali.", "Nama setelah tipe data: <code>namaSiswa</code>, <code>umur</code>, <code>ipk</code>, dan <code>statusAktif</code>."],
+            ["<b>Operator Isi (<code>=</code>) &amp; Nilai</b>", "Tanda <code>=</code> berarti memasukkan nilai sebelah kanan ke dalam kotak sebelah kiri.", "<code>= \"Rina Putri\"</code> atau <code>= 19</code>."],
+            ["<b>String Interpolation</b>", "Cara menyisipkan isi kotak variabel langsung ke tengah kalimat teks tanpa memutus tanda kutip.", "Tanda dolar <code>$namaSiswa</code> dan <code>$umur</code> di dalam <code>print(\"Nama: $namaSiswa...\")</code>."],
+        ],
+        ["22%", "36%", "42%"]
     ))
 
     parts.append(sec("sec-2-3", "2.3 Logika Keputusan (if / else) &amp; Perulangan (for)"))
@@ -334,6 +355,15 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         'void main() {\n  int nilaiUjian = 82;\n\n  if (nilaiUjian >= 75) {\n    print("Selamat, kamu LULUS ujian!");\n  } else {\n    print("Tetap semangat, mari latihan lagi.");\n  }\n\n  // Mengulang cetak angka 1 sampai 3 secara otomatis\n  for (int nomor = 1; nomor <= 3; nomor++) {\n    print("Kartu antrean ke-$nomor");\n  }\n}',
         "Tanda <code>>=</code> artinya lebih besar atau sama dengan, sedangkan <code>nomor++</code> menambah nilai angka sebanyak 1 setiap putaran selesai."
     ))
+    parts.append(table_box(
+        ["Istilah Logika", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Syarat Kondisi (<code>if</code>)</b>", "Pemeriksa kebenaran pertanyaan Ya/Tidak sebelum menjalankan baris perintah.", "<code>if (nilaiUjian &gt;= 75) { ... }</code> — syaratnya berada di dalam kurung biasa <code>(...)</code>."],
+            ["<b>Jalur Cadangan (<code>else</code>)</b>", "Blok perintah yang otomatis berjalan hanya jika syarat <code>if</code> bernilai salah.", "<code>else { print(\"Tetap semangat...\"); }</code>."],
+            ["<b>Perulangan (<code>for Loop</code>)</b>", "Mesin pengulang tugas dari angka awal hingga batas syarat berhenti.", "<code>for (int nomor = 1; nomor &lt;= 3; nomor++)</code> (mulai <code>1</code>; ulang selagi <code>&lt;= 3</code>; tambah <code>+1</code> tiap selesai)."],
+        ],
+        ["22%", "36%", "42%"]
+    ))
 
     parts.append(sec("sec-2-4", "2.4 Mengolah Daftar Data (List, Map) &amp; Membuat Fungsi"))
     parts.append(def_alinea([
@@ -345,6 +375,16 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         '// Membuat mesin fungsi bernama hitungTotal\nint hitungTotal(int harga, int jumlah) {\n  return harga * jumlah;\n}\n\nvoid main() {\n  List<String> menu = ["Nasi Goreng", "Es Teh", "Soto"];\n  print("Menu pertama (indeks 0): ${menu[0]}");\n\n  Map<String, dynamic> siswa = {\n    "nama": "Budi",\n    "nilai": 90,\n  };\n  print("Siswa: ${siswa["nama"]}");\n\n  int bayar = hitungTotal(15000, 2);\n  print("Total bayar: Rp$bayar");\n}',
         "Ingat aturan emas komputer: nomor urut di dalam <code>List</code> selalu dihitung mulai dari angka <b>0</b>, bukan 1!"
     ))
+    parts.append(table_box(
+        ["Istilah Data &amp; Fungsi", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>List (Daftar Berurut)</b>", "Wadah satu baris yang menampung banyak data sesuai nomor urut indeks mulai 0.", "<code>List&lt;String&gt; menu = [\"Nasi Goreng\", ...];</code> (cirinya kurung siku <code>[...]</code>) dan dipanggil memakai <code>menu[0]</code>."],
+            ["<b>Map (Kamus Kunci-Isi)</b>", "Wadah penyimpan banyak informasi memakai label kata kunci yang jelas.", "<code>Map&lt;String, dynamic&gt; siswa = {\"nama\": \"Budi\", ...};</code> (cirinya kurung kurawal <code>{...}</code> berpasangan <code>kunci: isi</code>)."],
+            ["<b>Parameter &amp; Return</b>", "<i>Parameter</i> adalah bahan masukan fungsi; <i>return</i> mengembalikan hasil olahannya.", "<code>int hitungTotal(int harga, int jumlah)</code> (parameter di dalam <code>()</code>) lalu baris <code>return harga * jumlah;</code>."],
+            ["<b>Memanggil Fungsi</b>", "Memerintah fungsi bekerja sambil mengirim angka nyata (<i>argumen</i>).", "<code>hitungTotal(15000, 2)</code> — angka <code>15000</code> masuk ke <code>harga</code> dan <code>2</code> masuk ke <code>jumlah</code>."],
+        ],
+        ["22%", "36%", "42%"]
+    ))
 
     parts.append(sec("sec-2-5", "2.5 Mengenal Class (Cetakan Kue), Objek, &amp; Null Safety (? / ??)"))
     parts.append(def_alinea([
@@ -355,6 +395,17 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         "Dart: Cetakan class Peserta serta penggunaan aman Null Safety (? &amp; ??)",
         'class Peserta {\n  final String nama;\n  final String? hobi; // Tanda "?" berarti kolom hobi boleh kosong (null)\n\n  // Konstruktor: pintu masuk saat membuat kue/objek baru\n  Peserta({required this.nama, this.hobi});\n}\n\nvoid main() {\n  final rina = Peserta(nama: "Rina"); // hobi tidak diisi -> bernilai null\n  String infoHobi = rina.hobi ?? "Belum mengisi hobi";\n  print("${rina.nama} - $infoHobi");\n}',
         "Kata kunci <code>required</code> di depan <code>this.nama</code> mewajibkan pengisian nama agar tidak lupa, sementara <code>??</code> otomatis memakai teks cadangan saat <code>hobi</code> masih <code>null</code>."
+    ))
+    parts.append(table_box(
+        ["Istilah OOP &amp; Keamanan", "Artinya Apa?", "Kodingannya yang Mana?"],
+        [
+            ["<b>Class (Cetakan)</b>", "Denah atau cetakan biru yang merangkum data dan perilaku satu entitas.", "<code>class Peserta { ... }</code> (nama class selalu diawali huruf kapital!)."],
+            ["<b>Properti (Field)</b>", "Variabel ciri khas yang menempel di dalam class.", "<code>final String nama;</code> dan <code>final String? hobi;</code>."],
+            ["<b>Constructor &amp; required</b>", "Fungsi penyambut bernama persis sama dengan class untuk mengisikan nilai awal.", "<code>Peserta({required this.nama, this.hobi});</code> — <code>required</code> artinya wajib diisi saat dipanggil."],
+            ["<b>Object (Hasil Cetakan)</b>", "Wujud nyata yang diciptakan dari class dan disimpan dalam variabel.", "<code>final rina = Peserta(nama: \"Rina\");</code>."],
+            ["<b>Null Safety (<code>?</code> &amp; <code>??</code>)</b>", "Izin kolom boleh kosong (<code>?</code>) dan nilai pengganti darurat jika benar-benar kosong (<code>??</code>).", "<code>String? hobi;</code> serta baris cadangan <code>rina.hobi ?? \"Belum mengisi hobi\"</code>."],
+        ],
+        ["23%", "36%", "41%"]
     ))
     parts.append(callout("best", "Sekilas tentang async &amp; await (Menunggu Pesanan)", "Nanti di Bab 14 saat mengambil data dari internet, kita akan bertemu kata <code>Future</code>, <code>async</code>, dan <code>await</code>. Bayangkan saja seperti memesan kopi di kasir: sembari kopi diracik (proses butuh waktu), kamu menunggu hasilnya dengan <code>await</code> tanpa membekukan layar HP pengguna!"))
 
@@ -546,7 +597,19 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         "Properti <code>debugShowCheckedModeBanner: false</code> menghilangkan pita merah bertuliskan <i>DEBUG</i> di sudut kanan atas agar tampilan makin rapi.",
         allow_break=True
     ))
-    parts.append(ss_fig("ss_05_halo_flutter.png", "Screenshot: Hasil render nyata di mesin Flutter 3.50.1 dari kode AplikasiPertamaku di atas."))
+    parts.append(ss_fig("ss_05_halo_flutter.png", "Screenshot: Hasil render nyata di mesin Flutter 3.50.1 dalam bingkai layar smartphone."))
+    parts.append(table_box(
+        ["Istilah Kode Flutter", "Apa Maksudnya?", "Kodingannya yang Mana? (Trik Huruf Besar vs Huruf Kecil)"],
+        [
+            ["<b>Import Paket Material</b>", "Meminjam seluruh koleksi Widget siap pakai desain Google ke dalam berkas ini.", "Baris pertama: <code>import 'package:flutter/material.dart';</code>."],
+            ["<b>runApp(...)</b>", "Perintah pemanggil pertama dari Flutter untuk menyalakan dan melukis Widget teratas ke layar HP.", "<code>runApp(const AplikasiPertamaku());</code> di dalam <code>void main()</code>."],
+            ["<b>Widget (Huruf Kapital)</b>", "Balok komponen pembentuk tampilan UI maupun pengatur jarak di layar.", "Semua nama berawalan huruf BESAR diikuti kurung <code>(...)</code>: <code>MaterialApp</code>, <code>Scaffold</code>, <code>AppBar</code>, <code>Center</code>, <code>Card</code>, <code>Padding</code>, <code>Column</code>, <code>Icon</code>, <code>Text</code>, <code>ElevatedButton</code>."],
+            ["<b>Properti (Huruf Kecil + <code>:</code>)</b>", "Setelan atau tempat menaruh keterangan/anak di dalam sebuah Widget.", "Semua kata berawalan huruf KECIL diikuti titik dua <code>:</code>: <code>home:</code>, <code>appBar:</code>, <code>title:</code>, <code>body:</code>, <code>child:</code>, <code>children:</code>, <code>onPressed:</code>."],
+            ["<b><code>child:</code> vs <code>children:</code></b>", "<code>child:</code> hanya memuat <b>1</b> Widget anak, sedangkan <code>children: [...]</code> memuat <b>daftar banyak</b> Widget.", "<code>Center(child: Card(...))</code> (tunggal) vs <code>Column(children: [CircleAvatar(...), SizedBox(...), Text(...)])</code> (daftar <code>[...]</code>)."],
+            ["<b><code>const</code> (Konstan)</b>", "Menandai Widget statis yang isinya tetap supaya tidak dilukis ulang berulang kali dan menghemat RAM HP.", "<code>const Text('Halo, Permata!')</code> dan <code>const SizedBox(height: 14)</code>."],
+        ],
+        ["24%", "34%", "42%"]
+    ))
 
     parts.append(ringkasan_bab(5, [
         "Gunakan <code>flutter create nama_proyek</code> berhuruf kecil dan garis bawah untuk merakit kerangka aplikasi baru.",

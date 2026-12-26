@@ -20,11 +20,11 @@ Dokumen ini mencatat hasil audit dan perombakan menyeluruh repositori `ebook-flu
 1. **Kurikulum Terstruktur 16 Bab untuk Pemula Nol:**
    - Memadukan seluruh topik utama ke satu kurikulum terpadu dari **Bab 1 (Kamus Awam & Mental Model Flutter)** dan **Bab 2 (Belajar Dart dari Nol: `main()`, Variabel, `if/else`, `for`, `List/Map`, `class`, & `Null Safety`)** sebelum melangkah ke instalasi Windows/Linux, VS Code, HP fisik, Widget, Layout, ListView/GridView, Material 3, Navigasi, `StatefulWidget`, Formulir & Validasi, REST API JSON, Animasi & Debugging, hingga **Proyek Akhir `CatatKu` & Build APK**.
 2. **Penyelarasan Penuh ke Standar Template PHP PERMATA:**
-   - Ukuran teks `BAB X` dan judul bab seragam (`15.5pt`), format cetak **A5**, *mirrored footer* (`FLUTTER FUNDAMENTAL UNTUK PEMULA`), Daftar Isi bertitik tersinkronisasi 100%, serta Penutup, Lampiran A–C, **Glosarium A–Z bergaya huruf abjad besar (`A`, `B`, `C`...)**, dan Indeks Topik Cepat.
-   - Definisi subbab (`def_alinea`) menggunakan alinea tutur mentor bervariasi **tanpa cetak tebal** dan tanpa pola kaku kamus.
+   - Font dan ukuran teks `BAB X` dan judul bab disamakan persis (`Noto Serif`, `15.5pt`, tebal `700`), format cetak **A5**, *mirrored footer* (`FLUTTER FUNDAMENTAL UNTUK PEMULA`), Daftar Isi bertitik tersinkronisasi 100%, serta Penutup, Lampiran A–C, **Glosarium A–Z bergaya huruf abjad besar (`A`, `B`, `C`...)**, dan Indeks Topik Cepat.
+   - Definisi subbab (`def_alinea`) menggunakan alinea tutur mentor bervariasi **tanpa cetak tebal** dan tanpa pola kaku kamus, dilengkapi tabel **Bedah Istilah &amp; Kodingannya yang Mana?** di setiap bab (Bab 2–16) agar pemula paham arti setiap istilah sekaligus baris kode nyatanya.
    - Blok kode Dart/YAML/JSON **tanpa kartu maupun `border-left`**, dilengkapi pewarnaan sintaks terang ala VS Code baik pada **PDF** maupun berkas **Word (`.docx`)**.
-3. **Ilustrasi Analogi Bersih & Screenshot Asli 1:1 dari Flutter 3.50.1:**
+3. **Ilustrasi Analogi Bersih & Screenshot Asli 1:1 dalam Frame Smartphone:**
    - Menyertakan ilustrasi analogi visual yang bersih dan mudah ditangkap pemula (termasuk ilustrasi AI untuk Variabel/Fungsi, Percabangan/Perulangan, Pohon Widget, dan Analogi Kurir REST API JSON).
-   - Menjalankan widget golden test nyata di **Flutter SDK 3.50.1** melalui [`scripts/generate_screenshots.py`](scripts/generate_screenshots.py) untuk menghasilkan **13 screenshot antarmuka asli Flutter** sehingga kode dan tampilan 100% akurat.
+   - Menjalankan widget golden test nyata beresolusi potret mobile (`320x540`) di **Flutter SDK 3.50.1** melalui [`scripts/generate_screenshots.py`](scripts/generate_screenshots.py) lalu membingkainya ke dalam cangkang smartphone potret ramping (bezel, tombol samping, kamera notch/status bar, dan home indicator bar) agar 100% menyerupai layar ponsel sungguhan serta akurat 1:1 dengan kode.
 4. **Keluaran Ganda di `result/`:**
    - Menyimpan hasil akhir di `result/BUKU AJAR FLUTTER PERMATA.pdf` serta versi Word siap sunting `result/BUKU AJAR FLUTTER PERMATA.docx` melalui [`scripts/export_docx.py`](scripts/export_docx.py).

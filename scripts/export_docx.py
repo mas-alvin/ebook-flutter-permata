@@ -444,8 +444,8 @@ def _walk_nodes(doc: Document, container):
                 img_path = _resolve_img_path(img_el[0].get("src") or "")
                 if img_path:
                     is_ss = "ss-img" in (img_el[0].get("class") or "").split()
-                    mw = 80.0 if is_ss else 112.0
-                    mh = 76.0 if is_ss else 70.0
+                    mw = 62.0 if is_ss else 112.0
+                    mh = 82.0 if is_ss else 70.0
                     pw, ph = _fit_picture(img_path, max_w_mm=mw, max_h_mm=mh)
                     pi = doc.add_paragraph()
                     pi.alignment = WD_ALIGN_PARAGRAPH.CENTER

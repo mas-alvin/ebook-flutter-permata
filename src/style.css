@@ -220,7 +220,7 @@ html, body {
   top: 52%;
   left: 55%;
   transform: translate(-50%, -50%);
-  font-family: 'Noto Sans', 'Liberation Sans', sans-serif;
+  font-family: 'Noto Serif', 'Liberation Serif', Georgia, serif;
   font-size: 15.5pt;
   font-weight: 700;
   color: #0f172a;
@@ -458,7 +458,7 @@ table.book-table tr:nth-child(even) td {
 
 .figure-block img.ss-img {
   max-width: 72%;
-  max-height: 76mm;
+  max-height: 82mm;
   width: auto;
   height: auto;
   display: block;
