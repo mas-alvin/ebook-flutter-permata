@@ -192,10 +192,11 @@ def table_box(headers: list[str], rows: list[list[str]], col_widths: list[str] |
 </table>\n"""
 
 
-def orig_fig(filename: str, caption: str, max_h: str = "") -> str:
+def orig_fig(filename: str, caption: str, from_screenshots: bool = False, max_h: str = "") -> str:
+    folder = "screenshots" if from_screenshots else "original"
     style = f' style="max-height:{max_h}"' if max_h else ""
     return f"""<div class="figure-block">
-  <img class="orig-img" src="../assets/original/{filename}" alt="{html.escape(caption)}"{style}>
+  <img class="orig-img" src="../assets/{folder}/{filename}" alt="{html.escape(caption)}"{style}>
   <div class="figure-caption">{caption}</div>
 </div>\n"""
 

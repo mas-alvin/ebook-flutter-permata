@@ -449,14 +449,18 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         "Pada sistem operasi Windows, dua rintangan paling sering dialami pemula adalah salah menaruh folder instalasi ke lokasi berspasi dan lupa memperkenalkan perintah terminal ke sistem. Peringatan paling penting: jangan pernah menaruh folder Flutter ke dalam <code>C:\\Program Files\\</code> karena mengandung spasi dan penguncian hak administrator; buatlah folder bersih tanpa spasi seperti <code>C:\\src\\flutter</code>.",
         "Selain lokasi folder, kita juga perlu mendaftarkan alamat folder <code>C:\\src\\flutter\\bin</code> ke dalam Environment Variable <i>PATH</i> Windows supaya terminal PowerShell maupun Command Prompt di folder mana pun langsung mengenali perintah <code>flutter</code>."
     ]))
-    parts.append(illus_fig("bab0_setup_flow.jpg", "Gambar: Peta alur persiapan dan instalasi Flutter SDK baik di lingkungan Linux maupun Windows.", max_h="64mm"))
+    parts.append(illus_fig("bab0_setup_flow.jpg", "Gambar: Peta alur persiapan dan instalasi Flutter SDK baik di lingkungan Linux maupun Windows.", max_h="58mm"))
     parts.append("""<ol>
-      <li><b>Pasang Git for Windows:</b> Unduh installer 64-bit dari situs resmi <code>git-scm.com</code> dan instal hingga selesai agar Flutter bisa memperbarui paket.</li>
-      <li><b>Aktifkan Developer Mode Windows:</b> Buka <i>Settings &rarr; Privacy &amp; security &rarr; For developers</i> lalu aktifkan sakelar <i>Developer Mode</i>.</li>
-      <li><b>Ekstrak Flutter SDK:</b> Unduh berkas ZIP Windows dari <code>docs.flutter.dev</code> lalu ekstrak isinya tepat ke <code>C:\\src\\flutter</code>.</li>
-      <li><b>Daftarkan Environment Variable PATH:</b> Tekan tombol Windows, ketik <code>env</code>, pilih <i>Edit the system environment variables &rarr; Environment Variables &rarr; User variables &rarr; Path &rarr; New</i>, lalu tempel <code>C:\\src\\flutter\\bin</code> dan klik OK.</li>
-      <li><b>Pasang Android Studio:</b> Instal Android Studio agar mendapatkan Android SDK beserta lisensi resmi untuk menjalankan aplikasi Android.</li>
+      <li><b>Langkah 1 &mdash; Buka Situs Resmi Flutter di Browser:</b> Buka Google Chrome dan kunjungi <code>https://docs.flutter.dev/<wbr>install</code>. Pilih tombol biru <b>Install with VS Code</b> (panah 1 untuk instalasi otomatis lewat ekstensi VS Code) atau tombol <b>Download SDK and install</b> (panah 2 jika ingin mengunduh berkas <code>.zip</code> manual lalu pilih <b>Windows</b>).</li>
+      <li><b>Langkah 2 &mdash; Pasang Git &amp; Aktifkan Developer Mode:</b> Unduh Git for Windows dari <code>https://git-scm.com/downloads</code> dan instal hingga selesai. Lalu tekan tombol Windows, buka <i>Settings &rarr; Privacy &amp; security &rarr; For developers</i>, dan geser aktifkan <b>Developer Mode</b>.</li>
+      <li><b>Langkah 3 &mdash; Ekstrak ZIP ke <code>C:\\src\\flutter</code>:</b> Buat folder baru di drive <code>C:\\src</code>, lalu ekstrak seluruh isi arsip ZIP Flutter SDK ke dalamnya sehingga file <code>flutter.bat</code> berada persis di jalur <code>C:\\src\\flutter\\bin</code> (panah 1 pada gambar di bawah).</li>
+      <li><b>Langkah 4 &mdash; Daftarkan Environment Variable PATH:</b> Tekan tombol Windows, ketik <code>env</code>, pilih <i>Edit the system environment variables</i> &rarr; klik tombol <b>Environment Variables...</b> &rarr; pada daftar <i>User variables</i> klik baris <b>Path</b> lalu klik <b>Edit...</b> &rarr; klik tombol <b>New</b> (panah 2), ketik persis <code>C:\\src\\flutter\\bin</code> (panah 3), lalu klik <b>OK</b> (panah 4) untuk menyimpan.</li>
+      <li><b>Langkah 5 &mdash; Pasang Android Studio &amp; Command-line Tools:</b> Buka Chrome ke alamat <code>https://developer.android.com/<wbr>studio</code>, klik tombol putih <b>Download Android Studio</b> (panah 1) lalu pasang hingga tuntas. Setelah selesai, buka Android Studio &rarr; klik menu <b>More Actions &rarr; SDK Manager</b> &rarr; buka tab <b>SDK Tools</b> (panah 1), beri centang kotak <b>Android SDK Command-line Tools (latest)</b> (panah 2), lalu klik <b>Apply</b> (panah 3) dan <b>OK</b> agar Flutter bisa berkomunikasi dengan SDK Android.</li>
     </ol>""")
+    parts.append(orig_fig("ss_setup_01_flutter_web.png", "Screenshot Browser: Halaman resmi docs.flutter.dev/install dengan pilihan Install with VS Code (1) atau Download SDK manual (2).", from_screenshots=True, max_h="58mm"))
+    parts.append(orig_fig("ss_setup_02_win_path.png", "Screenshot Windows: Ekstrak folder SDK ke C:\\src\\flutter\\bin (1), lalu tekan New (2), isi C:\\src\\flutter\\bin (3), dan klik OK (4) di pengaturan PATH.", from_screenshots=True, max_h="56mm"))
+    parts.append(orig_fig("ss_setup_03_android_studio.png", "Screenshot Browser: Halaman resmi developer.android.com/studio dengan tombol unduhan Android Studio (panah 1).", from_screenshots=True, max_h="56mm"))
+    parts.append(orig_fig("ss_setup_03b_sdk_manager.png", "Screenshot Android Studio: Tab SDK Tools (1), centang Android SDK Command-line Tools (2), lalu tekan Apply (3).", from_screenshots=True, max_h="52mm"))
 
     parts.append(sec("sec-3-3", "3.3 Instalasi Flutter di Linux &amp; Akselerasi KVM Emulator"))
     parts.append(def_alinea([
@@ -497,8 +501,14 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
 
     parts.append(sec("sec-4-1", "4.1 Memasang Extension Wajib Flutter &amp; Dart di VS Code"))
     parts.append(def_alinea([
-        "Walaupun kode Dart bisa diketik di editor teks apa pun, memakai Visual Studio Code (VS Code) tanpa ekstensi resmi ibarat bekerja dengan mata tertutup karena tidak ada koreksi otomatis atau tombol jalankan instan. Buka tab <i>Extensions</i> di panel kiri VS Code (pintasan <code>Ctrl + Shift + X</code>), cari <i>Flutter</i> terbitan resmi <i>Dart Code</i>, lalu klik <i>Install</i>—otomatis ekstensi pendamping <i>Dart</i> ikut terpasang sekaligus.",
+        "Walaupun kode Dart bisa diketik di editor teks apa pun, memakai Visual Studio Code (VS Code) tanpa ekstensi resmi ibarat bekerja dengan mata tertutup karena tidak ada koreksi otomatis atau tombol jalankan instan. Unduh VS Code dari situs resminya, kemudian pasang ekstensi resmi bernama Flutter agar pelengkap otomatis, pewarnaan Widget, serta pemilih layar HP langsung muncul siap pakai.",
     ]))
+    parts.append("""<ol>
+      <li><b>Langkah 1 &mdash; Unduh &amp; Pasang VS Code:</b> Buka Chrome menuju <code>https://code.visualstudio.com/<wbr>download</code>, lalu klik tombol <b>Download (x64 &middot; User Installer)</b> pada kartu <b>Windows</b> (panah 1). Saat menginstal, pastikan kotak <i>Add to PATH</i> dicentang sebelum menekan <i>Next</i> hingga <i>Install</i> selesai.</li>
+      <li><b>Langkah 2 &mdash; Pasang Ekstensi Flutter di VS Code:</b> Buka aplikasi VS Code, klik ikon kotak-kotak <b>Extensions</b> di bilah kiri paling bawah atau tekan <code>Ctrl + Shift + X</code> (panah 1), ketik kata <b>Flutter</b> pada kolom pencarian paling atas (panah 2), lalu klik tombol biru <b>Install</b> milik <i>Dart-Code</i> (panah 3)&mdash;otomatis ekstensi pendamping <b>Dart</b> ikut terpasang serentak.</li>
+    </ol>""")
+    parts.append(orig_fig("ss_setup_04_vscode_dl.png", "Screenshot Browser: Halaman download Visual Studio Code di code.visualstudio.com dengan panah merah ke installer Windows (1).", from_screenshots=True, max_h="56mm"))
+    parts.append(orig_fig("ss_setup_04b_vscode_ext.png", "Screenshot VS Code: Klik ikon Extensions (1), ketik Flutter pada kolom cari (2), lalu klik Install (3).", from_screenshots=True, max_h="54mm"))
 
     parts.append(sec("sec-4-2", "4.2 Mengaktifkan Garis Pemandu Widget (UI Guides) &amp; settings.json"))
     parts.append(def_alinea([
@@ -516,15 +526,17 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         "Apabila laptopmu memiliki RAM 8 GB, menjalankan emulator virtual bersamaan dengan VS Code bisa membuat komputer terasa berat dan lambat. Solusi paling enteng dan menyenangkan adalah mencolokkan HP Android aslimu sendiri lewat kabel data USB agar aplikasi langsung meluncur nyata di genggaman tanganmu melalui fitur <i>USB Debugging</i>.",
     ]))
     parts.append("""<ol>
-      <li><b>Aktifkan Mode Pengembang (Developer Options):</b> Buka menu <i>Pengaturan / Settings &rarr; Tentang Ponsel (About Phone)</i> di HP Androidmu, lalu ketuk baris tulisan <b>Nomor Bentukan (Build Number)</b> sebanyak <b>7 kali berturut-turut</b> hingga muncul pesan singkat <i>"Anda kini menjadi developer"</i>.</li>
-      <li><b>Nyalakan USB Debugging:</b> Masuk kembali ke <i>Sistem &rarr; Opsi Pengembang (Developer Options)</i> lalu geser aktifkan sakelar <b>USB Debugging</b>.</li>
-      <li><b>Colokkan Kabel &amp; Beri Izin:</b> Sambungkan HP ke laptop via kabel data USB yang bagus (bukan kabel charger putus data), lalu pilih mode <i>Transfer File (MTP)</i> dan tekan <b>Izinkan / Allow</b> saat layar HP meminta konfirmasi sidik jari komputer.</li>
+      <li><b>Aktifkan Mode Pengembang (Developer Options):</b> Buka menu <i>Pengaturan / Settings &rarr; Tentang Ponsel (About Phone)</i> di HP Androidmu, lalu ketuk baris tulisan <b>Nomor Bentukan (Build Number)</b> sebanyak <b>7 kali berturut-turut</b> (panah 1) hingga muncul pesan singkat <i>"Anda kini menjadi developer"</i>.</li>
+      <li><b>Nyalakan USB Debugging:</b> Masuk kembali ke <i>Sistem &rarr; Opsi Pengembang (Developer Options)</i> lalu geser sakelar <b>USB Debugging</b> hingga berwarna biru aktif (panah 2).</li>
+      <li><b>Colokkan Kabel &amp; Beri Izin:</b> Sambungkan HP ke laptop via kabel data USB yang bagus (bukan kabel charger putus data), pilih mode <i>Transfer File (MTP)</i>, lalu centang <i>Selalu izinkan dari komputer ini</i> dan ketuk <b>Izinkan</b> saat pop-up konfirmasi muncul di layar HP (panah 3).</li>
     </ol>""")
+    parts.append(orig_fig("ss_setup_05_hp_usb_debug.png", "Panduan Visual HP Android: Ketuk Nomor Bentukan 7x (1), aktifkan USB Debugging (2), dan ketuk Izinkan saat kabel USB dicolokkan (3).", from_screenshots=True, max_h="54mm"))
 
     parts.append(sec("sec-4-4", "4.4 Menyiapkan Android Emulator &amp; Memilih Perangkat Target"))
     parts.append(def_alinea([
         "Jika kamu sedang tidak membawa kabel USB atau ingin menjajal aplikasi di bermacam ukuran layar tanpa membeli banyak ponsel fisik, kamu bisa menyiapkan ponsel virtual di layar laptop lewat fitur <i>Device Manager</i> bawaan Android Studio. Setelah ponsel fisik terhubung atau emulator menyala, periksa daftar layar siap pakai dari terminal memakai perintah <code>flutter devices</code>.",
     ]))
+    parts.append(orig_fig("ss_setup_06_vscode_device.png", "Screenshot VS Code: Klik bilah pemilih perangkat di pojok kiri/kanan bawah (panah 1) untuk memilih HP Android, Emulator, atau Chrome.", from_screenshots=True, max_h="56mm"))
     parts.append(term_box(
         "Terminal: Melihat daftar perangkat &amp; memilih target jalankan aplikasi",
         "# Cek seluruh perangkat terhubung (HP fisik, Emulator, Chrome Desktop)\nflutter devices\n\n# Jika lebih dari satu layar aktif, pilih perangkat spesifik sesuai ID-nya\nflutter run -d chrome",
