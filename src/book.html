@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Flutter Fundamental Untuk Pemula - PERMATA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="cover-page">
+  <img src="../assets/original/cover_flutter.jpg" alt="Cover Buku Flutter Fundamental Untuk Pemula">
+</div>
+
+<!-- PAGE 2: TITLE & CREDITS -->
+<div class="title-page">
+  <div>
+    <div class="book-title">FLUTTER FUNDAMENTAL UNTUK PEMULA</div>
+    <div class="book-subtitle">Panduan Langkah Demi Langkah Membangun Aplikasi Mobile Modern dari Nol Mutlak</div>
+  </div>
+  <div class="edition-block">
+    EDISI TERBARU 2026<br>
+    Disusun untuk Pemula Tanpa Pengalaman Pemrograman
+  </div>
+  <div class="credits-block">
+    <b>Penulis:</b> Alfiansyah<br>
+    <b>Komunitas:</b> PERMATA (Persatuan Mahasiswa Teknik Informatika)<br>
+    <b>Cakupan:</b> Dasar Dart dari Nol, Setup VS Code, Widget &amp; Layout, State, REST API, hingga Build APK
+  </div>
+</div>
+
+<!-- PAGE 3: HAK CIPTA -->
+<div class="page-break" id="hak-cipta">
+  <h1 class="section-heading-center">KETENTUAN HAK CIPTA</h1>
+  <p>Sanksi Pelanggaran Undang-Undang Republik Indonesia Nomor 28 Tahun 2014 tentang Hak Cipta Pasal 113:</p>
+  <ol>
+    <li>Setiap Orang yang dengan tanpa hak melakukan pelanggaran hak ekonomi sebagaimana dimaksud dalam Pasal 9 ayat (1) huruf i untuk Penggunaan Secara Komersial dipidana dengan pidana penjara paling lama 1 (satu) tahun dan/atau pidana denda paling banyak Rp100.000.000,00 (seratus juta rupiah).</li>
+    <li>Setiap Orang yang dengan tanpa hak dan/atau tanpa izin Pencipta atau pemegang Hak Cipta melakukan pelanggaran hak ekonomi Pencipta sebagaimana dimaksud dalam Pasal 9 ayat (1) huruf c, huruf d, huruf f, dan/atau huruf h untuk Penggunaan Secara Komersial dipidana dengan pidana penjara paling lama 3 (tiga) tahun dan/atau pidana denda paling banyak Rp500.000.000,00 (lima ratus juta rupiah).</li>
+    <li>Setiap Orang yang dengan tanpa hak dan/atau tanpa izin Pencipta atau pemegang Hak Cipta melakukan pelanggaran hak ekonomi Pencipta sebagaimana dimaksud dalam Pasal 9 ayat (1) huruf a, huruf b, huruf e, dan/atau huruf g untuk Penggunaan Secara Komersial dipidana dengan pidana penjara paling lama 4 (empat) tahun dan/atau pidana denda paling banyak Rp1.000.000.000,00 (satu miliar rupiah).</li>
+  </ol>
+</div>
+
+<!-- PAGE 4: KATA PENGANTAR -->
+<div class="page-break" id="kata-pengantar">
+  <h1 class="section-heading-center">KATA PENGANTAR</h1>
+  <p>Puji syukur ke hadirat Tuhan Yang Maha Esa atas tersusunnya buku ajar <b>Flutter Fundamental Untuk Pemula</b> ini sebagai bagian dari seri belajar pemrograman komunitas <b>PERMATA (Persatuan Mahasiswa Teknik Informatika)</b>.</p>
+  <p>Berbeda dari buku teknis lain yang langsung mengandaikan pembacanya sudah mahir mengoding sebelumnya, buku ini dirancang khusus untuk pelajar, mahasiswa baru, maupun pemula yang <b>belum pernah mengenal dunia pemrograman sama sekali</b>. Setiap konsep diperkenalkan bertahap memakai bahasa sehari-hari, gambar analogi visual yang bersih dan mudah ditangkap, serta kode berwarna yang langsung sesuai dengan tampilan asli antarmuka Flutter.</p>
+  <p>Kita akan memulai perjalanan dari memahami cara kerja komputer dan bahasa Dart dari nol mutlak, memasang alat kerja di Windows maupun Linux, merakit balok penyusun layar bernama <i>Widget</i>, mengatur tata letak yang tidak terpotong di layar HP kecil maupun besar, membaca data internet, hingga menghasilkan berkas <code>.apk</code> yang bisa langsung dipasang di ponselmu sendiri.</p>
+  <p>Terima kasih kepada seluruh pengurus PERMATA dan rekan-rekan mentor yang turut meninjau buku ini. Jangan ragu mengetik ulang setiap contoh kode dan berani mencoba—setiap programmer hebat pun selalu memulai dari baris kode pertamanya.</p>
+  <p style="text-align:right;margin-top:16pt;"><b>Pamekasan, 2026<br>Alfiansyah &amp; Tim Penulis PERMATA</b></p>
+</div>
+
+<!-- PAGE 5+: DAFTAR ISI -->
+<div class="page-break" id="daftar-isi">
+  <h1 class="section-heading-center" style="margin-bottom:2pt;">DAFTAR ISI</h1>
+  <div style="font-family:'Noto Sans',sans-serif;font-weight:700;font-size:9pt;color:#0f4c6c;margin-bottom:6pt;">Contents</div>
+  <div class="toc-list">
+    <a class="toc-row toc-ch" href="#hak-cipta"><span class="toc-title">KETENTUAN HAK CIPTA</span><span class="toc-dots"></span><span class="toc-pg">3</span></a>
+<a class="toc-row toc-ch" href="#kata-pengantar"><span class="toc-title">KATA PENGANTAR</span><span class="toc-dots"></span><span class="toc-pg">4</span></a>
+<a class="toc-row toc-ch" href="#daftar-isi"><span class="toc-title">DAFTAR ISI</span><span class="toc-dots"></span><span class="toc-pg">5</span></a>
+<a class="toc-row toc-ch" href="#bab-1"><span class="toc-title">BAB 1 Mengenal Dunia Aplikasi Mobile &amp; Keajaiban Flutter</span><span class="toc-dots"></span><span class="toc-pg">9</span></a>
+<a class="toc-row toc-sub" href="#sec-1-1"><span class="toc-title">1.1 Mengapa Aplikasi HP Dibangun Berbeda &amp; Apa Itu Flutter?</span><span class="toc-dots"></span><span class="toc-pg">9</span></a>
+<a class="toc-row toc-sub" href="#sec-1-2"><span class="toc-title">1.2 Kamus Istilah Dasar Aplikasi Mobile untuk Pemula Nol</span><span class="toc-dots"></span><span class="toc-pg">10</span></a>
+<a class="toc-row toc-sub" href="#sec-1-3"><span class="toc-title">1.3 Mengenal Bahasa Dart &amp; Cara Kerja Hot Reload vs Rilis Cepat</span><span class="toc-dots"></span><span class="toc-pg">11</span></a>
+<a class="toc-row toc-sub" href="#sec-1-4"><span class="toc-title">1.4 Mengenal Arsitektur Flutter (Framework, Engine, &amp; Embedder)</span><span class="toc-dots"></span><span class="toc-pg">12</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-1"><span class="toc-title">Ringkasan Bab 1</span><span class="toc-dots"></span><span class="toc-pg">12</span></a>
+<a class="toc-row toc-sub" href="#latihan-1"><span class="toc-title">Latihan Bab 1</span><span class="toc-dots"></span><span class="toc-pg">13</span></a>
+<a class="toc-row toc-ch" href="#bab-2"><span class="toc-title">BAB 2 Belajar Dasar Pemrograman Dart dari Nol Mutlak</span><span class="toc-dots"></span><span class="toc-pg">14</span></a>
+<a class="toc-row toc-sub" href="#sec-2-1"><span class="toc-title">2.1 Program Pertama: Memahami main() dan Perintah print()</span><span class="toc-dots"></span><span class="toc-pg">14</span></a>
+<a class="toc-row toc-sub" href="#sec-2-2"><span class="toc-title">2.2 Variabel (Kotak Data) &amp; Tipe Data Dasar (String, int, bool)</span><span class="toc-dots"></span><span class="toc-pg">14</span></a>
+<a class="toc-row toc-sub" href="#sec-2-3"><span class="toc-title">2.3 Logika Keputusan (if / else) &amp; Perulangan (for)</span><span class="toc-dots"></span><span class="toc-pg">16</span></a>
+<a class="toc-row toc-sub" href="#sec-2-4"><span class="toc-title">2.4 Mengolah Daftar Data (List, Map) &amp; Membuat Fungsi</span><span class="toc-dots"></span><span class="toc-pg">17</span></a>
+<a class="toc-row toc-sub" href="#sec-2-5"><span class="toc-title">2.5 Mengenal Class (Cetakan Kue), Objek, &amp; Null Safety (? / ??)</span><span class="toc-dots"></span><span class="toc-pg">18</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-2"><span class="toc-title">Ringkasan Bab 2</span><span class="toc-dots"></span><span class="toc-pg">19</span></a>
+<a class="toc-row toc-sub" href="#latihan-2"><span class="toc-title">Latihan Bab 2</span><span class="toc-dots"></span><span class="toc-pg">20</span></a>
+<a class="toc-row toc-ch" href="#bab-3"><span class="toc-title">BAB 3 Persiapan Laptop &amp; Instalasi Flutter Step-by-Step</span><span class="toc-dots"></span><span class="toc-pg">21</span></a>
+<a class="toc-row toc-sub" href="#sec-3-1"><span class="toc-title">3.1 Memeriksa Spesifikasi Laptop (RAM, SSD, &amp; Virtualisasi)</span><span class="toc-dots"></span><span class="toc-pg">21</span></a>
+<a class="toc-row toc-sub" href="#sec-3-2"><span class="toc-title">3.2 Instalasi di Windows: Git, Ekstrak C:\src\flutter, &amp; PATH</span><span class="toc-dots"></span><span class="toc-pg">21</span></a>
+<a class="toc-row toc-sub" href="#sec-3-3"><span class="toc-title">3.3 Instalasi Flutter di Linux &amp; Akselerasi KVM Emulator</span><span class="toc-dots"></span><span class="toc-pg">23</span></a>
+<a class="toc-row toc-sub" href="#sec-3-4"><span class="toc-title">3.4 Membaca Hasil Pemeriksaan Kesehatan via flutter doctor</span><span class="toc-dots"></span><span class="toc-pg">23</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-3"><span class="toc-title">Ringkasan Bab 3</span><span class="toc-dots"></span><span class="toc-pg">24</span></a>
+<a class="toc-row toc-sub" href="#latihan-3"><span class="toc-title">Latihan Bab 3</span><span class="toc-dots"></span><span class="toc-pg">25</span></a>
+<a class="toc-row toc-ch" href="#bab-4"><span class="toc-title">BAB 4 Mengatur VS Code, Emulator, &amp; Menghubungkan HP Asli</span><span class="toc-dots"></span><span class="toc-pg">26</span></a>
+<a class="toc-row toc-sub" href="#sec-4-1"><span class="toc-title">4.1 Memasang Extension Wajib Flutter &amp; Dart di VS Code</span><span class="toc-dots"></span><span class="toc-pg">26</span></a>
+<a class="toc-row toc-sub" href="#sec-4-2"><span class="toc-title">4.2 Mengaktifkan Garis Pemandu Widget (UI Guides) &amp; settings.json</span><span class="toc-dots"></span><span class="toc-pg">26</span></a>
+<a class="toc-row toc-sub" href="#sec-4-3"><span class="toc-title">4.3 Menghubungkan Ponsel Android Sendiri (USB Debugging)</span><span class="toc-dots"></span><span class="toc-pg">27</span></a>
+<a class="toc-row toc-sub" href="#sec-4-4"><span class="toc-title">4.4 Menyiapkan Android Emulator &amp; Memilih Perangkat Target</span><span class="toc-dots"></span><span class="toc-pg">28</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-4"><span class="toc-title">Ringkasan Bab 4</span><span class="toc-dots"></span><span class="toc-pg">28</span></a>
+<a class="toc-row toc-sub" href="#latihan-4"><span class="toc-title">Latihan Bab 4</span><span class="toc-dots"></span><span class="toc-pg">29</span></a>
+<a class="toc-row toc-ch" href="#bab-5"><span class="toc-title">BAB 5 Proyek Flutter Pertamaku &amp; Anatomi Folder Proyek</span><span class="toc-dots"></span><span class="toc-pg">30</span></a>
+<a class="toc-row toc-sub" href="#sec-5-1"><span class="toc-title">5.1 Membuat Proyek Perdana dengan flutter create &amp; flutter run</span><span class="toc-dots"></span><span class="toc-pg">30</span></a>
+<a class="toc-row toc-sub" href="#sec-5-2"><span class="toc-title">5.2 Peta Folder Proyek: lib/main.dart, pubspec.yaml, &amp; Lainnya</span><span class="toc-dots"></span><span class="toc-pg">31</span></a>
+<a class="toc-row toc-sub" href="#sec-5-3"><span class="toc-title">5.3 Perbedaan Hot Reload (r), Hot Restart (R), dan Stop (q)</span><span class="toc-dots"></span><span class="toc-pg">31</span></a>
+<a class="toc-row toc-sub" href="#sec-5-4"><span class="toc-title">5.4 Praktik Kilat: Menulis Aplikasi Pertamaku &quot;Halo, Permata!&quot;</span><span class="toc-dots"></span><span class="toc-pg">32</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-5"><span class="toc-title">Ringkasan Bab 5</span><span class="toc-dots"></span><span class="toc-pg">34</span></a>
+<a class="toc-row toc-sub" href="#latihan-5"><span class="toc-title">Latihan Bab 5</span><span class="toc-dots"></span><span class="toc-pg">35</span></a>
+<a class="toc-row toc-ch" href="#bab-6"><span class="toc-title">BAB 6 Memahami Widget: Balok Lego Penyusun Layar Flutter</span><span class="toc-dots"></span><span class="toc-pg">36</span></a>
+<a class="toc-row toc-sub" href="#sec-6-1"><span class="toc-title">6.1 Filosofi &quot;Semua Adalah Widget&quot; &amp; Membaca Pohon Widget</span><span class="toc-dots"></span><span class="toc-pg">36</span></a>
+<a class="toc-row toc-sub" href="#sec-6-2"><span class="toc-title">6.2 Rangka Utama Satu Layar: MaterialApp &amp; Scaffold</span><span class="toc-dots"></span><span class="toc-pg">37</span></a>
+<a class="toc-row toc-sub" href="#sec-6-3"><span class="toc-title">6.3 Widget Tampilan Tetap (StatelessWidget) &amp; Cara Memecah Komponen</span><span class="toc-dots"></span><span class="toc-pg">39</span></a>
+<a class="toc-row toc-sub" href="#sec-6-4"><span class="toc-title">6.4 Mengenal BuildContext &amp; Kata Kunci const Agar Aplikasi Ringan</span><span class="toc-dots"></span><span class="toc-pg">40</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-6"><span class="toc-title">Ringkasan Bab 6</span><span class="toc-dots"></span><span class="toc-pg">40</span></a>
+<a class="toc-row toc-sub" href="#latihan-6"><span class="toc-title">Latihan Bab 6</span><span class="toc-dots"></span><span class="toc-pg">41</span></a>
+<a class="toc-row toc-ch" href="#bab-7"><span class="toc-title">BAB 7 Tata Letak Dasar (Container, Row, Column, &amp; Stack)</span><span class="toc-dots"></span><span class="toc-pg">42</span></a>
+<a class="toc-row toc-sub" href="#sec-7-1"><span class="toc-title">7.1 Mengatur Kotak, Garis, Padding, &amp; Margin dengan Container</span><span class="toc-dots"></span><span class="toc-pg">42</span></a>
+<a class="toc-row toc-sub" href="#sec-7-2"><span class="toc-title">7.2 Menjajarkan Elemen Mendatar (Row) &amp; Menurun (Column)</span><span class="toc-dots"></span><span class="toc-pg">44</span></a>
+<a class="toc-row toc-sub" href="#sec-7-3"><span class="toc-title">7.3 Membagi Ruang Proporsional dengan Expanded, Flexible, &amp; Spacer</span><span class="toc-dots"></span><span class="toc-pg">45</span></a>
+<a class="toc-row toc-sub" href="#sec-7-4"><span class="toc-title">7.4 Menumpuk Elemen Berlapis Memakai Stack &amp; Positioned</span><span class="toc-dots"></span><span class="toc-pg">46</span></a>
+<a class="toc-row toc-sub" href="#sec-7-5"><span class="toc-title">7.5 Mengatasi Error Klasik Garis Belang Kuning-Hitam (Overflow)</span><span class="toc-dots"></span><span class="toc-pg">47</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-7"><span class="toc-title">Ringkasan Bab 7</span><span class="toc-dots"></span><span class="toc-pg">48</span></a>
+<a class="toc-row toc-sub" href="#latihan-7"><span class="toc-title">Latihan Bab 7</span><span class="toc-dots"></span><span class="toc-pg">49</span></a>
+<a class="toc-row toc-ch" href="#bab-8"><span class="toc-title">BAB 8 Widget Inti Antarmuka: Teks, Gambar, Ikon, &amp; Tombol</span><span class="toc-dots"></span><span class="toc-pg">50</span></a>
+<a class="toc-row toc-sub" href="#sec-8-1"><span class="toc-title">8.1 Menata Huruf Rapi Memakai Text &amp; TextStyle</span><span class="toc-dots"></span><span class="toc-pg">50</span></a>
+<a class="toc-row toc-sub" href="#sec-8-2"><span class="toc-title">8.2 Menampilkan Ikon &amp; Foto Lokal dengan Pengaturan pubspec.yaml</span><span class="toc-dots"></span><span class="toc-pg">50</span></a>
+<a class="toc-row toc-sub" href="#sec-8-3"><span class="toc-title">8.3 Ragam Tombol Aksi: ElevatedButton, OutlinedButton, &amp; TextButton</span><span class="toc-dots"></span><span class="toc-pg">51</span></a>
+<a class="toc-row toc-sub" href="#sec-8-4"><span class="toc-title">8.4 Studi Kasus Lengkap: Merakit KartuIdentitasMagang</span><span class="toc-dots"></span><span class="toc-pg">52</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-8"><span class="toc-title">Ringkasan Bab 8</span><span class="toc-dots"></span><span class="toc-pg">53</span></a>
+<a class="toc-row toc-sub" href="#latihan-8"><span class="toc-title">Latihan Bab 8</span><span class="toc-dots"></span><span class="toc-pg">54</span></a>
+<a class="toc-row toc-ch" href="#bab-9"><span class="toc-title">BAB 9 Menampilkan Daftar Banyak Data (ListView &amp; GridView)</span><span class="toc-dots"></span><span class="toc-pg">55</span></a>
+<a class="toc-row toc-sub" href="#sec-9-1"><span class="toc-title">9.1 Mengapa ListView.builder Lebih Aman daripada Column Panjang</span><span class="toc-dots"></span><span class="toc-pg">55</span></a>
+<a class="toc-row toc-sub" href="#sec-9-2"><span class="toc-title">9.2 Menyusun Daftar Kontak Memakai ListView, Card, &amp; ListTile</span><span class="toc-dots"></span><span class="toc-pg">56</span></a>
+<a class="toc-row toc-sub" href="#sec-9-3"><span class="toc-title">9.3 Merangkai Etalase Banyak Kolom Memakai GridView.builder</span><span class="toc-dots"></span><span class="toc-pg">57</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-9"><span class="toc-title">Ringkasan Bab 9</span><span class="toc-dots"></span><span class="toc-pg">58</span></a>
+<a class="toc-row toc-sub" href="#latihan-9"><span class="toc-title">Latihan Bab 9</span><span class="toc-dots"></span><span class="toc-pg">59</span></a>
+<a class="toc-row toc-ch" href="#bab-10"><span class="toc-title">BAB 10 Pewarnaan, Tema Aplikasi (ThemeData), &amp; Material 3</span><span class="toc-dots"></span><span class="toc-pg">60</span></a>
+<a class="toc-row toc-sub" href="#sec-10-1"><span class="toc-title">10.1 Mengenal Material Design 3 &amp; ColorScheme.fromSeed</span><span class="toc-dots"></span><span class="toc-pg">60</span></a>
+<a class="toc-row toc-sub" href="#sec-10-2"><span class="toc-title">10.2 Mengaktifkan Mode Terang &amp; Mode Gelap Otomatis</span><span class="toc-dots"></span><span class="toc-pg">61</span></a>
+<a class="toc-row toc-sub" href="#sec-10-3"><span class="toc-title">10.3 Mengambil Warna Tema Terpusat via Theme.of(context)</span><span class="toc-dots"></span><span class="toc-pg">62</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-10"><span class="toc-title">Ringkasan Bab 10</span><span class="toc-dots"></span><span class="toc-pg">63</span></a>
+<a class="toc-row toc-sub" href="#latihan-10"><span class="toc-title">Latihan Bab 10</span><span class="toc-dots"></span><span class="toc-pg">63</span></a>
+<a class="toc-row toc-ch" href="#bab-11"><span class="toc-title">BAB 11 Berpindah Antarlayar Menggunakan Navigasi (Navigator)</span><span class="toc-dots"></span><span class="toc-pg">64</span></a>
+<a class="toc-row toc-sub" href="#sec-11-1"><span class="toc-title">11.1 Konsep Tumpukan Layar: Navigator.push() &amp; Navigator.pop()</span><span class="toc-dots"></span><span class="toc-pg">64</span></a>
+<a class="toc-row toc-sub" href="#sec-11-2"><span class="toc-title">11.2 Mengirim Data ke Layar Kedua &amp; Mengembalikan Nilai Balik</span><span class="toc-dots"></span><span class="toc-pg">64</span></a>
+<a class="toc-row toc-sub" href="#sec-11-3"><span class="toc-title">11.3 Mengenal Named Routes &amp; Pengantar go_router Modern</span><span class="toc-dots"></span><span class="toc-pg">65</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-11"><span class="toc-title">Ringkasan Bab 11</span><span class="toc-dots"></span><span class="toc-pg">66</span></a>
+<a class="toc-row toc-sub" href="#latihan-11"><span class="toc-title">Latihan Bab 11</span><span class="toc-dots"></span><span class="toc-pg">66</span></a>
+<a class="toc-row toc-ch" href="#bab-12"><span class="toc-title">BAB 12 Aplikasi Interaktif: StatefulWidget &amp; setState()</span><span class="toc-dots"></span><span class="toc-pg">67</span></a>
+<a class="toc-row toc-sub" href="#sec-12-1"><span class="toc-title">12.1 Memahami State: Rumus Emas UI Berubah Saat Data Berubah</span><span class="toc-dots"></span><span class="toc-pg">67</span></a>
+<a class="toc-row toc-sub" href="#sec-12-2"><span class="toc-title">12.2 Cara Kerja setState() &amp; Siklus Hidup initState hingga dispose</span><span class="toc-dots"></span><span class="toc-pg">68</span></a>
+<a class="toc-row toc-sub" href="#sec-12-3"><span class="toc-title">12.3 Aplikasi Praktik: Daftar Tugas Harian Interaktif (To-Do)</span><span class="toc-dots"></span><span class="toc-pg">68</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-12"><span class="toc-title">Ringkasan Bab 12</span><span class="toc-dots"></span><span class="toc-pg">70</span></a>
+<a class="toc-row toc-sub" href="#latihan-12"><span class="toc-title">Latihan Bab 12</span><span class="toc-dots"></span><span class="toc-pg">71</span></a>
+<a class="toc-row toc-ch" href="#bab-13"><span class="toc-title">BAB 13 Formulir Masukan Pengguna (TextField, Form, &amp; Validasi)</span><span class="toc-dots"></span><span class="toc-pg">72</span></a>
+<a class="toc-row toc-sub" href="#sec-13-1"><span class="toc-title">13.1 Membaca Ketikan Pengguna via TextField &amp; TextEditingController</span><span class="toc-dots"></span><span class="toc-pg">72</span></a>
+<a class="toc-row toc-sub" href="#sec-13-2"><span class="toc-title">13.2 Mengamankan Isian Memakai TextFormField, Form, &amp; Validasi</span><span class="toc-dots"></span><span class="toc-pg">72</span></a>
+<a class="toc-row toc-sub" href="#sec-13-3"><span class="toc-title">13.3 Menggunakan Checkbox, Switch, &amp; DropdownButton</span><span class="toc-dots"></span><span class="toc-pg">75</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-13"><span class="toc-title">Ringkasan Bab 13</span><span class="toc-dots"></span><span class="toc-pg">75</span></a>
+<a class="toc-row toc-sub" href="#latihan-13"><span class="toc-title">Latihan Bab 13</span><span class="toc-dots"></span><span class="toc-pg">75</span></a>
+<a class="toc-row toc-ch" href="#bab-14"><span class="toc-title">BAB 14 Mengambil Data Internet (REST API) &amp; Simpan Lokal</span><span class="toc-dots"></span><span class="toc-pg">76</span></a>
+<a class="toc-row toc-sub" href="#sec-14-1"><span class="toc-title">14.1 Menambah Pustaka Tambahan dari pub.dev (http &amp; shared_preferences)</span><span class="toc-dots"></span><span class="toc-pg">76</span></a>
+<a class="toc-row toc-sub" href="#sec-14-2"><span class="toc-title">14.2 Mengambil Data JSON Internet Menggunakan async &amp; FutureBuilder</span><span class="toc-dots"></span><span class="toc-pg">77</span></a>
+<a class="toc-row toc-sub" href="#sec-14-3"><span class="toc-title">14.3 Menyimpan Pengaturan Lokal Permanen via SharedPreferences</span><span class="toc-dots"></span><span class="toc-pg">78</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-14"><span class="toc-title">Ringkasan Bab 14</span><span class="toc-dots"></span><span class="toc-pg">79</span></a>
+<a class="toc-row toc-sub" href="#latihan-14"><span class="toc-title">Latihan Bab 14</span><span class="toc-dots"></span><span class="toc-pg">79</span></a>
+<a class="toc-row toc-ch" href="#bab-15"><span class="toc-title">BAB 15 Animasi Halus, Layar Responsif, &amp; Detektif Error (Debugging)</span><span class="toc-dots"></span><span class="toc-pg">80</span></a>
+<a class="toc-row toc-sub" href="#sec-15-1"><span class="toc-title">15.1 Animasi Otomatis Tanpa Rumus Rumit Memakai AnimatedContainer &amp; Hero</span><span class="toc-dots"></span><span class="toc-pg">80</span></a>
+<a class="toc-row toc-sub" href="#sec-15-2"><span class="toc-title">15.2 Desain Luwes di Layar HP &amp; Tablet via MediaQuery &amp; LayoutBuilder</span><span class="toc-dots"></span><span class="toc-pg">81</span></a>
+<a class="toc-row toc-sub" href="#sec-15-3"><span class="toc-title">15.3 Memburu Bug UI dengan Widget Inspector &amp; Tabel Error Pemula</span><span class="toc-dots"></span><span class="toc-pg">82</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-15"><span class="toc-title">Ringkasan Bab 15</span><span class="toc-dots"></span><span class="toc-pg">83</span></a>
+<a class="toc-row toc-sub" href="#latihan-15"><span class="toc-title">Latihan Bab 15</span><span class="toc-dots"></span><span class="toc-pg">84</span></a>
+<a class="toc-row toc-ch" href="#bab-16"><span class="toc-title">BAB 16 Proyek Akhir: Aplikasi Catatan Belajar (CatatKu) &amp; Rilis .apk</span><span class="toc-dots"></span><span class="toc-pg">85</span></a>
+<a class="toc-row toc-sub" href="#sec-16-1"><span class="toc-title">16.1 Merancang Wireframe, Alur Layar, &amp; Struktur Folder Proyek</span><span class="toc-dots"></span><span class="toc-pg">85</span></a>
+<a class="toc-row toc-sub" href="#sec-16-2"><span class="toc-title">16.2 Membuat Model Data &amp; Halaman Utama CatatKuApp</span><span class="toc-dots"></span><span class="toc-pg">86</span></a>
+<a class="toc-row toc-sub" href="#sec-16-3"><span class="toc-title">16.3 Menambah Layar Form Catatan &amp; Pengujian Lengkap</span><span class="toc-dots"></span><span class="toc-pg">88</span></a>
+<a class="toc-row toc-sub" href="#sec-16-4"><span class="toc-title">16.4 Mengompilasi File Installer .apk untuk Ponsel Android Asli</span><span class="toc-dots"></span><span class="toc-pg">89</span></a>
+<a class="toc-row toc-sub" href="#ringkasan-16"><span class="toc-title">Ringkasan Bab 16</span><span class="toc-dots"></span><span class="toc-pg">90</span></a>
+<a class="toc-row toc-sub" href="#latihan-16"><span class="toc-title">Latihan Bab 16</span><span class="toc-dots"></span><span class="toc-pg">90</span></a>
+<a class="toc-row toc-ch" href="#penutup"><span class="toc-title">KATA PENUTUP PENULIS</span><span class="toc-dots"></span><span class="toc-pg">91</span></a>
+<a class="toc-row toc-ch" href="#lampiran-a"><span class="toc-title">LAMPIRAN A: REFERENSI CEPAT WIDGET INTI FLUTTER</span><span class="toc-dots"></span><span class="toc-pg">92</span></a>
+<a class="toc-row toc-ch" href="#lampiran-b"><span class="toc-title">LAMPIRAN B: PEMECAHAN MASALAH &amp; ERROR UMUM PEMULA</span><span class="toc-dots"></span><span class="toc-pg">93</span></a>
+<a class="toc-row toc-ch" href="#lampiran-c"><span class="toc-title">LAMPIRAN C: CHEAT SHEET TERMINAL &amp; SHORTCUT VS CODE</span><span class="toc-dots"></span><span class="toc-pg">94</span></a>
+<a class="toc-row toc-ch" href="#glosarium"><span class="toc-title">GLOSARIUM A–Z &amp; INDEKS TOPIK CEPAT</span><span class="toc-dots"></span><span class="toc-pg">95</span></a>
+  </div>
+</div>
+
+
+<section class="chapter" id="bab-1">
+  <div class="chapter-opener" data-toc="bab-1">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 1">
+      <div class="bab-badge-text">BAB 1</div>
+    </div>
+    <h1 class="chapter-title">Mengenal Dunia Aplikasi Mobile &amp; Keajaiban Flutter</h1>
+  </div>
+  <p>Pernahkah terlintas di benakmu bagaimana aplikasi kasir, pemesan makanan, atau catatan kuliah di layar ponselmu bisa menampilkan tombol bulat, daftar foto yang bisa digulir mulus, dan berpindah halaman hanya dengan satu sentuhan jari?</p>
+<p>Di bab pembuka ini kita belum langsung mengutak-atik kode rumit; kamu cukup duduk santai membangun peta pemahaman dari nol mengenai dunia pembuatan aplikasi ponsel dan alasan mengapa <b>Flutter</b> menjadi senjata pilihan para pembuat aplikasi modern.</p>
+
+<h2 id="sec-1-1" data-toc="sec-1-1">1.1 Mengapa Aplikasi HP Dibangun Berbeda &amp; Apa Itu Flutter?</h2>
+
+<p class="def-alinea">Dahulu, jika sebuah tim ingin merilis satu aplikasi untuk dua jenis ponsel populer—Android (seperti Samsung atau Xiaomi) dan iPhone (iOS buatan Apple)—mereka terpaksa menulis dua proyek terpisah menggunakan dua bahasa pemrograman berbeda sehingga biaya serta waktunya membengkak dua kali lipat. Untuk mematahkan kerumitan itu, Google menghadirkan Flutter sebagai seperangkat perkakas pembuat antarmuka aplikasi (<i>UI toolkit</i>) yang memungkinkan kamu menulis satu basis kode tunggal lalu menerjemahkannya menjadi aplikasi cepat di Android, iOS, web, hingga desktop sekaligus.</p>
+<p class="def-alinea">Ibarat seorang pelukis digital yang membawa kanvas beserta kuasnya sendiri ke mana pun ia pergi, Flutter menggambar langsung setiap piksel tombol, teks, dan animasi di layar ponsel berkecepatan sangat mulus tanpa bergantung pada komponen bawaan sistem operasi yang kerap berbeda bentuk antar-merek HP.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab1_mental_model.jpg" alt="Gambar: Analogi Flutter sebagai penyusun balok Lego antarmuka (Widget Tree) yang digambar langsung ke layar oleh mesin grafis cepat.">
+  <div class="figure-caption">Gambar: Analogi Flutter sebagai penyusun balok Lego antarmuka (Widget Tree) yang digambar langsung ke layar oleh mesin grafis cepat.</div>
+</div>
+
+<table class="book-table">
+  <thead><tr><th style="width:24%">Pembanding</th><th style="width:38%">Cara Lama (2 Tim Terpisah)</th><th style="width:38%">Cara Flutter (Satu Basis Kode)</th></tr></thead>
+  <tbody><tr><td><b>Bahasa &amp; Proyek</b></td><td>Kotlin untuk Android + Swift untuk iPhone secara terpisah.</td><td>Cukup satu bahasa (<b>Dart</b>) untuk semua perangkat.</td></tr><tr><td><b>Konsistensi Tampilan</b></td><td>Sering berbeda bentuk antar-versi HP Android lama &amp; baru.</td><td><b>100% identik</b> persis piksel demi piksel di semua ponsel.</td></tr><tr><td><b>Kecepatan Belajar Pemula</b></td><td>Harus menguasai dua ekosistem dan dua gaya kode berbeda.</td><td>Fokus menguasai satu konsep <b>Widget</b> untuk semua layar.</td></tr></tbody>
+</table>
+
+<h2 id="sec-1-2" data-toc="sec-1-2">1.2 Kamus Istilah Dasar Aplikasi Mobile untuk Pemula Nol</h2>
+
+<p class="def-alinea">Membaca buku pemrograman di hari pertama sering terasa membingungkan bukan karena materinya sulit, melainkan karena banyaknya kata Inggris berulang seperti <i>SDK</i>, <i>Compile</i>, atau <i>Emulator</i>. Sebelum melangkah lebih jauh, mari simpan makna enam kata paling dasar tersebut dalam bahasa sehari-hari supaya perjalananmu terasa ringan sejak halaman pertama.</p>
+
+<table class="book-table">
+  <thead><tr><th style="width:30%">Istilah Asing</th><th style="width:70%">Arti Sederhana untuk Pemula Non-IT</th></tr></thead>
+  <tbody><tr><td><b>Kode Sumber (Source Code)</b></td><td>Naskah instruksi berbahasa manusia yang kita ketik di editor agar dimengerti komputer.</td></tr><tr><td><b>SDK (Software Development Kit)</b></td><td>Kotak perkakas lengkap dari Google berisi mesin penerjemah dan komponen siap pakai untuk merakit Flutter.</td></tr><tr><td><b>Compile (Kompilasi)</b></td><td>Proses menerjemahkan kode ketikan kita menjadi aplikasi jadi (seperti berkas <code>.apk</code>) siap pasang di HP.</td></tr><tr><td><b>Widget</b></td><td>Segala balok penyusun tampilan layar Flutter—mulai dari tulisan, tombol, foto, hingga bingkai jarak.</td></tr><tr><td><b>Terminal / Command Prompt</b></td><td>Jendela perintah teks di komputer tempat kita mengetik instruksi ringkas seperti <code>flutter create</code>.</td></tr><tr><td><b>Emulator</b></td><td>Aplikasi ponsel Android tiruan yang muncul di layar laptop supaya kita bisa mengetes karya meski tidak mencolok HP.</td></tr></tbody>
+</table>
+
+<h2 id="sec-1-3" data-toc="sec-1-3">1.3 Mengenal Bahasa Dart &amp; Cara Kerja Hot Reload vs Rilis Cepat</h2>
+
+<p class="def-alinea">Setiap bahan bangunan memerlukan alat perakitnya masing-masing; di dunia web browser membaca HTML dan CSS, sedangkan di dalam Flutter kita berkomunikasi dengan mesin menggunakan bahasa pemrograman ramah pemula bernama Dart. Google merancang Dart agar punya dua mode kerja pintar yang saling melengkapi sepanjang proses belajar maupun saat aplikasi siap diedarkan.</p>
+<p class="def-alinea">Ketika kamu masih merancang tampilan di laptop, Dart menyalakan mode cepat <i>Just-In-Time (JIT)</i> yang menghidupkan fitur andalan <i>Hot Reload</i>—cukup mengubah teks warna biru lalu menyimpan file, perubahan muncul di layar HP dalam sekejap mata tanpa menutup aplikasi. Begitu aplikasi selesai dan siap dibagikan ke teman atau Google Play Store, Dart beralih ke mode <i>Ahead-Of-Time (AOT)</i> untuk membungkus seluruh kode menjadi aplikasi ringan secepat aplikasi bawaan pabrik ponsel.</p>
+
+<h2 id="sec-1-4" data-toc="sec-1-4">1.4 Mengenal Arsitektur Flutter (Framework, Engine, &amp; Embedder)</h2>
+
+<p class="def-alinea">Meskipun kita nanti cukup menulis kode di lapisan paling atas, mengenal secara garis besar bagaimana tiga lapisan tubuh Flutter saling berbicara akan menolongmu paham sumber masalah jika kelak bertemu kendala teknis.</p>
+
+<div class="figure-block">
+  <img class="orig-img" src="../assets/original/flutter_architecture_diagram.png" alt="Gambar: Tiga lapisan utama arsitektur Flutter dari lapisan kode Dart atas hingga perender layar perangkat keras." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Tiga lapisan utama arsitektur Flutter dari lapisan kode Dart atas hingga perender layar perangkat keras.</div>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">Jangan Hafalkan Istilah Berat di Bab 1!</div>
+  <p>Kamu cukup mengingat gambaran besarnya: kode Dart yang kita tulis berada di lapisan paling atas (<i>Framework</i>), sementara tugas berat melukis ke layar (<i>Engine Impeller</i>) dan meminjam fitur tombol/layar HP (<i>Embedder</i>) otomatis dikerjakan oleh Flutter di belakang layar.</p>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-1" data-toc="ringkasan-1">Ringkasan Bab 1</h3>
+<ol>
+<li><b>Flutter</b> memampukan kita membuat satu proyek untuk berjalan mulus di Android, iOS, web, dan desktop sekaligus.</li>
+<li>Seluruh tampilan aplikasi Flutter dirangkai menggunakan balok penyusun bernama <b>Widget</b> dan ditulis dalam bahasa <b>Dart</b>.</li>
+<li>Mode pengembangan mengandalkan <b>Hot Reload</b> super cepat, sementara mode produksi dikompilasi penuh menjadi aplikasi native yang kencang.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-1" data-toc="latihan-1">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Jelaskan dengan kata-katamu sendiri keuntungan memakai satu basis kode Flutter dibanding membangun aplikasi Android dan iPhone secara terpisah!</li>
+<li>Apa perbedaan sederhana antara <i>Emulator</i> dan file aplikasi jadi <code>.apk</code>?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 1</div><p>Tuliskan pada buku catatanmu ide satu aplikasi sederhana yang kelak paling ingin kamu wujudkan setelah menamatkan buku ini (misalnya daftar belanja, catatan jadwal kuliah, atau katalog menu).</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-2">
+  <div class="chapter-opener" data-toc="bab-2">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 2">
+      <div class="bab-badge-text">BAB 2</div>
+    </div>
+    <h1 class="chapter-title">Belajar Dasar Pemrograman Dart dari Nol Mutlak</h1>
+  </div>
+  <p>Jika kamu belum pernah menulis satu baris pun kode pemrograman seumur hidupmu, bab ini memang sengaja ditulis khusus untukmu! Sebelum menyentuh tampilan layar Flutter yang berwarna-warni, kita perlu menguasai tata bahasa dasarnya yaitu <b>Dart</b> secara santai agar setiap kode Widget di bab berikutnya langsung masuk akal dan tidak terasa seperti mantra sihir.</p>
+
+<h2 id="sec-2-1" data-toc="sec-2-1">2.1 Program Pertama: Memahami main() dan Perintah print()</h2>
+
+<p class="def-alinea">Komputer pada dasarnya sangat patuh namun tidak bisa menebak niat kita; ia selalu mencari satu pintu masuk resmi bernama fungsi <code>main()</code> untuk mulai membaca instruksi dari atas ke bawah. Di dalam kurung kurawal fungsi inilah kita menuliskan perintah dasar seperti <code>print(...)</code> guna mencetak tulisan ke layar terminal, di mana setiap kalimat perintah wajib ditutup tanda titik koma <code>;</code> sebagai tanda akhir kalimat.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Menyapa komputer melalui fungsi main() dan print()</div>
+  <pre class="code-block"><span class="syn-com">// Teks setelah tanda &quot;//&quot; adalah catatan pengingat bagi manusia (diabaikan komputer)</span>
+<span class="syn-kw">void</span> main() {
+  print(<span class="syn-str">&quot;Halo! Ini kode Dart pertamaku.&quot;</span>);
+  print(<span class="syn-str">&quot;Hari ini saya siap belajar Flutter.&quot;</span>);
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Untuk mencoba cepat tanpa menginstal apa pun terlebih dahulu, kamu dapat membuka situs resmi <code>dartpad.dev</code> lewat browser, tempel kode di atas, lalu tekan tombol <b>Run</b>.</div>
+</div>
+
+<h2 id="sec-2-2" data-toc="sec-2-2">2.2 Variabel (Kotak Data) &amp; Tipe Data Dasar (String, int, bool)</h2>
+
+<p class="def-alinea">Bayangkan sedang mengemas barang pindahan rumah ke dalam kardus lalu menempelkan stiker nama di depannya agar tidak lupa isinya saat dibutuhkan lagi. Di dalam pemrograman, kotak penyimpanan data berlabel itulah yang disebut variabel—kamu cukup menuliskan jenis barangnya, memberi nama label unik, mengisi nilainya, lalu memanggil nama kotak tersebut kapan pun dibutuhkan.</p>
+<p class="def-alinea">Empat jenis isi kotak paling sering kita temui di Dart sangat mudah diingat: <code>String</code> untuk tulisan teks di dalam tanda kutip, <code>int</code> untuk bilangan bulat utuh, <code>double</code> untuk angka pecahan berkoma titik, dan <code>bool</code> untuk status sakelar sederhana yang cuma bernilai benar (<code>true</code>) atau salah (<code>false</code>). Bila nilai kotak tidak pernah berubah selama program hidup, tambahkan kata kunci <code>final</code> atau <code>const</code> agar lebih aman serta hemat memori.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/ai_dart_variabel_fungsi.png" alt="Gambar: Analogi variabel sebagai kotak penyimpan data berlabel dan fungsi sebagai mesin pengolah input menjadi keluaran." style="max-height:64mm">
+  <div class="figure-caption">Gambar: Analogi variabel sebagai kotak penyimpan data berlabel dan fungsi sebagai mesin pengolah input menjadi keluaran.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Membuat variabel berbagai tipe dan menampilkannya</div>
+  <pre class="code-block"><span class="syn-kw">void</span> main() {
+  <span class="syn-cls">String</span> namaSiswa = <span class="syn-str">&quot;Rina Putri&quot;</span>; <span class="syn-com">// Teks wajib di dalam tanda kutip</span>
+  <span class="syn-cls">int</span> umur = <span class="syn-num">19</span>;                   <span class="syn-com">// Bilangan bulat tanpa titik</span>
+  <span class="syn-cls">double</span> ipk = <span class="syn-num">3.85</span>;               <span class="syn-com">// Pecahan memakai titik, bukan koma</span>
+  <span class="syn-cls">bool</span> statusAktif = <span class="syn-kw">true</span>;         <span class="syn-com">// Hanya true atau false</span>
+
+  <span class="syn-com">// Menyelipkan nilai variabel ke dalam kalimat pakai tanda &quot;$&quot;</span>
+  print(<span class="syn-str">&quot;Nama: $namaSiswa, Umur: $umur tahun&quot;</span>);
+  print(<span class="syn-str">&quot;IPK: $ipk | Aktif: $statusAktif&quot;</span>);
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Keluaran di layar konsol: <code>Nama: Rina Putri, Umur: 19 tahun</code> lalu <code>IPK: 3.85 | Aktif: true</code>.</div>
+</div>
+
+<h2 id="sec-2-3" data-toc="sec-2-3">2.3 Logika Keputusan (if / else) &amp; Perulangan (for)</h2>
+
+<p class="def-alinea">Aplikasi pintar tidak sekadar mencetak kalimat kaku dari atas ke bawah, melainkan mampu memilih langkah berbeda sesuai situasi—persis seperti kamu membawa payung apabila melihat langit mendung. Pengambilan keputusan bercabang di Dart memakai kata kunci <code>if</code> untuk memeriksa syarat di dalam kurung serta <code>else</code> sebagai jalur alternatif ketika syarat tidak terpenuhi.</p>
+<p class="def-alinea">Selain memilih cabang, sering kali program perlu mengulang tugas yang sama puluhan kali—seperti mencetak 5 kartu nama antrean sekaligus—tanpa harus menyalin baris perintah berkali-kali. Untuk tugas berulang yang terukur jumlah putarannya, kita memakai blok perulangan <code>for</code> yang menghitung otomatis dari angka awal hingga batas akhir.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/ai_logika_alur.png" alt="Gambar: Ilustrasi visual alur percabangan syarat (if/else) dan siklus perulangan otomatis (for loop)." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Ilustrasi visual alur percabangan syarat (if/else) dan siklus perulangan otomatis (for loop).</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Memilih keputusan dengan if/else dan mengulang dengan for</div>
+  <pre class="code-block"><span class="syn-kw">void</span> main() {
+  <span class="syn-cls">int</span> nilaiUjian = <span class="syn-num">82</span>;
+
+  <span class="syn-kw">if</span> (nilaiUjian &gt;= <span class="syn-num">75</span>) {
+    print(<span class="syn-str">&quot;Selamat, kamu LULUS ujian!&quot;</span>);
+  } <span class="syn-kw">else</span> {
+    print(<span class="syn-str">&quot;Tetap semangat, mari latihan lagi.&quot;</span>);
+  }
+
+  <span class="syn-com">// Mengulang cetak angka 1 sampai 3 secara otomatis</span>
+  <span class="syn-kw">for</span> (<span class="syn-cls">int</span> nomor = <span class="syn-num">1</span>; nomor &lt;= <span class="syn-num">3</span>; nomor++) {
+    print(<span class="syn-str">&quot;Kartu antrean ke-$nomor&quot;</span>);
+  }
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Tanda <code>>=</code> artinya lebih besar atau sama dengan, sedangkan <code>nomor++</code> menambah nilai angka sebanyak 1 setiap putaran selesai.</div>
+</div>
+
+<h2 id="sec-2-4" data-toc="sec-2-4">2.4 Mengolah Daftar Data (List, Map) &amp; Membuat Fungsi</h2>
+
+<p class="def-alinea">Kalau variabel tunggal tadi hanya muat satu barang per kardus, bagaimana kalau kita perlu menyimpan sepuluh nama menu makanan sekaligus? Dart menyediakan wadah daftar berurut bernomor indeks mulai dari nol bernama <code>List</code> (ditulis dalam kurung siku <code>[...]</code>) dan wadah pasangan label-isi bagai kamus bernama <code>Map</code> (ditulis dalam kurung kurawal <code>{...}</code>).</p>
+<p class="def-alinea">Agar baris instruksi yang sering terpakai—semisal rumus menghitung total belanja—tidak diketik berulang-ulang di banyak tempat, kita merakitnya menjadi satu mesin mini bernama fungsi (<i>function</i>) yang siap menerima bahan masukan (<i>parameter</i>) lalu mengembalikan hasil olahannya lewat kata kunci <code>return</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Menggabungkan List, Map, dan fungsi penjumlahan sederhana</div>
+  <pre class="code-block"><span class="syn-com">// Membuat mesin fungsi bernama hitungTotal</span>
+<span class="syn-cls">int</span> hitungTotal(<span class="syn-cls">int</span> harga, <span class="syn-cls">int</span> jumlah) {
+  <span class="syn-kw">return</span> harga * jumlah;
+}
+
+<span class="syn-kw">void</span> main() {
+  <span class="syn-cls">List</span>&lt;<span class="syn-cls">String</span>&gt; menu = [<span class="syn-str">&quot;Nasi Goreng&quot;</span>, <span class="syn-str">&quot;Es Teh&quot;</span>, <span class="syn-str">&quot;Soto&quot;</span>];
+  print(<span class="syn-str">&quot;Menu pertama (indeks 0): ${menu[0]}&quot;</span>);
+
+  <span class="syn-cls">Map</span>&lt;<span class="syn-cls">String</span>, <span class="syn-kw">dynamic</span>&gt; siswa = {
+    <span class="syn-str">&quot;nama&quot;</span>: <span class="syn-str">&quot;Budi&quot;</span>,
+    <span class="syn-str">&quot;nilai&quot;</span>: <span class="syn-num">90</span>,
+  };
+  print(<span class="syn-str">&quot;Siswa: ${siswa[&quot;</span>nama<span class="syn-str">&quot;]}&quot;</span>);
+
+  <span class="syn-cls">int</span> bayar = hitungTotal(<span class="syn-num">15000</span>, <span class="syn-num">2</span>);
+  print(<span class="syn-str">&quot;Total bayar: Rp$bayar&quot;</span>);
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Ingat aturan emas komputer: nomor urut di dalam <code>List</code> selalu dihitung mulai dari angka <b>0</b>, bukan 1!</div>
+</div>
+
+<h2 id="sec-2-5" data-toc="sec-2-5">2.5 Mengenal Class (Cetakan Kue), Objek, &amp; Null Safety (? / ??)</h2>
+
+<p class="def-alinea">Bayangkan seorang pembuat kue memiliki satu buah cetakan logam berbentuk bintang yang bisa dipakai mencetak puluhan kue manis dengan warna rasa berbeda-beda. Di dalam Dart dan Flutter, cetakan rancangan itulah yang dinamakan <code>class</code>, properti bahannya menjadi variabel di dalamnya, dan tiap kue nyata yang lahir dari cetakan tersebut disebut objek (<i>object</i>)—nanti hampir seluruh balok Widget Flutter berbentuk <code>class</code> seperti ini.</p>
+<p class="def-alinea">Terakhir, agar aplikasi HP tidak mendadak mati sendiri (<i>crash</i>) hanya karena sebuah kolom formulir lupa diisi data alias kosong (<i>null</i>), Dart melindungi kodenya sejak awal dengan aturan <i>Null Safety</i>: variabel biasa dilarang keras bernilai kosong kecuali kita menambahkan tanda tanya <code>?</code> sebagai izin khusus boleh kosong dan operator cadangan <code>??</code> sebagai pengganti darurat ketika nilainya kebetulan masih kosong.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Cetakan class Peserta serta penggunaan aman Null Safety (? &amp; ??)</div>
+  <pre class="code-block"><span class="syn-kw">class</span> <span class="syn-cls">Peserta</span> {
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> nama;
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span>? hobi; <span class="syn-com">// Tanda &quot;?&quot; berarti kolom hobi boleh kosong (null)</span>
+
+  <span class="syn-com">// Konstruktor: pintu masuk saat membuat kue/objek baru</span>
+  <span class="syn-cls">Peserta</span>({<span class="syn-kw">required</span> <span class="syn-kw">this</span>.nama, <span class="syn-kw">this</span>.hobi});
+}
+
+<span class="syn-kw">void</span> main() {
+  <span class="syn-kw">final</span> rina = <span class="syn-cls">Peserta</span>(<span class="syn-var">nama</span>: <span class="syn-str">&quot;Rina&quot;</span>); <span class="syn-com">// hobi tidak diisi -&gt; bernilai null</span>
+  <span class="syn-cls">String</span> infoHobi = rina.hobi ?? <span class="syn-str">&quot;Belum mengisi hobi&quot;</span>;
+  print(<span class="syn-str">&quot;${rina.nama} - $infoHobi&quot;</span>);
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Kata kunci <code>required</code> di depan <code>this.nama</code> mewajibkan pengisian nama agar tidak lupa, sementara <code>??</code> otomatis memakai teks cadangan saat <code>hobi</code> masih <code>null</code>.</div>
+</div>
+
+<div class="callout callout-best">
+  <div class="callout-title">Sekilas tentang async &amp; await (Menunggu Pesanan)</div>
+  <p>Nanti di Bab 14 saat mengambil data dari internet, kita akan bertemu kata <code>Future</code>, <code>async</code>, dan <code>await</code>. Bayangkan saja seperti memesan kopi di kasir: sembari kopi diracik (proses butuh waktu), kamu menunggu hasilnya dengan <code>await</code> tanpa membekukan layar HP pengguna!</p>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-2" data-toc="ringkasan-2">Ringkasan Bab 2</h3>
+<ol>
+<li>Eksekusi program Dart selalu dimulai dari fungsi <code>void main()</code> dan diakhiri titik koma <code>;</code> pada tiap perintah.</li>
+<li>Variabel menyimpan data sesuai tipe (<code>String</code>, <code>int</code>, <code>double</code>, <code>bool</code>, <code>List</code>, <code>Map</code>), sementara <code>if/else</code> dan <code>for</code> mengatur keputusan dan pengulangan.</li>
+<li><code>class</code> adalah cetakan untuk membentuk objek Widget, dan fitur <i>Null Safety</i> (<code>?</code> serta <code>??</code>) menjaga aplikasi bebas error saat data kosong.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-2" data-toc="latihan-2">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Mengapa penulisan pecahan angka tiga setengah dalam kode Dart ditulis <code>3.5</code> dan bukan <code>3,5</code>?</li>
+<li>Pada daftar <code>List&lt;String&gt; buah = ["Apel", "Jeruk", "Mangga"];</code>, nilai indeks ke berapa yang mengambil kata <code>"Jeruk"</code>?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 2</div><p>Buka <code>dartpad.dev</code> lewat browser laptopmu, tulis ulang contoh <code>class Peserta</code> di atas lalu ciptakan dua objek temanmu (satu mengisi <code>hobi</code> dan satu membiarkannya kosong) serta cetak hasilnya!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-3">
+  <div class="chapter-opener" data-toc="bab-3">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 3">
+      <div class="bab-badge-text">BAB 3</div>
+    </div>
+    <h1 class="chapter-title">Persiapan Laptop &amp; Instalasi Flutter Step-by-Step</h1>
+  </div>
+  <p>Sekarang dasar logika Dart sudah berada di genggamanmu, waktunya menyiapkan bengkel kerja di laptop pribadimu sendiri. Mari melangkah pelan dan tertib memasang seluruh perkakas resmi Flutter di Windows maupun Linux tanpa melewati satu pun langkah krusial.</p>
+
+<h2 id="sec-3-1" data-toc="sec-3-1">3.1 Memeriksa Spesifikasi Laptop (RAM, SSD, &amp; Virtualisasi)</h2>
+
+<p class="def-alinea">Merakit aplikasi Android di laptop membutuhkan beberapa program berjalan serentak di latar belakang—seperti editor kode, mesin kompilasi, dan ponsel tiruan di layar. Oleh karena itu, memastikan kapasitas memori serta ruang disk tersedia sejak awal mencegah laptop mendadak macet di tengah jalan saat proses instalasi memakan ruang beberapa gigabita.</p>
+
+<table class="book-table">
+  <thead><tr><th style="width:22%">Komponen</th><th style="width:36%">Syarat Minimal Berjalan</th><th style="width:42%">Rekomendasi Nyaman Belajar</th></tr></thead>
+  <tbody><tr><td><b>Prosesor</b></td><td>64-bit Intel Core i3 / AMD Ryzen 3</td><td>Intel Core i5 / Ryzen 5 generasi modern (mendukung VT-x / AMD-V)</td></tr><tr><td><b>Memori (RAM)</b></td><td>8 GB (disarankan pakai HP fisik daripada emulator)</td><td>16 GB agar VS Code + Emulator + Browser berjalan mulus bersamaan</td></tr><tr><td><b>Penyimpanan</b></td><td>SSD dengan sisa kosong minimal 15 GB</td><td>SSD NVMe dengan ruang kosong minimal 25–30 GB</td></tr><tr><td><b>Sistem Operasi</b></td><td>Windows 10/11 64-bit atau Ubuntu 22.04 LTS+</td><td>Keduanya sama kuat dan didukung resmi oleh Google</td></tr></tbody>
+</table>
+
+<h2 id="sec-3-2" data-toc="sec-3-2">3.2 Instalasi di Windows: Git, Ekstrak C:\src\flutter, &amp; PATH</h2>
+
+<p class="def-alinea">Pada sistem operasi Windows, dua rintangan paling sering dialami pemula adalah salah menaruh folder instalasi ke lokasi berspasi dan lupa memperkenalkan perintah terminal ke sistem. Peringatan paling penting: jangan pernah menaruh folder Flutter ke dalam <code>C:\Program Files\</code> karena mengandung spasi dan penguncian hak administrator; buatlah folder bersih tanpa spasi seperti <code>C:\src\flutter</code>.</p>
+<p class="def-alinea">Selain lokasi folder, kita juga perlu mendaftarkan alamat folder <code>C:\src\flutter\bin</code> ke dalam Environment Variable <i>PATH</i> Windows supaya terminal PowerShell maupun Command Prompt di folder mana pun langsung mengenali perintah <code>flutter</code>.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab0_setup_flow.jpg" alt="Gambar: Peta alur persiapan dan instalasi Flutter SDK baik di lingkungan Linux maupun Windows." style="max-height:64mm">
+  <div class="figure-caption">Gambar: Peta alur persiapan dan instalasi Flutter SDK baik di lingkungan Linux maupun Windows.</div>
+</div>
+
+<ol>
+      <li><b>Pasang Git for Windows:</b> Unduh installer 64-bit dari situs resmi <code>git-scm.com</code> dan instal hingga selesai agar Flutter bisa memperbarui paket.</li>
+      <li><b>Aktifkan Developer Mode Windows:</b> Buka <i>Settings &rarr; Privacy &amp; security &rarr; For developers</i> lalu aktifkan sakelar <i>Developer Mode</i>.</li>
+      <li><b>Ekstrak Flutter SDK:</b> Unduh berkas ZIP Windows dari <code>docs.flutter.dev</code> lalu ekstrak isinya tepat ke <code>C:\src\flutter</code>.</li>
+      <li><b>Daftarkan Environment Variable PATH:</b> Tekan tombol Windows, ketik <code>env</code>, pilih <i>Edit the system environment variables &rarr; Environment Variables &rarr; User variables &rarr; Path &rarr; New</i>, lalu tempel <code>C:\src\flutter\bin</code> dan klik OK.</li>
+      <li><b>Pasang Android Studio:</b> Instal Android Studio agar mendapatkan Android SDK beserta lisensi resmi untuk menjalankan aplikasi Android.</li>
+    </ol>
+<h2 id="sec-3-3" data-toc="sec-3-3">3.3 Instalasi Flutter di Linux &amp; Akselerasi KVM Emulator</h2>
+
+<p class="def-alinea">Pengguna Linux (Ubuntu, Linux Mint, Debian, dan turunannya) biasanya menikmati proses kompilasi yang terasa lebih enteng karena terminal menjadi alat kerja utama sehari-hari. Setelah memasang dependensi sistem, kita cukup mengekstrak arsip <code>tar.xz</code> SDK ke direktori home pengguna lalu mendaftarkan lokasinya ke berkas konfigurasi shell <code>~/.bashrc</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal Linux: Memasang dependensi dan mendaftarkan Flutter ke PATH</div>
+  <pre class="term-block"># 1. Pasang paket alat dasar Linux &amp; library desktop
+sudo apt update &amp;&amp; sudo apt install -y curl git unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config libgtk-3-dev
+
+# 2. Ekstrak SDK ke folder ~/development (setelah diunduh)
+mkdir -p ~/development
+tar -xf flutter_linux_*.tar.xz -C ~/development/
+
+# 3. Daftarkan permanen ke PATH terminal (~/.bashrc)
+echo &#x27;export PATH=&quot;$HOME/development/flutter/bin:$PATH&quot;&#x27; &gt;&gt; ~/.bashrc
+source ~/.bashrc</pre>
+  <div class="output-note"><b>Catatan:</b> Buka terminal baru setelah selesai, lalu pastikan perintah <code>flutter --version</code> tampil tanpa pesan <i>command not found</i>.</div>
+</div>
+
+<h2 id="sec-3-4" data-toc="sec-3-4">3.4 Membaca Hasil Pemeriksaan Kesehatan via flutter doctor</h2>
+
+<p class="def-alinea">Daripada menebak-nebak apakah instalasimu sudah lengkap atau masih ada komponen yang tercecer, tim Flutter membekali kita dokter diagnosa pribadi bernama perintah <code>flutter doctor</code>. Cukup ketikkan satu kalimat perintah tersebut di terminal, maka sistem akan memeriksa kesehatan SDK, alat Android, Chrome web, hingga editor VS Code secara otomatis.</p>
+
+<div class="figure-block">
+  <img class="orig-img" src="../assets/original/flutter_doctor_terminal.png" alt="Gambar: Contoh tampilan terminal flutter doctor -v saat seluruh perkakas hijau terpasang siap tempur." style="max-height:64mm">
+  <div class="figure-caption">Gambar: Contoh tampilan terminal flutter doctor -v saat seluruh perkakas hijau terpasang siap tempur.</div>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title">Cara Membaca Tanda &amp; Mengatasi Peringatan Lisensi Android</div>
+  <p>Jangan panik jika melihat tanda seru kuning <code>[!] Android license status unknown</code> atau belum mencentang lisensi! Ketik saja <code>flutter doctor --android-licenses</code> di terminal lalu ketik huruf <code>y</code> dan Enter berulang kali untuk menyetujui seluruh perjanjian lisensi resmi.</p>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-3" data-toc="ringkasan-3">Ringkasan Bab 3</h3>
+<ol>
+<li>Hindari menaruh folder instalasi Flutter di alamat berspasi seperti <code>C:\Program Files\</code>; pakailah jalur aman seperti <code>C:\src\flutter</code> atau <code>~/development/flutter</code>.</li>
+<li>Daftarkan folder <code>flutter/bin</code> ke <b>Environment PATH</b> agar perintah <code>flutter</code> dikenali dari folder mana saja.</li>
+<li>Gunakan <code>flutter doctor</code> untuk memeriksa kesehatan setup dan jalankan <code>flutter doctor --android-licenses</code> jika muncul peringatan lisensi.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-3" data-toc="latihan-3">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Mengapa pengguna Windows dilarang keras mengekstrak berkas ZIP Flutter SDK ke dalam folder <code>C:\Program Files\</code>?</li>
+<li>Apa tujuan perintah <code>flutter doctor --android-licenses</code> ketika pertama kali selesai menginstal Android Studio?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 3</div><p>Buka terminal komputermu lalu jalankan perintah <code>flutter doctor</code>; pastikan tanda centang hijau sudah menyala pada komponen <b>Flutter</b>, <b>Android toolchain</b>, serta <b>VS Code</b>.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-4">
+  <div class="chapter-opener" data-toc="bab-4">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 4">
+      <div class="bab-badge-text">BAB 4</div>
+    </div>
+    <h1 class="chapter-title">Mengatur VS Code, Emulator, &amp; Menghubungkan HP Asli</h1>
+  </div>
+  <p>Laptop yang sudah terpasang Flutter SDK masih perlu dihubungkan ke ruang ketik kode yang nyaman dan layar ponsel tempat aplikasi diuji. Di bab ini kita menyiapkan Visual Studio Code dengan fitur pemandu garis cerdas serta menghubungkan HP Android fisik maupun emulator di layar.</p>
+
+<h2 id="sec-4-1" data-toc="sec-4-1">4.1 Memasang Extension Wajib Flutter &amp; Dart di VS Code</h2>
+
+<p class="def-alinea">Walaupun kode Dart bisa diketik di editor teks apa pun, memakai Visual Studio Code (VS Code) tanpa ekstensi resmi ibarat bekerja dengan mata tertutup karena tidak ada koreksi otomatis atau tombol jalankan instan. Buka tab <i>Extensions</i> di panel kiri VS Code (pintasan <code>Ctrl + Shift + X</code>), cari <i>Flutter</i> terbitan resmi <i>Dart Code</i>, lalu klik <i>Install</i>—otomatis ekstensi pendamping <i>Dart</i> ikut terpasang sekaligus.</p>
+
+<h2 id="sec-4-2" data-toc="sec-4-2">4.2 Mengaktifkan Garis Pemandu Widget (UI Guides) &amp; settings.json</h2>
+
+<p class="def-alinea">Kode Flutter memiliki susunan kurung bertingkat seperti anak tangga bersarang yang terkadang membuat mata pemula pusing mencari pasangan kurung tutupnya. Untuk menolong pandanganmu melacak susunan ayah-anak antar-widget dengan mudah, VS Code memiliki fitur canggih bernama <i>Flutter UI Guides</i> yang menggambar garis bantu pohon rapi tepat di samping kode.</p>
+
+<div class="figure-block">
+  <img class="orig-img" src="../assets/original/vscode_flutter_guides.png" alt="Gambar: Garis bantu horizontal dan vertikal (Flutter UI Guides) di VS Code yang memperjelas batas kurung setiap Widget." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Garis bantu horizontal dan vertikal (Flutter UI Guides) di VS Code yang memperjelas batas kurung setiap Widget.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">JSON: Pengaturan nyaman VS Code (settings.json) untuk pemula Flutter</div>
+  <pre class="code-block">{
+  // Memunculkan garis silsilah pohon antar-Widget di editor
+  <span class="syn-str">&quot;dart.previewFlutterUiGuides&quot;</span>: true,
+  <span class="syn-str">&quot;dart.previewFlutterUiGuidesCustomTracking&quot;</span>: true,
+  // Menampilkan label petunjuk di ujung kurung penutup <span class="syn-str">&quot;)&quot;</span>
+  <span class="syn-str">&quot;dart.closingLabels&quot;</span>: true,
+  // Otomatis merapikan indentasi tiap menekan Ctrl+S
+  <span class="syn-str">&quot;editor.formatOnSave&quot;</span>: true,
+  // Mewarnai pasangan kurung agar tidak pernah tertukar
+  <span class="syn-str">&quot;editor.bracketPairColorization.enabled&quot;</span>: true
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Tekan <code>Ctrl + Shift + P</code> di VS Code lalu ketik <code>Preferences: Open User Settings (JSON)</code> untuk menambahkan baris pengaturan di atas.</div>
+</div>
+
+<h2 id="sec-4-3" data-toc="sec-4-3">4.3 Menghubungkan Ponsel Android Sendiri (USB Debugging)</h2>
+
+<p class="def-alinea">Apabila laptopmu memiliki RAM 8 GB, menjalankan emulator virtual bersamaan dengan VS Code bisa membuat komputer terasa berat dan lambat. Solusi paling enteng dan menyenangkan adalah mencolokkan HP Android aslimu sendiri lewat kabel data USB agar aplikasi langsung meluncur nyata di genggaman tanganmu melalui fitur <i>USB Debugging</i>.</p>
+
+<ol>
+      <li><b>Aktifkan Mode Pengembang (Developer Options):</b> Buka menu <i>Pengaturan / Settings &rarr; Tentang Ponsel (About Phone)</i> di HP Androidmu, lalu ketuk baris tulisan <b>Nomor Bentukan (Build Number)</b> sebanyak <b>7 kali berturut-turut</b> hingga muncul pesan singkat <i>"Anda kini menjadi developer"</i>.</li>
+      <li><b>Nyalakan USB Debugging:</b> Masuk kembali ke <i>Sistem &rarr; Opsi Pengembang (Developer Options)</i> lalu geser aktifkan sakelar <b>USB Debugging</b>.</li>
+      <li><b>Colokkan Kabel &amp; Beri Izin:</b> Sambungkan HP ke laptop via kabel data USB yang bagus (bukan kabel charger putus data), lalu pilih mode <i>Transfer File (MTP)</i> dan tekan <b>Izinkan / Allow</b> saat layar HP meminta konfirmasi sidik jari komputer.</li>
+    </ol>
+<h2 id="sec-4-4" data-toc="sec-4-4">4.4 Menyiapkan Android Emulator &amp; Memilih Perangkat Target</h2>
+
+<p class="def-alinea">Jika kamu sedang tidak membawa kabel USB atau ingin menjajal aplikasi di bermacam ukuran layar tanpa membeli banyak ponsel fisik, kamu bisa menyiapkan ponsel virtual di layar laptop lewat fitur <i>Device Manager</i> bawaan Android Studio. Setelah ponsel fisik terhubung atau emulator menyala, periksa daftar layar siap pakai dari terminal memakai perintah <code>flutter devices</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal: Melihat daftar perangkat &amp; memilih target jalankan aplikasi</div>
+  <pre class="term-block"># Cek seluruh perangkat terhubung (HP fisik, Emulator, Chrome Desktop)
+flutter devices
+
+# Jika lebih dari satu layar aktif, pilih perangkat spesifik sesuai ID-nya
+flutter run -d chrome</pre>
+  <div class="output-note"><b>Catatan:</b> Tips: Di pojok kanan bawah jendela VS Code terdapat tombol pemilih perangkat (Device Selector) yang dapat diklik cukup dengan sekali tekan tanpa mengetik terminal.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-4" data-toc="ringkasan-4">Ringkasan Bab 4</h3>
+<ol>
+<li>Pasang ekstensi <b>Flutter</b> di VS Code agar otomatis mendapatkan fitur deteksi error, format rapi, serta garis pemandu <b>UI Guides</b>.</li>
+<li>Menggunakan <b>HP Android fisik (USB Debugging)</b> jauh lebih hemat RAM daripada menjalankan Android Emulator.</li>
+<li>Gunakan perintah <code>flutter devices</code> atau panel kanan bawah VS Code untuk memastikan target layar sudah terbaca.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-4" data-toc="latihan-4">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Fitur VS Code apa yang sangat menolong pemula saat memeriksa di mana letak pasangan tanda kurung buka dan kurung tutup <code>)</code> sebuah Widget?</li>
+<li>Di bagian mana pada menu Pengaturan HP Android kita mengetuk 7 kali untuk memunculkan menu Rahasia Pengembang?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 4</div><p>Aktifkan <code>dart.previewFlutterUiGuides</code> dan <code>editor.formatOnSave</code> di <code>settings.json</code> VS Code kamu, lalu sambungkan HP Android atau nyalakan Chrome/Emulator dan uji dengan mengetik <code>flutter devices</code> di terminal.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-5">
+  <div class="chapter-opener" data-toc="bab-5">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 5">
+      <div class="bab-badge-text">BAB 5</div>
+    </div>
+    <h1 class="chapter-title">Proyek Flutter Pertamaku &amp; Anatomi Folder Proyek</h1>
+  </div>
+  <p>Semua persiapan teknis sudah beres! Di bab ini kamu akan segera merasakan momen paling seru seorang pembuat aplikasi: menciptakan proyek baru dari nol, membongkar isi foldernya agar tidak lagi asing, menguji keajaiban <i>Hot Reload</i>, dan menulis aplikasi pertamamu <b>Halo, Permata!</b>.</p>
+
+<h2 id="sec-5-1" data-toc="sec-5-1">5.1 Membuat Proyek Perdana dengan flutter create &amp; flutter run</h2>
+
+<p class="def-alinea">Bayangkan jika kamu harus menuliskan ribuan baris konfigurasi awal Android dan iOS secara manual setiap kali memulai ide aplikasi baru—pasti melelahkan! Untungnya Flutter menyediakan perintah generator otomatis bernama <code>flutter create</code> yang langsung merakitkan seluruh kerangka proyek beserta aplikasi demo penghitung angka siap pakai dalam hitungan detik.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal: Membuat folder proyek baru dan menjalankannya ke layar</div>
+  <pre class="term-block"># Gunakan huruf kecil semua dan garis bawah (tanpa spasi atau tanda hubung &#x27;-&#x27;)
+flutter create halo_permata
+cd halo_permata
+flutter run</pre>
+  <div class="output-note"><b>Catatan:</b> Proses <code>flutter run</code> pertama kali membutuhkan waktu agak lama (1–3 menit) karena Gradle menyiapkan komponen Android; eksekusi berikutnya jauh lebih cepat.</div>
+</div>
+
+<div class="callout callout-danger">
+  <div class="callout-title">Aturan Wajib Penamaan Proyek Flutter</div>
+  <p>Nama proyek di perintah <code>flutter create</code> <b>wajib huruf kecil semua</b> tanpa spasi dan tanpa tanda minus <code>-</code> (pakai garis bawah <code>_</code> seperti <code>aplikasi_ku</code>, jangan <code>aplikasi-ku</code> atau <code>Aplikasi Ku</code>!).</p>
+</div>
+
+<h2 id="sec-5-2" data-toc="sec-5-2">5.2 Peta Folder Proyek: lib/main.dart, pubspec.yaml, &amp; Lainnya</h2>
+
+<p class="def-alinea">Begitu membuka folder <code>halo_permata</code> di VS Code, pemula sering terintimidasi melihat puluhan folder dan file asing di sidebar kiri. Tenang—kamu tidak perlu mengerti semuanya hari ini; sembilan puluh persen harimu cukup berkutat di dua tempat paling vital, yaitu folder <code>lib/</code> tempat seluruh kode Dart berada dan berkas daftar belanja proyek bernama <code>pubspec.yaml</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Peta Folder Inti Proyek Flutter Pemula</div>
+  <pre class="term-block">halo_permata/
+├── lib/
+│   └── main.dart      &lt;-- JANTUNG UTAMA: tempat kita mengetik layar UI!
+├── assets/            &lt;-- (Kita buat sendiri) tempat foto &amp; ikon lokal
+├── android/           &lt;-- Pengaturan teknis khusus Android (jarang disentuh)
+├── ios/               &lt;-- Pengaturan teknis khusus iPhone
+├── test/              &lt;-- Tempat skrip uji coba otomatis aplikasi
+└── pubspec.yaml       &lt;-- Daftar registrasi paket tambahan, gambar, &amp; font</pre>
+  <div class="output-note"><b>Catatan:</b> Hati-hati saat mengedit <code>pubspec.yaml</code>: setiap tingkat indentasi <b>wajib tepat 2 spasi</b> (jangan memakai tombol Tab yang tidak konsisten) agar tidak muncul pesan error!</div>
+</div>
+
+<h2 id="sec-5-3" data-toc="sec-5-3">5.3 Perbedaan Hot Reload (r), Hot Restart (R), dan Stop (q)</h2>
+
+<p class="def-alinea">Saat <code>flutter run</code> berjalan di terminal VS Code, sesi aplikasi tetap siaga mendengarkan perintah kilat satu tombol dari keyboardmu agar kamu tidak perlu mengulang proses kompilasi lambat dari awal setiap mengubah desain.</p>
+
+<table class="book-table">
+  <thead><tr><th style="width:20%">Tombol Terminal</th><th style="width:22%">Nama Fitur</th><th style="width:58%">Apa yang Terjadi &amp; Kapan Memakainya</th></tr></thead>
+  <tbody><tr><td>Huruf kecil <code>r</code></td><td><b>Hot Reload</b></td><td>Menyegarkan tampilan baru dalam <b>&lt; 1 detik</b> sambil menjaga isian data/variabel saat ini tetap ada. Pakai untuk gonta-ganti warna, teks, maupun margin.</td></tr><tr><td>Huruf kapital <code>R</code></td><td><b>Hot Restart</b></td><td>Memulai ulang seluruh aplikasi dan variabel ke kondisi awal dari nol (~2 detik). Pakai bila kamu menambah variabel <code>State</code> atau memodifikasi fungsi <code>main()</code>.</td></tr><tr><td>Huruf <code>q</code></td><td><b>Quit (Berhenti)</b></td><td>Menutup paksa sesi debug aplikasi dari HP atau emulator dengan bersih.</td></tr></tbody>
+</table>
+
+<h2 id="sec-5-4" data-toc="sec-5-4">5.4 Praktik Kilat: Menulis Aplikasi Pertamaku &quot;Halo, Permata!&quot;</h2>
+
+<p class="def-alinea">Sekarang mari hapus kode bawaan yang terlalu panjang di file <code>lib/main.dart</code> dan gantikan dengan aplikasi pertamamu sendiri yang bersih, modern, serta mudah dipahami baris demi baris. Jalankan ulang dan tekan tombol <code>r</code> setiap kali kamu mencoba mengganti teks ucapannya.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Kode penuh aplikasi pertamaku di lib/main.dart</div>
+  <pre class="code-block"><span class="syn-kw">import</span> <span class="syn-str">&#x27;package:flutter/material.dart&#x27;</span>;
+
+<span class="syn-kw">void</span> main() {
+  runApp(<span class="syn-kw">const</span> <span class="syn-cls">AplikasiPertamaku</span>());
+}
+
+<span class="syn-kw">class</span> <span class="syn-cls">AplikasiPertamaku</span> <span class="syn-kw">extends</span> <span class="syn-cls">StatelessWidget</span> {
+  <span class="syn-kw">const</span> <span class="syn-cls">AplikasiPertamaku</span>({<span class="syn-kw">super</span>.key});
+
+  <span class="syn-ann">@override</span>
+  <span class="syn-cls">Widget</span> build(<span class="syn-cls">BuildContext</span> context) {
+    <span class="syn-kw">return</span> <span class="syn-cls">MaterialApp</span>(
+      <span class="syn-var">debugShowCheckedModeBanner</span>: <span class="syn-kw">false</span>,
+      <span class="syn-var">theme</span>: <span class="syn-cls">ThemeData</span>(
+        <span class="syn-var">useMaterial3</span>: <span class="syn-kw">true</span>,
+        <span class="syn-var">colorScheme</span>: <span class="syn-cls">ColorScheme</span>.fromSeed(<span class="syn-var">seedColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+      ),
+      <span class="syn-var">home</span>: <span class="syn-cls">Scaffold</span>(
+        <span class="syn-var">appBar</span>: <span class="syn-cls">AppBar</span>(
+          <span class="syn-var">backgroundColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+          <span class="syn-var">foregroundColor</span>: <span class="syn-cls">Colors</span>.white,
+          <span class="syn-var">title</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Aplikasi Pertamaku&#x27;</span>),
+        ),
+        <span class="syn-var">body</span>: <span class="syn-cls">Center</span>(
+          <span class="syn-var">child</span>: <span class="syn-cls">Card</span>(
+            <span class="syn-var">margin</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">20</span>),
+            <span class="syn-var">elevation</span>: <span class="syn-num">0</span>,
+            <span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.white,
+            <span class="syn-var">shape</span>: <span class="syn-cls">RoundedRectangleBorder</span>(
+              <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">16</span>),
+              <span class="syn-var">side</span>: <span class="syn-kw">const</span> <span class="syn-cls">BorderSide</span>(<span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFFCBD5E1</span>)),
+            ),
+            <span class="syn-var">child</span>: <span class="syn-cls">Padding</span>(
+              <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">24</span>),
+              <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+                <span class="syn-var">mainAxisSize</span>: <span class="syn-cls">MainAxisSize</span>.min,
+                <span class="syn-var">children</span>: [
+                  <span class="syn-kw">const</span> <span class="syn-cls">CircleAvatar</span>(
+                    <span class="syn-var">radius</span>: <span class="syn-num">30</span>,
+                    <span class="syn-var">backgroundColor</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFFE0F2FE</span>),
+                    <span class="syn-var">child</span>: <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.phone_android, <span class="syn-var">size</span>: <span class="syn-num">32</span>, <span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+                  ),
+                  <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">14</span>),
+                  <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(
+                    <span class="syn-str">&#x27;Halo, Permata!&#x27;</span>,
+                    <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontSize</span>: <span class="syn-num">22</span>, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold),
+                  ),
+                  <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">6</span>),
+                  <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(
+                    <span class="syn-str">&#x27;Aplikasi Flutter pertamaku berhasil berjalan.&#x27;</span>,
+                    <span class="syn-var">textAlign</span>: <span class="syn-cls">TextAlign</span>.center,
+                    <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.black54),
+                  ),
+                  <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">16</span>),
+                  <span class="syn-cls">ElevatedButton</span>(
+                    <span class="syn-var">onPressed</span>: () {},
+                    <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Mulai Belajar&#x27;</span>),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Properti <code>debugShowCheckedModeBanner: false</code> menghilangkan pita merah bertuliskan <i>DEBUG</i> di sudut kanan atas agar tampilan makin rapi.</div>
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_05_halo_flutter.png" alt="Screenshot: Hasil render nyata di mesin Flutter 3.50.1 dari kode AplikasiPertamaku di atas.">
+  <div class="figure-caption">Screenshot: Hasil render nyata di mesin Flutter 3.50.1 dari kode AplikasiPertamaku di atas.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-5" data-toc="ringkasan-5">Ringkasan Bab 5</h3>
+<ol>
+<li>Gunakan <code>flutter create nama_proyek</code> berhuruf kecil dan garis bawah untuk merakit kerangka aplikasi baru.</li>
+<li>File kode layar utama kita ditulis di <code>lib/main.dart</code>, sementara file aset dan paket eksternal didaftarkan lewat <code>pubspec.yaml</code>.</li>
+<li>Tekan <code>r</code> untuk <b>Hot Reload</b> instan menjaga state, atau <code>R</code> untuk <b>Hot Restart</b> mulai dari nol.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-5" data-toc="latihan-5">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa kesalahan paling umum pemula saat mengedit file <code>pubspec.yaml</code> yang menyebabkan proyek gagal mengunduh gambar/paket?</li>
+<li>Kapan kita wajib menekan huruf besar <code>R</code> (Hot Restart) ketimbang huruf kecil <code>r</code> (Hot Reload)?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 5</div><p>Ketik ulang kode <code>AplikasiPertamaku</code> di berkas <code>lib/main.dart</code>, jalankan di HP/Emulator/Chrome, lalu ubah warna biru menjadi warna hijau favoritmu dan tekan tombol <code>r</code> untuk menyaksikan layar langsung berubah dalam sekejap!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-6">
+  <div class="chapter-opener" data-toc="bab-6">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 6">
+      <div class="bab-badge-text">BAB 6</div>
+    </div>
+    <h1 class="chapter-title">Memahami Widget: Balok Lego Penyusun Layar Flutter</h1>
+  </div>
+  <p>Kini saatnya membongkar rahasia paling penting di Flutter. Jika HTML memiliki tag seperti <code>&lt;p&gt;</code> dan <code>&lt;button&gt;</code>, maka di dalam Flutter seluruh benda yang kamu lihat—bahkan pengatur jarak dan perataan tengah—dibentuk dari satu konsep tunggal bernama <b>Widget</b>.</p>
+
+<h2 id="sec-6-1" data-toc="sec-6-1">6.1 Filosofi &quot;Semua Adalah Widget&quot; &amp; Membaca Pohon Widget</h2>
+
+<p class="def-alinea">Bayangkan kamu merakit kastel mainan dari ribuan keping balok Lego: satu balok teks diletakkan di dalam balok kotak warna, lalu disusun berbaris di dalam balok halaman utama. Filosofi inti Flutter bekerja persis sama—bukan cuma tombol atau tulisan, hal tak kasatmata seperti bantalan ruang (<code>Padding</code>) dan penengah layar (<code>Center</code>) pun berwujud Widget yang bertumpuk membentuk silsilah Pohon Widget (<i>Widget Tree</i>).</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/ai_widget_tree_keluarga.png" alt="Gambar: Analogi Pohon Widget yang menunjukkan hubungan induk-anak dari Scaffold hingga teks dan tombol di layar HP." style="max-height:64mm">
+  <div class="figure-caption">Gambar: Analogi Pohon Widget yang menunjukkan hubungan induk-anak dari Scaffold hingga teks dan tombol di layar HP.</div>
+</div>
+
+<h2 id="sec-6-2" data-toc="sec-6-2">6.2 Rangka Utama Satu Layar: MaterialApp &amp; Scaffold</h2>
+
+<p class="def-alinea">Sebelum menempelkan tombol atau foto ke dalam sebuah halaman HP, setiap aplikasi Flutter membutuhkan dua kerangka utama pembuka. Pembungkus terluar <code>MaterialApp</code> berperan layaknya atap bangunan yang memegang tema warna dan daftar rute aplikasi, sedangkan <code>Scaffold</code> bertindak sebagai denah kamar satu layar yang langsung menyiapkan tempat bagi kepala atas (<code>AppBar</code>), area isi tengah (<code>body</code>), hingga tombol melayang di pojok kanan bawah (<code>FloatingActionButton</code>).</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab2_scaffold_blueprint.jpg" alt="Gambar: Cetak biru struktur halaman Scaffold yang menyediakan slot AppBar, Body, dan FloatingActionButton." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Cetak biru struktur halaman Scaffold yang menyediakan slot AppBar, Body, dan FloatingActionButton.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Rangka layar Scaffold dengan AppBar, Body, dan FloatingActionButton</div>
+  <pre class="code-block"><span class="syn-cls">Scaffold</span>(
+  <span class="syn-var">appBar</span>: <span class="syn-cls">AppBar</span>(
+    <span class="syn-var">backgroundColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+    <span class="syn-var">foregroundColor</span>: <span class="syn-cls">Colors</span>.white,
+    <span class="syn-var">title</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Rangka Layar Scaffold&#x27;</span>),
+  ),
+  <span class="syn-var">body</span>: <span class="syn-kw">const</span> <span class="syn-cls">Center</span>(
+    <span class="syn-var">child</span>: <span class="syn-cls">Text</span>(
+      <span class="syn-str">&#x27;Ini Area Body Utama&#x27;</span>,
+      <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontSize</span>: <span class="syn-num">18</span>, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.w500),
+    ),
+  ),
+  <span class="syn-var">floatingActionButton</span>: <span class="syn-cls">FloatingActionButton</span>(
+    <span class="syn-var">onPressed</span>: () {},
+    <span class="syn-var">backgroundColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+    <span class="syn-var">foregroundColor</span>: <span class="syn-cls">Colors</span>.white,
+    <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.add),
+  ),
+)</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Cukup mengisi tiga properti bawaan <code>Scaffold</code> (<code>appBar</code>, <code>body</code>, <code>floatingActionButton</code>), layar berstandar desain Google langsung berdiri rapi.</div>
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_06_scaffold_dasar.png" alt="Screenshot: Hasil render asli kode Scaffold di mesin Flutter 3.50.1.">
+  <div class="figure-caption">Screenshot: Hasil render asli kode Scaffold di mesin Flutter 3.50.1.</div>
+</div>
+
+<h2 id="sec-6-3" data-toc="sec-6-3">6.3 Widget Tampilan Tetap (StatelessWidget) &amp; Cara Memecah Komponen</h2>
+
+<p class="def-alinea">Menulis ratusan baris kode Widget bertumpuk di dalam satu fungsi <code>build()</code> akan membuat layarmu cepat berantakan dan sulit dibaca. Supaya kode tetap rapi dan bagian kartu yang sama bisa dipakai ulang berkali-kali, kita membungkus komponen berpenampilan tetap ke dalam class turunan <code>StatelessWidget</code>—yaitu jenis Widget statis yang isi gambarnya tidak berubah sendiri setelah dilukis di layar.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Membuat komponen ulang pakai KartuSapaan berbasis StatelessWidget</div>
+  <pre class="code-block"><span class="syn-kw">class</span> <span class="syn-cls">KartuSapaan</span> <span class="syn-kw">extends</span> <span class="syn-cls">StatelessWidget</span> {
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> nama;
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> peran;
+
+  <span class="syn-kw">const</span> <span class="syn-cls">KartuSapaan</span>({
+    <span class="syn-kw">super</span>.key,
+    <span class="syn-kw">required</span> <span class="syn-kw">this</span>.nama,
+    <span class="syn-kw">required</span> <span class="syn-kw">this</span>.peran,
+  });
+
+  <span class="syn-ann">@override</span>
+  <span class="syn-cls">Widget</span> build(<span class="syn-cls">BuildContext</span> context) {
+    <span class="syn-kw">return</span> <span class="syn-cls">Card</span>(
+      <span class="syn-var">margin</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">horizontal</span>: <span class="syn-num">16</span>, <span class="syn-var">vertical</span>: <span class="syn-num">8</span>),
+      <span class="syn-var">child</span>: <span class="syn-cls">ListTile</span>(
+        <span class="syn-var">leading</span>: <span class="syn-cls">CircleAvatar</span>(
+          <span class="syn-var">backgroundColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+          <span class="syn-var">foregroundColor</span>: <span class="syn-cls">Colors</span>.white,
+          <span class="syn-var">child</span>: <span class="syn-cls">Text</span>(nama[<span class="syn-num">0</span>]),
+        ),
+        <span class="syn-var">title</span>: <span class="syn-cls">Text</span>(nama, <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold)),
+        <span class="syn-var">subtitle</span>: <span class="syn-cls">Text</span>(peran),
+      ),
+    );
+  }
+}
+
+<span class="syn-com">// Memanggil dua kartu sekaligus di dalam body Scaffold:</span>
+<span class="syn-com">// Column(children: [KartuSapaan(nama: &#x27;Rina Putri&#x27;, peran: &#x27;Mahasiswa Informatika&#x27;), KartuSapaan(nama: &#x27;Budi Santoso&#x27;, peran: &#x27;Pemula Belajar Flutter&#x27;)])</span></pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_06_kartu_sapaan.png" alt="Screenshot: Dua kartu anggota dirender langsung dari widget KartuSapaan di atas.">
+  <div class="figure-caption">Screenshot: Dua kartu anggota dirender langsung dari widget KartuSapaan di atas.</div>
+</div>
+
+<h2 id="sec-6-4" data-toc="sec-6-4">6.4 Mengenal BuildContext &amp; Kata Kunci const Agar Aplikasi Ringan</h2>
+
+<p class="def-alinea">Dua hal kecil yang selalu muncul di tiap class Widget pemula adalah parameter <code>BuildContext context</code> dan kata kunci <code>const</code>. Anggaplah <code>context</code> seperti kartu alamat GPS milik sebuah Widget di dalam pohon hirarki—berkat alamat itulah ia bisa mengintip warna tema atau ukuran layar induknya; sedangkan kata kunci <code>const</code> menandai Widget mati yang isinya tetap (seperti ikon statis atau teks judul) agar Flutter cukup membuatnya sekali di memori tanpa repot melukis ulang berulang kali.</p>
+
+<div class="callout callout-best">
+  <div class="callout-title">Kebiasaan Sehat Memasang const</div>
+  <p>Jika VS Code memunculkan garis biru tipis bergelombang di bawah widget teks atau ukuran seperti <code>SizedBox(height: 12)</code> dengan pesan <i>Prefer const constructors</i>, arahkan kursor lalu tekan <code>Ctrl + .</code> dan pilih <b>Add const modifier</b> untuk merapikannya seketika.</p>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-6" data-toc="ringkasan-6">Ringkasan Bab 6</h3>
+<ol>
+<li>Hampir setiap komponen tampilan, jarak ruang, hingga pengatur posisi di Flutter berbentuk <b>Widget</b> yang tersusun sebagai <i>Widget Tree</i>.</li>
+<li><code>MaterialApp</code> menampung konfigurasi global aplikasi, sedangkan <code>Scaffold</code> menyiapkan kerangka visual satu layar HP (AppBar, Body, FAB).</li>
+<li>Gunakan <code>StatelessWidget</code> untuk komponen statis yang dapat dipakai ulang serta gunakan <code>const</code> pada Widget tetap demi efisiensi memori.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-6" data-toc="latihan-6">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa peran masing-masing properti <code>appBar</code>, <code>body</code>, dan <code>floatingActionButton</code> di dalam <code>Scaffold</code>?</li>
+<li>Mengapa memecah bagian kartu yang muncul berulang kali menjadi class <code>StatelessWidget</code> tersendiri jauh lebih baik daripada menyalin-tempel kodenya?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 6</div><p>Buat class <code>StatelessWidget</code> sederhana bernama <code>KartuMatkul</code> yang menerima <code>namaMatkul</code> dan <code>jamKuliah</code>, lalu panggil tiga kali ke bawah di dalam <code>Column</code>!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-7">
+  <div class="chapter-opener" data-toc="bab-7">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 7">
+      <div class="bab-badge-text">BAB 7</div>
+    </div>
+    <h1 class="chapter-title">Tata Letak Dasar (Container, Row, Column, &amp; Stack)</h1>
+  </div>
+  <p>Memiliki tombol serta teks bagus belum cukup bila posisinya bertabrakan atau menempel rapat ke tepi layar HP. Di bab ini kita menguasai lima jurus tata letak paling vital di dunia Flutter supaya antarmukamu tersusun proporsional dan bebas dari error garis belang kuning-hitam.</p>
+
+<h2 id="sec-7-1" data-toc="sec-7-1">7.1 Mengatur Kotak, Garis, Padding, &amp; Margin dengan Container</h2>
+
+<p class="def-alinea">Ibarat kotak kemasan serbaguna, widget <code>Container</code> memampukan kamu memberi warna latar, garis pinggir membulat, bantalan ruang di dalam bingkai (<i>padding</i>), serta jarak pemisah terhadap kotak tetangga di luar bingkai (<i>margin</i>). Bila kamu cuma memerlukan ruang kosong pemisah tanpa warna maupun bingkai sama sekali, pakai saja widget super ringan <code>SizedBox(width: ..., height: ...)</code> agar memori ponsel makin hemat.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab4_container_stack.jpg" alt="Gambar: Analogi Box Model (Margin luar, Border garis, Padding dalam, Content) pada Container serta lapis tumpukan 3D Stack." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Analogi Box Model (Margin luar, Border garis, Padding dalam, Content) pada Container serta lapis tumpukan 3D Stack.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Membuat kotak berbingkai, sudut lengkung, margin, dan padding</div>
+  <pre class="code-block"><span class="syn-cls">Container</span>(
+  <span class="syn-var">margin</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">20</span>),
+  <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">18</span>),
+  <span class="syn-var">decoration</span>: <span class="syn-cls">BoxDecoration</span>(
+    <span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFFE0F2FE</span>),
+    <span class="syn-var">border</span>: <span class="syn-cls">Border</span>.all(<span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>), <span class="syn-var">width</span>: <span class="syn-num">2</span>),
+    <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">14</span>),
+  ),
+  <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Column</span>(
+    <span class="syn-var">mainAxisSize</span>: <span class="syn-cls">MainAxisSize</span>.min,
+    <span class="syn-var">children</span>: [
+      <span class="syn-cls">Text</span>(
+        <span class="syn-str">&#x27;Kotak Container Rapi&#x27;</span>,
+        <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontSize</span>: <span class="syn-num">18</span>, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold, <span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF0F172A</span>)),
+      ),
+      <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">6</span>),
+      <span class="syn-cls">Text</span>(
+        <span class="syn-str">&#x27;Padding di dalam garis, Margin di luar kotak&#x27;</span>,
+        <span class="syn-var">textAlign</span>: <span class="syn-cls">TextAlign</span>.center,
+        <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF334155</span>)),
+      ),
+    ],
+  ),
+)</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Perhatian penting: bila <code>Container</code> memakai properti <code>decoration: BoxDecoration(...)</code>, warna <code>color</code> wajib ditaruh <b>di dalam</b> <code>BoxDecoration</code>, tidak boleh langsung di luar agar tidak error!</div>
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_07_container_box.png" alt="Screenshot: Hasil render nyata kotak Container lengkap margin luar dan padding dalam.">
+  <div class="figure-caption">Screenshot: Hasil render nyata kotak Container lengkap margin luar dan padding dalam.</div>
+</div>
+
+<h2 id="sec-7-2" data-toc="sec-7-2">7.2 Menjajarkan Elemen Mendatar (Row) &amp; Menurun (Column)</h2>
+
+<p class="def-alinea">Sebagian besar tata letak layar aplikasi terdiri dari gabungan dua baris arah: menjajarkan komponen ke samping seperti gantungan baju menggunakan widget <code>Row</code> (sumbu utama mendatar dari kiri ke kanan), dan menyusun komponen ke bawah seperti rak buku bertingkat menggunakan widget <code>Column</code> (sumbu utama tegak dari atas ke bawah). Kedua pengatur posisi ini memiliki properti sakti <code>mainAxisAlignment</code> (perataan arah utama) dan <code>crossAxisAlignment</code> (perataan arah silang) yang menolong kita menata jarak antar-anak dengan rapi.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab3_row_column.jpg" alt="Gambar: Perbandingan sumbu utama horizontal Row (gantungan baju) dengan sumbu vertikal Column (rak buku)." style="max-height:60mm">
+  <div class="figure-caption">Gambar: Perbandingan sumbu utama horizontal Row (gantungan baju) dengan sumbu vertikal Column (rak buku).</div>
+</div>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Menu navigasi 3 kolom merata memadukan Row &amp; Column</div>
+  <pre class="code-block"><span class="syn-cls">Card</span>(
+  <span class="syn-var">child</span>: <span class="syn-cls">Padding</span>(
+    <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">vertical</span>: <span class="syn-num">18</span>, <span class="syn-var">horizontal</span>: <span class="syn-num">12</span>),
+    <span class="syn-var">child</span>: <span class="syn-cls">Row</span>(
+      <span class="syn-var">mainAxisAlignment</span>: <span class="syn-cls">MainAxisAlignment</span>.spaceAround,
+      <span class="syn-var">children</span>: [
+        tombolMenu(<span class="syn-cls">Icons</span>.home, <span class="syn-str">&#x27;Beranda&#x27;</span>),
+        tombolMenu(<span class="syn-cls">Icons</span>.menu_book, <span class="syn-str">&#x27;Materi&#x27;</span>),
+        tombolMenu(<span class="syn-cls">Icons</span>.person, <span class="syn-str">&#x27;Profil&#x27;</span>),
+      ],
+    ),
+  ),
+)
+
+<span class="syn-com">// Fungsi bantu agar kode ikon + label di bawahnya rapi:</span>
+<span class="syn-cls">Widget</span> tombolMenu(<span class="syn-cls">IconData</span> ikon, <span class="syn-cls">String</span> label) {
+  <span class="syn-kw">return</span> <span class="syn-cls">Column</span>(
+    <span class="syn-var">mainAxisSize</span>: <span class="syn-cls">MainAxisSize</span>.min,
+    <span class="syn-var">children</span>: [
+      <span class="syn-cls">Icon</span>(ikon, <span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>), <span class="syn-var">size</span>: <span class="syn-num">28</span>),
+      <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">6</span>),
+      <span class="syn-cls">Text</span>(label, <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.w500)),
+    ],
+  );
+}</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_07_row_column.png" alt="Screenshot: Tiga tombol ikon+teks terbagi rata menggunakan Row (spaceAround) dan Column.">
+  <div class="figure-caption">Screenshot: Tiga tombol ikon+teks terbagi rata menggunakan Row (spaceAround) dan Column.</div>
+</div>
+
+<h2 id="sec-7-3" data-toc="sec-7-3">7.3 Membagi Ruang Proporsional dengan Expanded, Flexible, &amp; Spacer</h2>
+
+<p class="def-alinea">Pernah melihat tombol atau kalimat panjang di dalam <code>Row</code> mendadak menabrak pinggir layar kanan? Karena ukuran tiap layar HP berbeda-beda, mematok lebar angka piksel mati sering membuat layout sempit di HP kecil. Widget pembungkus <code>Expanded</code> secara pintar menyuruh anak di dalam <code>Row</code> atau <code>Column</code> menyita seluruh sisa ruang yang tersedia secara otomatis (dan dapat dibagi rasio memakai properti <code>flex: 2</code> vs <code>flex: 1</code>), sementara <code>Spacer()</code> mengisi rongga kosong untuk mendorong widget lain ke ujung berlawanan.</p>
+
+<h2 id="sec-7-4" data-toc="sec-7-4">7.4 Menumpuk Elemen Berlapis Memakai Stack &amp; Positioned</h2>
+
+<p class="def-alinea">Tidak semua elemen harus duduk berdampingan—kadang kita ingin menempelkan label kuning bertuliskan <i>BARU</i> tepat mengambang di pojok kanan atas foto produk. Tugas menumpuk Widget berlapis-lapis seperti lembaran stiker transparan dari belakang ke depan dijalankan oleh <code>Stack</code> bersama pengatur koordinat pojok <code>Positioned(top: ..., right: ...)</code>.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Kartu kelas dengan lencana BARU mengambang di pojok kanan atas</div>
+  <pre class="code-block"><span class="syn-cls">Stack</span>(
+  <span class="syn-var">children</span>: [
+    <span class="syn-cls">Container</span>(
+      <span class="syn-var">width</span>: <span class="syn-num">280</span>,
+      <span class="syn-var">height</span>: <span class="syn-num">130</span>,
+      <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">18</span>),
+      <span class="syn-var">decoration</span>: <span class="syn-cls">BoxDecoration</span>(
+        <span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+        <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">14</span>),
+      ),
+      <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Column</span>(
+        <span class="syn-var">crossAxisAlignment</span>: <span class="syn-cls">CrossAxisAlignment</span>.start,
+        <span class="syn-var">mainAxisAlignment</span>: <span class="syn-cls">MainAxisAlignment</span>.end,
+        <span class="syn-var">children</span>: [
+          <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Kelas Flutter Pemula&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.white, <span class="syn-var">fontSize</span>: <span class="syn-num">18</span>, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold)),
+          <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">4</span>),
+          <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Belajar tata letak langkah demi langkah&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.white70)),
+        ],
+      ),
+    ),
+    <span class="syn-cls">Positioned</span>(
+      <span class="syn-var">top</span>: <span class="syn-num">12</span>,
+      <span class="syn-var">right</span>: <span class="syn-num">12</span>,
+      <span class="syn-var">child</span>: <span class="syn-cls">Container</span>(
+        <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">horizontal</span>: <span class="syn-num">10</span>, <span class="syn-var">vertical</span>: <span class="syn-num">4</span>),
+        <span class="syn-var">decoration</span>: <span class="syn-cls">BoxDecoration</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.amber, <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">20</span>)),
+        <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;BARU&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontSize</span>: <span class="syn-num">11</span>, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold)),
+      ),
+    ),
+  ],
+)</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_07_stack_badge.png" alt="Screenshot: Hasil render asli kode Stack dan Positioned lencana BARU.">
+  <div class="figure-caption">Screenshot: Hasil render asli kode Stack dan Positioned lencana BARU.</div>
+</div>
+
+<h2 id="sec-7-5" data-toc="sec-7-5">7.5 Mengatasi Error Klasik Garis Belang Kuning-Hitam (Overflow)</h2>
+
+<p class="def-alinea">Setiap pembuat aplikasi Flutter pemula cepat atau lambat pasti berjumpa garis belang kuning-hitam bertuliskan <i>A RenderFlex overflowed by XX pixels</i>. Tanda peringatan tersebut sebenarnya teman yang ramah: Flutter sedang memberi tahu bahwa isi teks atau formulirmu lebih lebar atau lebih tinggi daripada sisa tempat di layar HP.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Cara memperbaiki overflow mendatar (pakai Expanded) dan menurun (pakai ScrollView)</div>
+  <pre class="code-block"><span class="syn-com">// 1. Mengatasi teks terpotong di kanan Row:</span>
+<span class="syn-cls">Row</span>(
+  <span class="syn-var">children</span>: [
+    <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.info),
+    <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">width</span>: <span class="syn-num">8</span>),
+    <span class="syn-com">// Bungkus Text panjang dalam Expanded agar otomatis turun baris (wrap)!</span>
+    <span class="syn-kw">const</span> <span class="syn-cls">Expanded</span>(<span class="syn-var">child</span>: <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Kalimat pengumuman panjang yang aman dari overflow di layar kecil.&#x27;</span>)),
+  ],
+)
+
+<span class="syn-com">// 2. Mengatasi overflow vertikal (saat keyboard muncul atau layar sempit):</span>
+<span class="syn-cls">SingleChildScrollView</span>(
+  <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+    <span class="syn-var">children</span>: [ <span class="syn-com">/* Isi halaman panjang agar bisa digulir mulus ke bawah */</span> ],
+  ),
+)</pre>
+  
+</div>
+
+<h3 class="summary-heading" id="ringkasan-7" data-toc="ringkasan-7">Ringkasan Bab 7</h3>
+<ol>
+<li>Gunakan <code>Container</code> untuk menghias kotak (warna, border, padding, margin) dan <code>SizedBox</code> bila hanya membutuhkan jarak kosong.</li>
+<li><code>Row</code> menjajar ke samping, <code>Column</code> ke bawah, <code>Expanded</code> mengisi sisa ruang aman dari overflow, dan <code>Stack</code> menumpuk elemen berlapis.</li>
+<li>Bila muncul garis belang kuning-hitam (<i>RenderFlex overflow</i>), bungkus anak <code>Row</code> dengan <code>Expanded</code> atau bungkus <code>Column</code> tinggi dengan <code>SingleChildScrollView</code>.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-7" data-toc="latihan-7">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Kesalahan apa yang terjadi apabila kamu memberi <code>color: Colors.blue</code> tepat di luar padahal <code>BoxDecoration</code> juga sudah dipasang pada <code>Container</code> yang sama?</li>
+<li>Sebutkan penyebab error <i>RenderFlex overflowed by 42 pixels on the right</i> saat menaruh teks panjang di dalam <code>Row</code> serta solusi satu widget untuk membenahinya!</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 7</div><p>Buat satu banner promo menggunakan <code>Stack</code> berisi kartu gradasi warna favoritmu serta lencana diskon bertuliskan <code>50% OFF</code> di pojok kiri atas dengan <code>Positioned</code>.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-8">
+  <div class="chapter-opener" data-toc="bab-8">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 8">
+      <div class="bab-badge-text">BAB 8</div>
+    </div>
+    <h1 class="chapter-title">Widget Inti Antarmuka: Teks, Gambar, Ikon, &amp; Tombol</h1>
+  </div>
+  <p>Setelah kerangka tata letak rapi berdiri, saatnya mengisi panggung layar dengan konten sesungguhnya: huruf yang enak dibaca, ikon bermakna, foto dari folder proyek lokal, tombol aksi berbeda gaya, hingga merangkai sebuah komponen kartu identitas lengkap.</p>
+
+<h2 id="sec-8-1" data-toc="sec-8-1">8.1 Menata Huruf Rapi Memakai Text &amp; TextStyle</h2>
+
+<p class="def-alinea">Meskipun widget <code>Text</code> tampak amat sederhana, kejelasan membaca aplikasi ponsel bertumpu pada cara kita mengatur ukuran, ketebalan, serta pencegahan teks kepanjangan yang memotong kartu. Melalui properti <code>style: TextStyle(...)</code>, kamu leluasa mengatur <code>fontSize</code>, <code>fontWeight</code>, warna huruf, jarak spasi baris, hingga memotong aman teks berlebih memakai <code>maxLines: 2</code> lengkap elipsis titik tiga (<code>TextOverflow.ellipsis</code>).</p>
+
+<h2 id="sec-8-2" data-toc="sec-8-2">8.2 Menampilkan Ikon &amp; Foto Lokal dengan Pengaturan pubspec.yaml</h2>
+
+<p class="def-alinea">Flutter sudah membekali ratusan ikon vektor tajam bawaan tanpa perlu mengunduh satu gambar pun lewat class <code>Icons</code> (misalnya <code>Icons.favorite</code> atau <code>Icons.school</code>). Namun ketika kamu ingin memajang logo sekolah atau foto ilustrasi dari komputermu sendiri via <code>Image.asset("assets/images/logo.png")</code>, kamu wajib mendaftarkan alamat folder gambar tersebut dulu di file <code>pubspec.yaml</code> supaya ikut terkemas masuk ke dalam aplikasi.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">YAML: Mendaftarkan folder assets di pubspec.yaml (perhatikan 2 spasi tepat!)</div>
+  <pre class="code-block"><span class="syn-var">flutter</span>:
+<span class="syn-var">  uses-material-design</span>: true
+
+  <span class="syn-com"># Dua spasi di depan &quot;assets:&quot;, empat spasi di depan &quot;- assets/...&quot;</span>
+<span class="syn-var">  assets</span>:
+    - assets/images/</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Setelah menyimpan <code>pubspec.yaml</code>, tekan tombol simpan atau jalankan <code>flutter pub get</code> lalu <b>Hot Restart (R)</b> agar gambar lokal muncul di aplikasi.</div>
+</div>
+
+<h2 id="sec-8-3" data-toc="sec-8-3">8.3 Ragam Tombol Aksi: ElevatedButton, OutlinedButton, &amp; TextButton</h2>
+
+<p class="def-alinea">Supaya pengguna langsung tahu mana tombol tindakan paling utama (misalnya <i>Simpan Data</i>) dan mana tombol pendamping (<i>Edit</i> atau <i>Lewati</i>), Material Design 3 menyediakan tiga tingkat penekanan tombol dengan fungsi wajib <code>onPressed: () { ... }</code> sebagai pemicu aksi ketika jempol mengetuknya—bahkan bila ingin menonaktifkan tombol sementara, cukup beri nilai <code>null</code> pada <code>onPressed</code>.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Menampilkan tiga variasi tombol di dalam Card</div>
+  <pre class="code-block"><span class="syn-cls">Card</span>(
+  <span class="syn-var">child</span>: <span class="syn-cls">Padding</span>(
+    <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">16</span>),
+    <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+      <span class="syn-var">mainAxisSize</span>: <span class="syn-cls">MainAxisSize</span>.min,
+      <span class="syn-var">crossAxisAlignment</span>: <span class="syn-cls">CrossAxisAlignment</span>.stretch,
+      <span class="syn-var">children</span>: [
+        <span class="syn-cls">ElevatedButton</span>.icon(
+          <span class="syn-var">onPressed</span>: () {},
+          <span class="syn-var">icon</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.save),
+          <span class="syn-var">label</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Simpan Data&#x27;</span>),
+        ),
+        <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">10</span>),
+        <span class="syn-cls">OutlinedButton</span>.icon(
+          <span class="syn-var">onPressed</span>: () {},
+          <span class="syn-var">icon</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.edit),
+          <span class="syn-var">label</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Edit Profil&#x27;</span>),
+        ),
+        <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">6</span>),
+        <span class="syn-cls">TextButton</span>(
+          <span class="syn-var">onPressed</span>: () {},
+          <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Lewati Langkah Ini&#x27;</span>),
+        ),
+      ],
+    ),
+  ),
+)</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_08_buttons_card.png" alt="Screenshot: Tiga tombol Material 3 hasil render langsung dari kode Widget di atas.">
+  <div class="figure-caption">Screenshot: Tiga tombol Material 3 hasil render langsung dari kode Widget di atas.</div>
+</div>
+
+<h2 id="sec-8-4" data-toc="sec-8-4">8.4 Studi Kasus Lengkap: Merakit KartuIdentitasMagang</h2>
+
+<p class="def-alinea">Mari kita gabungkan seluruh materi Bab 6–8 ke dalam satu contoh kartu identitas profil profesional lengkap: foto lingkaran avatar di sisi kiri, dua baris teks judul-subjudul tersusun vertikal aman oleh <code>Expanded</code> agar tak pernah menabrak pinggir kanan, serta ikon panah petunjuk di kanan.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Widget KartuIdentitasMagang yang kode dan hasilnya identik 100%</div>
+  <pre class="code-block"><span class="syn-cls">Card</span>(
+  <span class="syn-var">elevation</span>: <span class="syn-num">0</span>,
+  <span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.white,
+  <span class="syn-var">shape</span>: <span class="syn-cls">RoundedRectangleBorder</span>(
+    <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">14</span>),
+    <span class="syn-var">side</span>: <span class="syn-kw">const</span> <span class="syn-cls">BorderSide</span>(<span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFFCBD5E1</span>)),
+  ),
+  <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Padding</span>(
+    <span class="syn-var">padding</span>: <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">horizontal</span>: <span class="syn-num">16</span>, <span class="syn-var">vertical</span>: <span class="syn-num">14</span>),
+    <span class="syn-var">child</span>: <span class="syn-cls">Row</span>(
+      <span class="syn-var">children</span>: [
+        <span class="syn-cls">CircleAvatar</span>(
+          <span class="syn-var">radius</span>: <span class="syn-num">24</span>,
+          <span class="syn-var">backgroundColor</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFFE0F2FE</span>),
+          <span class="syn-var">child</span>: <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.person, <span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+        ),
+        <span class="syn-cls">SizedBox</span>(<span class="syn-var">width</span>: <span class="syn-num">14</span>),
+        <span class="syn-cls">Expanded</span>(
+          <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+            <span class="syn-var">mainAxisSize</span>: <span class="syn-cls">MainAxisSize</span>.min,
+            <span class="syn-var">crossAxisAlignment</span>: <span class="syn-cls">CrossAxisAlignment</span>.start,
+            <span class="syn-var">children</span>: [
+              <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Alfiansyah&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold, <span class="syn-var">fontSize</span>: <span class="syn-num">16</span>)),
+              <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">2</span>),
+              <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Peserta Magang Mobile UI&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.grey, <span class="syn-var">fontSize</span>: <span class="syn-num">13</span>)),
+            ],
+          ),
+        ),
+        <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.chevron_right, <span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.blueGrey),
+      ],
+    ),
+  ),
+)</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_08_kartu_magang.png" alt="Screenshot: Tampilan nyata KartuIdentitasMagang tepat seperti yang ditulis pada kode Dart di atas.">
+  <div class="figure-caption">Screenshot: Tampilan nyata KartuIdentitasMagang tepat seperti yang ditulis pada kode Dart di atas.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-8" data-toc="ringkasan-8">Ringkasan Bab 8</h3>
+<ol>
+<li>Gunakan <code>TextStyle</code> bersama <code>maxLines</code> dan <code>TextOverflow.ellipsis</code> menjaga teks panjang tetap rapi.</li>
+<li>Gambar lokal di <code>assets/images/</code> wajib didaftarkan terlebih dahulu di file <code>pubspec.yaml</code> sebelum dipanggil memakai <code>Image.asset()</code>.</li>
+<li>Bedakan tombol aksi utama (<code>ElevatedButton</code>), sekunder (<code>OutlinedButton</code>), dan halus (<code>TextButton</code>).</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-8" data-toc="latihan-8">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Mengapa mengisi properti <code>onPressed: null</code> membuat sebuah tombol otomatis tampak pudar dan tidak bisa diklik?</li>
+<li>Jelaskan langkah apa yang tertinggal jika pemanggilan <code>Image.asset('assets/foto.png')</code> memunculkan pesan merah <i>Unable to load asset</i>!</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 8</div><p>Salin kartu <code>KartuIdentitasMagang</code> di atas lalu ubah isi namanya dengan namamu sendiri dan tambahkan satu <code>ElevatedButton</code> bertuliskan <code>Hubungi Saya</code> tepat di bawah baris tersebut.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-9">
+  <div class="chapter-opener" data-toc="bab-9">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 9">
+      <div class="bab-badge-text">BAB 9</div>
+    </div>
+    <h1 class="chapter-title">Menampilkan Daftar Banyak Data (ListView &amp; GridView)</h1>
+  </div>
+  <p>Aplikasi nyata jarang hanya memuat satu kartu saja—pasti ada puluhan daftar kontak, katalog barang, atau feed berita yang perlu digulir ke bawah maupun ke samping. Di bab ini kita belajar menampilkan ratusan hingga ribuan item dengan lancar tanpa menghabiskan RAM HP.</p>
+
+<h2 id="sec-9-1" data-toc="sec-9-1">9.1 Mengapa ListView.builder Lebih Aman daripada Column Panjang</h2>
+
+<p class="def-alinea">Bayangkan kamu menaruh seribu buah foto produk sekaligus ke dalam <code>Column</code> di dalam <code>SingleChildScrollView</code>: ponsel terpaksa menggambar seribu kotak sekaligus ke dalam memori RAM walaupun cuma lima kotak yang kelihatan di layar! Untuk menyelesaikannya secara cerdas, Flutter menghadirkan <code>ListView.builder</code> dengan teknologi <i>lazy rendering</i>—ia hanya merender baris yang tampak di kaca layar saat ini serta mendaur ulang kotak tersebut begitu kamu menggeser layar.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab5_listview_virtualization.jpg" alt="Gambar: Analogi ban berjalan ListView.builder yang cuma memuat item terlihat di layar demi menjaga RAM tetap hemat." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Analogi ban berjalan ListView.builder yang cuma memuat item terlihat di layar demi menjaga RAM tetap hemat.</div>
+</div>
+
+<h2 id="sec-9-2" data-toc="sec-9-2">9.2 Menyusun Daftar Kontak Memakai ListView, Card, &amp; ListTile</h2>
+
+<p class="def-alinea">Menulis baris daftar yang memuat gambar bulat kiri, judul, subjudul, dan ikon panah kanan dari nol berulang kali memang merepotkan; oleh karena itu Material Design menyediakan paket jadi bernama <code>ListTile</code> lengkap garis pemisah tipis <code>Divider</code> dan konstruktor <code>ListView.separated</code>.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Daftar kontak rapi dengan ListView.separated &amp; ListTile</div>
+  <pre class="code-block"><span class="syn-kw">final</span> anggota = [<span class="syn-str">&#x27;Rina Putri&#x27;</span>, <span class="syn-str">&#x27;Budi Santoso&#x27;</span>, <span class="syn-str">&#x27;Dewi Lestari&#x27;</span>, <span class="syn-str">&#x27;Andi Wijaya&#x27;</span>];
+
+<span class="syn-cls">ListView</span>.separated(
+  <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">vertical</span>: <span class="syn-num">8</span>),
+  <span class="syn-var">itemCount</span>: anggota.length,
+  <span class="syn-var">separatorBuilder</span>: (_, __) =&gt; <span class="syn-kw">const</span> <span class="syn-cls">Divider</span>(<span class="syn-var">height</span>: <span class="syn-num">1</span>),
+  <span class="syn-var">itemBuilder</span>: (context, index) {
+    <span class="syn-kw">return</span> <span class="syn-cls">ListTile</span>(
+      <span class="syn-var">leading</span>: <span class="syn-cls">CircleAvatar</span>(<span class="syn-var">child</span>: <span class="syn-cls">Text</span>(anggota[index][<span class="syn-num">0</span>])),
+      <span class="syn-var">title</span>: <span class="syn-cls">Text</span>(anggota[index], <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.w600)),
+      <span class="syn-var">subtitle</span>: <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Peserta #${index + 1}&#x27;</span>),
+      <span class="syn-var">trailing</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.arrow_forward_ios, <span class="syn-var">size</span>: <span class="syn-num">15</span>),
+    );
+  },
+)</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Properti <code>itemCount</code> memberi tahu total jumlah item, sementara <code>itemBuilder</code> otomatis dipanggil dengan nomor urut <code>index</code> (0, 1, 2, ...) saat baris mulai memasuki layar.</div>
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_09_listview_kontak.png" alt="Screenshot: Daftar anggota kelas hasil render nyata ListView.separated dan ListTile.">
+  <div class="figure-caption">Screenshot: Daftar anggota kelas hasil render nyata ListView.separated dan ListTile.</div>
+</div>
+
+<h2 id="sec-9-3" data-toc="sec-9-3">9.3 Merangkai Etalase Banyak Kolom Memakai GridView.builder</h2>
+
+<p class="def-alinea">Saat merancang galeri foto atau katalog menu dua kolom berdampingan layaknya aplikasi toko daring, susunan satu baris ke bawah terasa boros tempat. Widget <code>GridView.builder</code> langsung mengatur data menjadi papan kisi berkolom (misalnya 2 kolom) cukup lewat pengatur jarak dan jumlah kolom <code>SliverGridDelegateWithFixedCrossAxisCount</code>.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Etalase modul 2 kolom memakai GridView.builder</div>
+  <pre class="code-block"><span class="syn-kw">final</span> modul = [
+  (<span class="syn-str">&#x27;Dasar Dart&#x27;</span>, <span class="syn-cls">Icons</span>.code),
+  (<span class="syn-str">&#x27;Tata Letak&#x27;</span>, <span class="syn-cls">Icons</span>.grid_view),
+  (<span class="syn-str">&#x27;State UI&#x27;</span>, <span class="syn-cls">Icons</span>.bolt),
+  (<span class="syn-str">&#x27;REST API&#x27;</span>, <span class="syn-cls">Icons</span>.cloud_download),
+];
+
+<span class="syn-cls">GridView</span>.builder(
+  <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">14</span>),
+  <span class="syn-var">gridDelegate</span>: <span class="syn-kw">const</span> <span class="syn-cls">SliverGridDelegateWithFixedCrossAxisCount</span>(
+    <span class="syn-var">crossAxisCount</span>: <span class="syn-num">2</span>,
+    <span class="syn-var">crossAxisSpacing</span>: <span class="syn-num">10</span>,
+    <span class="syn-var">mainAxisSpacing</span>: <span class="syn-num">10</span>,
+    <span class="syn-var">childAspectRatio</span>: <span class="syn-num">1.4</span>,
+  ),
+  <span class="syn-var">itemCount</span>: modul.length,
+  <span class="syn-var">itemBuilder</span>: (context, i) {
+    <span class="syn-kw">return</span> <span class="syn-cls">Card</span>(
+      <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+        <span class="syn-var">mainAxisAlignment</span>: <span class="syn-cls">MainAxisAlignment</span>.center,
+        <span class="syn-var">children</span>: [
+          <span class="syn-cls">Icon</span>(modul[i].$<span class="syn-num">2</span>, <span class="syn-var">size</span>: <span class="syn-num">28</span>, <span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+          <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">8</span>),
+          <span class="syn-cls">Text</span>(modul[i].$<span class="syn-num">1</span>, <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold)),
+        ],
+      ),
+    );
+  },
+)</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_09_gridview_katalog.png" alt="Screenshot: Tampilan kisi 2 kolom nyata hasil GridView.builder.">
+  <div class="figure-caption">Screenshot: Tampilan kisi 2 kolom nyata hasil GridView.builder.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-9" data-toc="ringkasan-9">Ringkasan Bab 9</h3>
+<ol>
+<li>Pakailah <code>ListView.builder</code> atau <code>ListView.separated</code> untuk daftar panjang karena merender hemat sesuai area layar (<i>lazy loading</i>).</li>
+<li><code>ListTile</code> mempermudah perakitan baris dengan avatar <code>leading</code>, <code>title</code>, <code>subtitle</code>, dan ikon <code>trailing</code>.</li>
+<li>Gunakan <code>GridView.builder</code> untuk galeri kartu atau menu berkolom banyak.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-9" data-toc="latihan-9">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa risiko memori bila kita memakai <code>Column</code> biasa untuk menampilkan 500 kartu produk dibandingkan <code>ListView.builder</code>?</li>
+<li>Pada <code>GridView.builder</code>, apa fungsi angka pada properti <code>crossAxisCount: 2</code>?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 9</div><p>Buat aplikasi daftar 5 menu makanan favorit menggunakan <code>ListView.separated</code> dengan nama makanan sebagai <code>title</code> dan harga di <code>subtitle</code>.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-10">
+  <div class="chapter-opener" data-toc="bab-10">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 10">
+      <div class="bab-badge-text">BAB 10</div>
+    </div>
+    <h1 class="chapter-title">Pewarnaan, Tema Aplikasi (ThemeData), &amp; Material 3</h1>
+  </div>
+  <p>Bayangkan kalau kamu sudah merakit sepuluh halaman memakai warna tombol biru tua satu per satu, lalu suatu hari warna branding komunitas berganti menjadi hijau zamrud—pasti lelah mengganti manual di seratus tempat! Di bab ini kita belajar sistem tema terpusat Material 3 agar keseluruhan wajah aplikasi bisa diganti cukup lewat satu baris konfigurasi.</p>
+
+<h2 id="sec-10-1" data-toc="sec-10-1">10.1 Mengenal Material Design 3 &amp; ColorScheme.fromSeed</h2>
+
+<p class="def-alinea">Desain aplikasi modern bukan lagi menebak-nebak kombinasi dua belas warna berbeda secara acak agar tetap selaras di mata pengguna. Di dalam standar Material Design 3 milik Flutter modern, cukup berikan satu warna bibit utama (<i>seedColor</i>) kepada <code>ColorScheme.fromSeed(...)</code>, maka sistem otomatis meracik seluruh turunan warna serasi mulai dari warna tombol utama, latar kartu lembut, hingga warna teks yang kontras terbaca.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab6_design_system.jpg" alt="Gambar: Konsep Design System Material 3—satu warna bibit memancarkan palet serasi mode terang &amp; gelap di seluruh aplikasi." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Konsep Design System Material 3—satu warna bibit memancarkan palet serasi mode terang & gelap di seluruh aplikasi.</div>
+</div>
+
+<h2 id="sec-10-2" data-toc="sec-10-2">10.2 Mengaktifkan Mode Terang &amp; Mode Gelap Otomatis</h2>
+
+<p class="def-alinea">Pengguna smartphone masa kini sangat menggemari tampilan Mode Gelap (<i>Dark Mode</i>) saat membaca di malam hari karena jauh lebih nyaman di mata dan menghemat baterai layar OLED. Kamu tinggal menyediakan dua objek tema (<code>theme</code> terang dan <code>darkTheme</code> gelap) di dalam <code>MaterialApp</code> bersama setelan <code>themeMode: ThemeMode.system</code> supaya aplikasimu seketika patuh mengikuti pengaturan tema HP pengguna!</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Mengaktifkan tema Material 3 Terang &amp; Gelap otomatis dari satu warna bibit</div>
+  <pre class="code-block"><span class="syn-cls">MaterialApp</span>(
+  <span class="syn-var">themeMode</span>: <span class="syn-cls">ThemeMode</span>.system, <span class="syn-com">// Ikuti setelan Dark/Light HP otomatis</span>
+  <span class="syn-var">theme</span>: <span class="syn-cls">ThemeData</span>(
+    <span class="syn-var">useMaterial3</span>: <span class="syn-kw">true</span>,
+    <span class="syn-var">colorScheme</span>: <span class="syn-cls">ColorScheme</span>.fromSeed(
+      <span class="syn-var">seedColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+      <span class="syn-var">brightness</span>: <span class="syn-cls">Brightness</span>.light,
+    ),
+  ),
+  <span class="syn-var">darkTheme</span>: <span class="syn-cls">ThemeData</span>(
+    <span class="syn-var">useMaterial3</span>: <span class="syn-kw">true</span>,
+    <span class="syn-var">colorScheme</span>: <span class="syn-cls">ColorScheme</span>.fromSeed(
+      <span class="syn-var">seedColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+      <span class="syn-var">brightness</span>: <span class="syn-cls">Brightness</span>.dark,
+    ),
+  ),
+  <span class="syn-var">home</span>: <span class="syn-kw">const</span> <span class="syn-cls">HalamanBeranda</span>(),
+)</pre>
+  
+</div>
+
+<h2 id="sec-10-3" data-toc="sec-10-3">10.3 Mengambil Warna Tema Terpusat via Theme.of(context)</h2>
+
+<p class="def-alinea">Supaya kartu atau teks bikinanmu otomatis ikut berubah ketika pengguna menyalakan Mode Gelap, hindari mengunci warna tulisan dengan hitam mutlak <code>Colors.black</code> secara mentah-mentah. Biasakan mengambil warna seragam dari induk pohon lewat pemanggilan <code>Theme.of(context).colorScheme</code> atau <code>Theme.of(context).textTheme</code> sehingga setiap teks tetap jelas dibaca baik di latar putih maupun latar gelap.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Membaca warna utama dan gaya judul langsung dari tema aktif</div>
+  <pre class="code-block"><span class="syn-com">// Di dalam metode Widget build(BuildContext context):</span>
+<span class="syn-kw">final</span> skema = <span class="syn-cls">Theme</span>.of(context).colorScheme;
+
+<span class="syn-cls">Container</span>(
+  <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">14</span>),
+  <span class="syn-var">color</span>: skema.primaryContainer, <span class="syn-com">// Warna lembut otomatis menyesuaikan terang/gelap</span>
+  <span class="syn-var">child</span>: <span class="syn-cls">Text</span>(
+    <span class="syn-str">&#x27;Kartu Mengikuti Tema!&#x27;</span>,
+    <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: skema.onPrimaryContainer, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold),
+  ),
+)</pre>
+  
+</div>
+
+<h3 class="summary-heading" id="ringkasan-10" data-toc="ringkasan-10">Ringkasan Bab 10</h3>
+<ol>
+<li><code>ColorScheme.fromSeed(seedColor: ...)</code> otomatis menghasilkan palet warna harmonis berstandar Material Design 3.</li>
+<li>Mengisi <code>theme</code>, <code>darkTheme</code>, dan <code>themeMode: ThemeMode.system</code> membuat aplikasi menghormati pengaturan tema HP pengguna.</li>
+<li>Membaca warna lewat <code>Theme.of(context).colorScheme</code> menjamin aplikasi konsisten tanpa menulis warna keras manual.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-10" data-toc="latihan-10">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa keuntungan memakai <code>ColorScheme.fromSeed</code> dibanding menulis kode warna heksadesimal satu-satu di setiap halaman?</li>
+<li>Mengapa memakai <code>Colors.black</code> keras untuk warna teks sering membuat tulisan hilang tak terbaca ketika pengguna mengaktifkan Dark Mode?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 10</div><p>Terapkan <code>theme</code> terang dan <code>darkTheme</code> biru keunguan pada proyek latihanmu lalu uji beralih Dark Mode di pengaturan HP atau tombol tema Emulator.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-11">
+  <div class="chapter-opener" data-toc="bab-11">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 11">
+      <div class="bab-badge-text">BAB 11</div>
+    </div>
+    <h1 class="chapter-title">Berpindah Antarlayar Menggunakan Navigasi (Navigator)</h1>
+  </div>
+  <p>Sebuah aplikasi tentu tidak hanya terdiri dari satu halaman tunggal—dari halaman Beranda pengguna mengetuk item untuk masuk ke Detail, lalu menekan tombol Kembali untuk pulang. Di bab ini kita menguasai mekanisme tumpukan layar menggunakan Navigator.</p>
+
+<h2 id="sec-11-1" data-toc="sec-11-1">11.1 Konsep Tumpukan Layar: Navigator.push() &amp; Navigator.pop()</h2>
+
+<p class="def-alinea">Bayangkan sedang menumpuk piring bersih atau kartu catatan di atas meja makan: untuk membuka layar halaman baru, kita menaruh kartu layar kedua di paling atas tumpukan (<code>Navigator.push</code>), sedangkan untuk kembali ke layar sebelumnya kita tinggal mengangkat kartu teratas tersebut dari tumpukan (<code>Navigator.pop</code>). Sederhananya, tombol panah kiri di AppBar otomatis bekerja layaknya <code>pop()</code> tanpa perlu kamu program ulang!</p>
+
+<div class="figure-block">
+  <div class="diagram-card">
+    <div class="diagram-hdr">MEKANISME TUMPUKAN NAVIGASI FLUTTER (STACK)</div>
+    <div class="diagram-body">
+      <div class="diag-row">
+          <div class="diag-box" style="flex:1"><div class="diag-box-title">Layar 1: Beranda</div>Dasar tumpukan kartu layar</div>
+          <div class="diag-arrow">&rarr; push() &rarr;</div>
+          <div class="diag-box green" style="flex:1"><div class="diag-box-title">Layar 2: Detail</div>Menumpuk di atas Beranda</div>
+          <div class="diag-arrow">&rarr; pop() &rarr;</div>
+          <div class="diag-box amber" style="flex:1"><div class="diag-box-title">Kembali ke Layar 1</div>Layar 2 diangkat pergi</div>
+        </div>
+    </div>
+  </div>
+  <div class="figure-caption">Gambar: Alur perpindahan halaman Navigator Flutter menggunakan prinsip tumpukan kartu (Last In, First Out).</div>
+</div>
+
+<h2 id="sec-11-2" data-toc="sec-11-2">11.2 Mengirim Data ke Layar Kedua &amp; Mengembalikan Nilai Balik</h2>
+
+<p class="def-alinea">Berpindah halaman jauh lebih berguna bila kita bisa menitipkan data—misalnya mengirim judul barang yang diklik dari layar daftar ke layar detail—cukup dengan melemparkan parameter lewat konstruktor class layar tujuan. Bahkan layar tujuan pun bisa menitipkan pesan balasan balik saat ditutup menggunakan <code>Navigator.pop(context, "pesan balasan")</code> yang ditangkap oleh kata kunci <code>await</code>.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Berpindah halaman sambil mengirim judul catatan dan menunggu balasan</div>
+  <pre class="code-block"><span class="syn-com">// Dari Halaman 1 (tombol ditekan):</span>
+<span class="syn-cls">ElevatedButton</span>(
+  <span class="syn-var">onPressed</span>: () <span class="syn-kw">async</span> {
+    <span class="syn-kw">final</span> hasil = <span class="syn-kw">await</span> <span class="syn-cls">Navigator</span>.push(
+      context,
+      <span class="syn-cls">MaterialPageRoute</span>(<span class="syn-var">builder</span>: (_) =&gt; <span class="syn-kw">const</span> <span class="syn-cls">LayarDetail</span>(<span class="syn-var">judul</span>: <span class="syn-str">&#x27;Belajar Navigasi&#x27;</span>)),
+    );
+    <span class="syn-kw">if</span> (hasil != <span class="syn-kw">null</span>) print(<span class="syn-str">&#x27;Balasan dari detail: $hasil&#x27;</span>);
+  },
+  <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Buka Layar Detail&#x27;</span>),
+)
+
+<span class="syn-com">// Di dalam Layar 2 (LayarDetail):</span>
+<span class="syn-kw">class</span> <span class="syn-cls">LayarDetail</span> <span class="syn-kw">extends</span> <span class="syn-cls">StatelessWidget</span> {
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> judul;
+  <span class="syn-kw">const</span> <span class="syn-cls">LayarDetail</span>({<span class="syn-kw">super</span>.key, <span class="syn-kw">required</span> <span class="syn-kw">this</span>.judul});
+
+  <span class="syn-ann">@override</span>
+  <span class="syn-cls">Widget</span> build(<span class="syn-cls">BuildContext</span> context) {
+    <span class="syn-kw">return</span> <span class="syn-cls">Scaffold</span>(
+      <span class="syn-var">appBar</span>: <span class="syn-cls">AppBar</span>(<span class="syn-var">title</span>: <span class="syn-cls">Text</span>(judul)),
+      <span class="syn-var">body</span>: <span class="syn-cls">Center</span>(
+        <span class="syn-var">child</span>: <span class="syn-cls">ElevatedButton</span>(
+          <span class="syn-var">onPressed</span>: () =&gt; <span class="syn-cls">Navigator</span>.pop(context, <span class="syn-str">&#x27;Selesai dibaca!&#x27;</span>),
+          <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Kembali dengan Pesan&#x27;</span>),
+        ),
+      ),
+    );
+  }
+}</pre>
+  
+</div>
+
+<h2 id="sec-11-3" data-toc="sec-11-3">11.3 Mengenal Named Routes &amp; Pengantar go_router Modern</h2>
+
+<p class="def-alinea">Ketika aplikasi berkembang hingga puluhan halaman, menuliskan <code>MaterialPageRoute(...)</code> panjang di puluhan tombol menjadi kurang praktis. Untuk alamat halaman yang terorganisir, Flutter mengizinkan pendaftaran peta nama rute sederhana seperti <code>'/profil'</code> di <code>MaterialApp</code>, dan untuk aplikasi produksi besar (terutama yang mendukung tautan web URL atau <i>Deep Link</i>), komunitas resmi menganjurkan paket pustaka deklaratif bernama <code>go_router</code>.</p>
+
+<h3 class="summary-heading" id="ringkasan-11" data-toc="ringkasan-11">Ringkasan Bab 11</h3>
+<ol>
+<li>Navigasi Flutter bekerja layaknya tumpukan kartu: <code>Navigator.push()</code> menumpuk layar baru di atas, <code>Navigator.pop()</code> menutupnya untuk kembali.</li>
+<li>Mengirim informasi antarhalaman paling aman dan jelas dilakukan lewat parameter konstruktor class widget tujuan.</li>
+<li>Untuk aplikasi besar multi-platform dan Web URL, kelak kamu dapat beralih menggunakan paket resmi <code>go_router</code>.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-11" data-toc="latihan-11">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa fungsi pasangan <code>await Navigator.push(...)</code> bersama <code>Navigator.pop(context, nilai)</code>?</li>
+<li>Di bagian mana pada class layar kedua kita menyimpan nilai kiriman dari layar pertama?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 11</div><p>Sambungkan daftar <code>ListTile</code> di Bab 9 agar saat salah satu nama diklik langsung berpindah ke halaman Detail Profil membawa nama serta nomor urut peserta tersebut!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-12">
+  <div class="chapter-opener" data-toc="bab-12">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 12">
+      <div class="bab-badge-text">BAB 12</div>
+    </div>
+    <h1 class="chapter-title">Aplikasi Interaktif: StatefulWidget &amp; setState()</h1>
+  </div>
+  <p>Aplikasi sungguhan bukanlah poster kaku yang tidak bereaksi saat ditekan. Ketika pengguna mengetuk tombol tambah angka, mencentang daftar tugas, atau menyalakan sakelar tema, layar harus langsung berubah memperbarui diri—mekanisme hidup inilah yang digerakkan oleh konsep bernama <b>State</b>.</p>
+
+<h2 id="sec-12-1" data-toc="sec-12-1">12.1 Memahami State: Rumus Emas UI Berubah Saat Data Berubah</h2>
+
+<p class="def-alinea">Bayangkan perbedaan papan pengumuman kertas statis dengan papan skor elektronik di stadion olahraga: kapan pun angka skor di memori berubah, papan lampu langsung memperbarui nyala angkanya seketika. Di Flutter, segala data dinamis yang dapat berubah sewaktu aplikasi berjalan disebut <i>State</i>, dengan rumus kerja sederhana: tampilan layar adalah hasil lukisan langsung dari data aktif saat ini.</p>
+<p class="def-alinea">Oleh sebab itu, setiap bagian layar yang butuh berubah setelah ditekan tidak lagi menggunakan <code>StatelessWidget</code> yang kaku, melainkan naik kelas menjadi <code>StatefulWidget</code> agar punya ingatan memori data terpisah bernama objek <code>State</code>.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab7_stateful_lifecycle.jpg" alt="Gambar: Perbedaan patung statis (StatelessWidget) dengan robot pengendali angka dinamis (StatefulWidget) via setState()." style="max-height:62mm">
+  <div class="figure-caption">Gambar: Perbedaan patung statis (StatelessWidget) dengan robot pengendali angka dinamis (StatefulWidget) via setState().</div>
+</div>
+
+<h2 id="sec-12-2" data-toc="sec-12-2">12.2 Cara Kerja setState() &amp; Siklus Hidup initState hingga dispose</h2>
+
+<p class="def-alinea">Jika kamu mengubah isi variabel daftar tugas di dalam kode biasa tanpa melapor kepada Flutter, layar HP akan diam saja karena tidak tahu datanya baru berganti! Agar Flutter langsung memanggil ulang fungsi <code>build()</code> untuk melukis tampilan terbaru, bungkus baris kode pengubah variabelmu di dalam perintah pemanggil <code>setState(() { ... })</code>.</p>
+<p class="def-alinea">Selain <code>setState()</code>, objek <code>State</code> memiliki tiga momen siklus hidup utama yang perlu dikenali pemula: <code>initState()</code> berjalan satu kali tepat saat halaman baru dibuka (cocok untuk menyiapkan data awal), <code>build()</code> berjalan ulang setiap ada perubahan layar, dan <code>dispose()</code> berjalan saat halaman ditutup permanen guna mematikan controller supaya RAM tidak bocor.</p>
+
+<h2 id="sec-12-3" data-toc="sec-12-3">12.3 Aplikasi Praktik: Daftar Tugas Harian Interaktif (To-Do)</h2>
+
+<p class="def-alinea">Mari kita gabungkan kemampuan <code>StatefulWidget</code>, <code>ListView.builder</code>, dan <code>FloatingActionButton</code> ke dalam aplikasi pencatat tugas interaktif lengkap: tiap kali tombol tambah (+) di pojok bawah diklik, baris tugas baru langsung masuk ke daftar dan muncul di layar.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Aplikasi daftar tugas harian interaktif berbasis StatefulWidget</div>
+  <pre class="code-block"><span class="syn-kw">class</span> <span class="syn-cls">HalamanDaftarTugas</span> <span class="syn-kw">extends</span> <span class="syn-cls">StatefulWidget</span> {
+  <span class="syn-kw">const</span> <span class="syn-cls">HalamanDaftarTugas</span>({<span class="syn-kw">super</span>.key});
+
+  <span class="syn-ann">@override</span>
+  <span class="syn-cls">State</span>&lt;<span class="syn-cls">HalamanDaftarTugas</span>&gt; createState() =&gt; _HalamanDaftarTugasState();
+}
+
+<span class="syn-kw">class</span> _HalamanDaftarTugasState <span class="syn-kw">extends</span> <span class="syn-cls">State</span>&lt;<span class="syn-cls">HalamanDaftarTugas</span>&gt; {
+  <span class="syn-kw">final</span> <span class="syn-cls">List</span>&lt;<span class="syn-cls">String</span>&gt; _tugas = [
+    <span class="syn-str">&#x27;Setup Flutter SDK&#x27;</span>,
+    <span class="syn-str">&#x27;Belajar Widget Dasar&#x27;</span>,
+    <span class="syn-str">&#x27;Praktik Row &amp; Column&#x27;</span>,
+  ];
+
+  <span class="syn-kw">void</span> _tambahTugasBaru() {
+    setState(() {
+      _tugas.add(<span class="syn-str">&#x27;Tugas Belajar #${_tugas.length + 1}&#x27;</span>);
+    });
+  }
+
+  <span class="syn-ann">@override</span>
+  <span class="syn-cls">Widget</span> build(<span class="syn-cls">BuildContext</span> context) {
+    <span class="syn-kw">return</span> <span class="syn-cls">Scaffold</span>(
+      <span class="syn-var">appBar</span>: <span class="syn-cls">AppBar</span>(<span class="syn-var">title</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Daftar Tugas Harian&#x27;</span>)),
+      <span class="syn-var">body</span>: <span class="syn-cls">ListView</span>.builder(
+        <span class="syn-var">itemCount</span>: _tugas.length,
+        <span class="syn-var">itemBuilder</span>: (context, index) {
+          <span class="syn-kw">return</span> <span class="syn-cls">ListTile</span>(
+            <span class="syn-var">leading</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.check_circle_outline, <span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.blue),
+            <span class="syn-var">title</span>: <span class="syn-cls">Text</span>(_tugas[index]),
+          );
+        },
+      ),
+      <span class="syn-var">floatingActionButton</span>: <span class="syn-cls">FloatingActionButton</span>(
+        <span class="syn-var">onPressed</span>: _tambahTugasBaru,
+        <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.add),
+      ),
+    );
+  }
+}</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_12_todo_app.png" alt="Screenshot: Tampilan nyata HalamanDaftarTugas dirender oleh Flutter 3.50.1.">
+  <div class="figure-caption">Screenshot: Tampilan nyata HalamanDaftarTugas dirender oleh Flutter 3.50.1.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-12" data-toc="ringkasan-12">Ringkasan Bab 12</h3>
+<ol>
+<li>Gunakan <code>StatefulWidget</code> ketika layar atau komponen harus memperbarui tampilan setelah menerima ketukan atau data baru.</li>
+<li>Perubahan variabel UI wajib dibungkus <code>setState(() { ... })</code> agar Flutter melukis ulang <code>build()</code>.</li>
+<li>Siapkan data/controller di <code>initState()</code> dan bersihkan selalu controller di <code>dispose()</code> saat halaman ditutup.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-12" data-toc="latihan-12">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Apa yang akan terlihat di layar HP apabila kita menulis <code>_tugas.add('Item Baru');</code> di tombol tanpa membungkusnya dengan <code>setState(() { ... })</code>?</li>
+<li>Sebutkan urutan eksekusi antara metode <code>initState()</code>, <code>build()</code>, dan <code>dispose()</code>!</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 12</div><p>Tambahkan ikon tombol tempat sampah (<code>Icons.delete</code>) pada properti <code>trailing</code> setiap <code>ListTile</code> di atas sehingga pengguna bisa menghapus tugas tertentu melalui <code>setState(() => _tugas.removeAt(index))</code>.</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-13">
+  <div class="chapter-opener" data-toc="bab-13">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 13">
+      <div class="bab-badge-text">BAB 13</div>
+    </div>
+    <h1 class="chapter-title">Formulir Masukan Pengguna (TextField, Form, &amp; Validasi)</h1>
+  </div>
+  <p>Bagaimana aplikasi pendaftaran, catatan, atau login menerima ketikan teks nama serta kata sandi dari jari pengguna lalu mengecek apakah format emailnya valid sebelum dikirim? Di bab ini kita membedah penangkapan input via <code>TextField</code> dan tameng validasi <code>Form</code>.</p>
+
+<h2 id="sec-13-1" data-toc="sec-13-1">13.1 Membaca Ketikan Pengguna via TextField &amp; TextEditingController</h2>
+
+<p class="def-alinea">Berbeda dengan HTML yang membaca input memakai atribut <code>name</code> saat tombol kirim ditekan, di Flutter kita memasang seorang pengamat khusus bernama <code>TextEditingController</code> ke dalam kotak ketik <code>TextField</code> supaya nilai tulisan di dalamnya bisa dibaca lewat <code>controller.text</code> kapan saja—dan jangan lupa membersihkan controller tersebut di dalam <code>dispose()</code> bila halaman selesai dipakai.</p>
+
+<h2 id="sec-13-2" data-toc="sec-13-2">13.2 Mengamankan Isian Memakai TextFormField, Form, &amp; Validasi</h2>
+
+<p class="def-alinea">Jika halaman memiliki banyak kotak isian sekaligus, mengecek kolom kosong satu per satu terasa merepotkan. Membungkus deretan kotak <code>TextFormField</code> ke dalam satu induk <code>Form</code> berbekal kunci kendali <code>GlobalKey&lt;FormState&gt;</code> mengizinkan kamu memicu validasi seluruh kolom sekaligus cukup lewat satu perintah <code>_formKey.currentState!.validate()</code>—seketika muncul pesan merah rapi di bawah kolom yang melanggar aturan.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab8_form_validation.jpg" alt="Gambar: Analogi loket pemeriksa dokumen Form Validation yang memunculkan centang hijau atau peringatan kesalahan seketika." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Analogi loket pemeriksa dokumen Form Validation yang memunculkan centang hijau atau peringatan kesalahan seketika.</div>
+</div>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Formulir pendaftaran tervalidasi otomatis dengan Form &amp; GlobalKey</div>
+  <pre class="code-block"><span class="syn-kw">final</span> _formKey = <span class="syn-cls">GlobalKey</span>&lt;<span class="syn-cls">FormState</span>&gt;();
+
+<span class="syn-cls">Form</span>(
+  <span class="syn-var">key</span>: _formKey,
+  <span class="syn-var">child</span>: <span class="syn-cls">Padding</span>(
+    <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">16</span>),
+    <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+      <span class="syn-var">crossAxisAlignment</span>: <span class="syn-cls">CrossAxisAlignment</span>.stretch,
+      <span class="syn-var">children</span>: [
+        <span class="syn-cls">TextFormField</span>(
+          <span class="syn-var">initialValue</span>: <span class="syn-str">&#x27;Rina Putri&#x27;</span>,
+          <span class="syn-var">decoration</span>: <span class="syn-kw">const</span> <span class="syn-cls">InputDecoration</span>(
+            <span class="syn-var">labelText</span>: <span class="syn-str">&#x27;Nama Lengkap&#x27;</span>,
+            <span class="syn-var">border</span>: <span class="syn-cls">OutlineInputBorder</span>(),
+            <span class="syn-var">prefixIcon</span>: <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.person),
+          ),
+        ),
+        <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">12</span>),
+        <span class="syn-cls">TextFormField</span>(
+          <span class="syn-var">initialValue</span>: <span class="syn-str">&#x27;rina.gmail.com&#x27;</span>,
+          <span class="syn-var">decoration</span>: <span class="syn-kw">const</span> <span class="syn-cls">InputDecoration</span>(
+            <span class="syn-var">labelText</span>: <span class="syn-str">&#x27;Alamat Email&#x27;</span>,
+            <span class="syn-var">border</span>: <span class="syn-cls">OutlineInputBorder</span>(),
+            <span class="syn-var">prefixIcon</span>: <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.email),
+          ),
+          <span class="syn-var">validator</span>: (v) =&gt; (v == <span class="syn-kw">null</span> || !v.contains(<span class="syn-str">&#x27;@&#x27;</span>))
+              ? <span class="syn-str">&#x27;Email wajib memakai tanda @&#x27;</span>
+              : <span class="syn-kw">null</span>,
+        ),
+        <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">16</span>),
+        <span class="syn-cls">ElevatedButton</span>(
+          <span class="syn-var">onPressed</span>: () {
+            <span class="syn-kw">if</span> (_formKey.currentState!.validate()) {
+              <span class="syn-com">// Semua kolom valid (mengembalikan null), lanjut simpan data!</span>
+            }
+          },
+          <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Daftar Sekarang&#x27;</span>),
+        ),
+      ],
+    ),
+  ),
+)</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Perhatikan aturan fungsi <code>validator</code>: kembalikan teks kalimat error bila salah, dan kembalikan <code>null</code> apabila isian pengguna sudah benar!</div>
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_13_form_validasi.png" alt="Screenshot: Validasi Form Flutter menampilkan bingkai merah dan pesan kesalahan persis di bawah Email tidak sah.">
+  <div class="figure-caption">Screenshot: Validasi Form Flutter menampilkan bingkai merah dan pesan kesalahan persis di bawah Email tidak sah.</div>
+</div>
+
+<h2 id="sec-13-3" data-toc="sec-13-3">13.3 Menggunakan Checkbox, Switch, &amp; DropdownButton</h2>
+
+<p class="def-alinea">Tidak semua input cocok diketik bebas dengan keyboard karena rawan salah ketik; untuk persetujuan syarat gunakan kotak centang <code>Checkbox</code>, untuk sakelar nyala/mati seperti WiFi pakai <code>Switch</code>, dan untuk memilih satu opsi dari daftar tetap (semisal pilihan jurusan) pakai menu turun <code>DropdownButton&lt;String&gt;</code> yang diperbarui lewat <code>setState()</code>.</p>
+
+<h3 class="summary-heading" id="ringkasan-13" data-toc="ringkasan-13">Ringkasan Bab 13</h3>
+<ol>
+<li>Gunakan <code>TextEditingController</code> (wajib dibersihkan di <code>dispose()</code>) untuk membaca atau mengubah isi teks secara langsung.</li>
+<li>Pasangkan <code>Form</code>, <code>GlobalKey&lt;FormState&gt;</code>, dan <code>TextFormField.validator</code> guna memvalidasi banyak kolom serentak.</li>
+<li>Manfaatkan <code>Checkbox</code>, <code>Switch</code>, dan <code>DropdownButton</code> bagi pilihan boolean atau opsi pasti.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-13" data-toc="latihan-13">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Mengapa fungsi <code>validator</code> mengembalikan nilai <code>null</code> bukan <code>true</code> saat ketikan formulir dinyatakan sah?</li>
+<li>Di metode mana pada <code>StatefulWidget</code> kita harus memanggil <code>_namaController.dispose()</code>?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 13</div><p>Tambahkan kolom ketiga bertipe kata sandi (tambahkan properti <code>obscureText: true</code>) ke formulir di atas dengan validasi minimal 6 huruf!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-14">
+  <div class="chapter-opener" data-toc="bab-14">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 14">
+      <div class="bab-badge-text">BAB 14</div>
+    </div>
+    <h1 class="chapter-title">Mengambil Data Internet (REST API) &amp; Simpan Lokal</h1>
+  </div>
+  <p>Aplikasi nyata jarang hidup sendirian tanpa data luar—aplikasi cuaca mengambil prakiraan terkini dari server internet, sementara pengaturan aplikasi tetap tersimpan walau ponsel dimatikan. Di bab ini kita belajar mengunduh paket resmi, mengambil data JSON internet, hingga menyimpan preferensi ke memori HP.</p>
+
+<h2 id="sec-14-1" data-toc="sec-14-1">14.1 Menambah Pustaka Tambahan dari pub.dev (http &amp; shared_preferences)</h2>
+
+<p class="def-alinea">Sama seperti tukang bangunan tidak membuat paku dan semen sendiri dari nol melainkan membelinya di toko bahan bangunan, developer Flutter mengunduh fitur siap pakai teruji (<i>packages</i>) dari katalog resmi komunitas dunia bernama <code>pub.dev</code>—cukup ketik satu baris perintah terminal <code>flutter pub add</code> tanpa perlu mengetik manual berkas <code>pubspec.yaml</code>.</p>
+
+<div class="figure-block">
+  <img class="orig-img" src="../assets/original/pubdev_screenshot.png" alt="Gambar: Portal resmi pub.dev tempat ribuan paket Flutter &amp; Dart bersertifikat siap dipasang via terminal." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Portal resmi pub.dev tempat ribuan paket Flutter & Dart bersertifikat siap dipasang via terminal.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal: Memasang paket koneksi HTTP &amp; penyimpanan lokal seketika</div>
+  <pre class="term-block">flutter pub add http
+flutter pub add shared_preferences</pre>
+  
+</div>
+
+<h2 id="sec-14-2" data-toc="sec-14-2">14.2 Mengambil Data JSON Internet Menggunakan async &amp; FutureBuilder</h2>
+
+<p class="def-alinea">Mengunduh data dari server di internet butuh waktu sepersekian detik hingga beberapa detik tergantung sinyal HP pengguna. Agar layar ponsel tidak membeku macet saat menunggu, Dart memakai mekanisme janji tugas tertunda bernama <code>Future</code> bersama penunggu asinkron <code>async/await</code> dan format bingkisan data universal berbentuk pasangan kata kunci bernama <i>JSON</i>—sementara widget pintar <code>FutureBuilder</code> langsung mengurus tiga kondisi layar sekaligus: memutar indikator loading saat menunggu, menampilkan pesan ramah saat sinyal putus, lalu menggambar data begitu paket JSON tiba.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/ai_api_kurir_json.png" alt="Gambar: Analogi REST API &amp; JSON sebagai pelayan kurir pembawa paket kotak data dari dapur Server menuju aplikasi Flutter." style="max-height:60mm">
+  <div class="figure-caption">Gambar: Analogi REST API & JSON sebagai pelayan kurir pembawa paket kotak data dari dapur Server menuju aplikasi Flutter.</div>
+</div>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: Mengambil daftar data JSON dari REST API dan menampilkannya lewat FutureBuilder</div>
+  <pre class="code-block"><span class="syn-kw">import</span> <span class="syn-str">&#x27;dart:convert&#x27;</span>;
+<span class="syn-kw">import</span> <span class="syn-str">&#x27;package:http/http.dart&#x27;</span> <span class="syn-kw">as</span> http;
+
+<span class="syn-cls">Future</span>&lt;<span class="syn-cls">Map</span>&lt;<span class="syn-cls">String</span>, <span class="syn-kw">dynamic</span>&gt;&gt; ambilDataArtikel() <span class="syn-kw">async</span> {
+  <span class="syn-kw">final</span> respon = <span class="syn-kw">await</span> http.<span class="syn-kw">get</span>(
+    <span class="syn-cls">Uri</span>.parse(<span class="syn-str">&#x27;https://jsonplaceholder.typicode.com/posts/1&#x27;</span>),
+  );
+  <span class="syn-kw">if</span> (respon.statusCode == <span class="syn-num">200</span>) {
+    <span class="syn-com">// Ubah teks mentah JSON menjadi kamus Map yang mudah dibaca Dart</span>
+    <span class="syn-kw">return</span> jsonDecode(respon.body) <span class="syn-kw">as</span> <span class="syn-cls">Map</span>&lt;<span class="syn-cls">String</span>, <span class="syn-kw">dynamic</span>&gt;;
+  }
+  <span class="syn-kw">throw</span> <span class="syn-cls">Exception</span>(<span class="syn-str">&#x27;Gagal memuat data (kode ${respon.statusCode})&#x27;</span>);
+}
+
+<span class="syn-com">// Di dalam metode build() layar kamu:</span>
+<span class="syn-cls">FutureBuilder</span>&lt;<span class="syn-cls">Map</span>&lt;<span class="syn-cls">String</span>, <span class="syn-kw">dynamic</span>&gt;&gt;(
+  <span class="syn-var">future</span>: ambilDataArtikel(),
+  <span class="syn-var">builder</span>: (context, snapshot) {
+    <span class="syn-kw">if</span> (snapshot.connectionState == <span class="syn-cls">ConnectionState</span>.waiting) {
+      <span class="syn-kw">return</span> <span class="syn-kw">const</span> <span class="syn-cls">Center</span>(<span class="syn-var">child</span>: <span class="syn-cls">CircularProgressIndicator</span>()); <span class="syn-com">// Loading berputar</span>
+    }
+    <span class="syn-kw">if</span> (snapshot.hasError) {
+      <span class="syn-kw">return</span> <span class="syn-cls">Center</span>(<span class="syn-var">child</span>: <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Gangguan koneksi: ${snapshot.error}&#x27;</span>));
+    }
+    <span class="syn-kw">final</span> data = snapshot.data!;
+    <span class="syn-kw">return</span> <span class="syn-cls">ListTile</span>(
+      <span class="syn-var">title</span>: <span class="syn-cls">Text</span>(data[<span class="syn-str">&#x27;title&#x27;</span>]),
+      <span class="syn-var">subtitle</span>: <span class="syn-cls">Text</span>(data[<span class="syn-str">&#x27;body&#x27;</span>]),
+    );
+  },
+)</pre>
+  <div class="output-note"><b>Keluaran / Penjelasan:</b> Pastikan di file <code>android/app/src/main/AndroidManifest.xml</code> tercantum izin internet: <code>&lt;uses-permission android:name="android.permission.INTERNET"/&gt;</code> saat rilis Android.</div>
+</div>
+
+<h2 id="sec-14-3" data-toc="sec-14-3">14.3 Menyimpan Pengaturan Lokal Permanen via SharedPreferences</h2>
+
+<p class="def-alinea">Variabel biasa di dalam RAM akan langsung lenyap kosong setiap kali pengguna menutup aplikasi dari daftar <i>Recent Apps</i>. Untuk menyimpan setelan sederhana permanen seperti status login, nama pengguna, atau pilihan tema gelap di memori internal HP secara aman, kita memakai paket ringan <code>shared_preferences</code> berkonsep kunci-dan-nilai.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Menyimpan dan membaca kembali nama pengguna dari memori permanen HP</div>
+  <pre class="code-block"><span class="syn-kw">import</span> <span class="syn-str">&#x27;package:shared_preferences/shared_preferences.dart&#x27;</span>;
+
+<span class="syn-cls">Future</span>&lt;<span class="syn-kw">void</span>&gt; simpanNamaPengguna(<span class="syn-cls">String</span> nama) <span class="syn-kw">async</span> {
+  <span class="syn-kw">final</span> prefs = <span class="syn-kw">await</span> <span class="syn-cls">SharedPreferences</span>.getInstance();
+  <span class="syn-kw">await</span> prefs.setString(<span class="syn-str">&#x27;nama_aktif&#x27;</span>, nama);
+}
+
+<span class="syn-cls">Future</span>&lt;<span class="syn-cls">String</span>&gt; bacaNamaPengguna() <span class="syn-kw">async</span> {
+  <span class="syn-kw">final</span> prefs = <span class="syn-kw">await</span> <span class="syn-cls">SharedPreferences</span>.getInstance();
+  <span class="syn-kw">return</span> prefs.getString(<span class="syn-str">&#x27;nama_aktif&#x27;</span>) ?? <span class="syn-str">&#x27;Tamu Permata&#x27;</span>;
+}</pre>
+  
+</div>
+
+<h3 class="summary-heading" id="ringkasan-14" data-toc="ringkasan-14">Ringkasan Bab 14</h3>
+<ol>
+<li>Tambahkan pustaka resmi dari <code>pub.dev</code> secara bersih melalui perintah <code>flutter pub add nama_paket</code>.</li>
+<li>Gunakan paket <code>http</code>, <code>jsonDecode</code>, serta widget <code>FutureBuilder</code> untuk menangani proses loading, error sinyal, dan tampilkan data API.</li>
+<li>Simpan preferensi sederhana agar tidak hilang saat aplikasi ditutup memakai <code>SharedPreferences</code>.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-14" data-toc="latihan-14">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Jelaskan tugas fungsi <code>jsonDecode(respon.body)</code> setelah paket data diterima dari internet!</li>
+<li>Tiga status apa saja yang wajib ditangani di dalam blok <code>builder</code> milik widget <code>FutureBuilder</code>?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 14</div><p>Coba pasang paket <code>http</code> pada proyek percobaanmu lalu panggil URL contoh <code>https://jsonplaceholder.typicode.com/users</code> dan tampilkan nama-namanya ke dalam <code>ListView.builder</code>!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-15">
+  <div class="chapter-opener" data-toc="bab-15">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 15">
+      <div class="bab-badge-text">BAB 15</div>
+    </div>
+    <h1 class="chapter-title">Animasi Halus, Layar Responsif, &amp; Detektif Error (Debugging)</h1>
+  </div>
+  <p>Aplikasi berkelas bukan cuma berfungsi benar, melainkan juga terasa hidup lewat animasi halus, tampil proporsional baik di HP mini maupun tablet lebar, dan bebas error tersembunyi. Di bab ini kita melengkapi jurus pemoles akhir serta belajar menjadi detektif error yang tenang.</p>
+
+<h2 id="sec-15-1" data-toc="sec-15-1">15.1 Animasi Otomatis Tanpa Rumus Rumit Memakai AnimatedContainer &amp; Hero</h2>
+
+<p class="def-alinea">Dahulu membuat gerakan mulus dari kotak kecil ke kotak besar menuntut perhitungan matematis kerangka waktu yang panjang; di Flutter kamu cukup mengganti <code>Container</code> biasa menjadi <code>AnimatedContainer</code> berbekal durasi milidetik, maka sistem otomatis menggambar animasi pergeseran warna maupun lebar secara halus setiap kali <code>setState()</code> dipicu. Untuk menerbangkan gambar dari halaman daftar ke halaman detail seolah melayang menyatu, bungkus kedua gambar berpasangan memakai widget <code>Hero</code> dengan <code>tag</code> yang sama persis.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab10_micro_animations.jpg" alt="Gambar: Efek animasi transisi Hero yang menerbangkan kartu mulus antarlayar tanpa rumus fisika manual." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Efek animasi transisi Hero yang menerbangkan kartu mulus antarlayar tanpa rumus fisika manual.</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Kotak tombol yang berubah ukuran dan warna mulus dengan AnimatedContainer</div>
+  <pre class="code-block"><span class="syn-cls">AnimatedContainer</span>(
+  <span class="syn-var">duration</span>: <span class="syn-kw">const</span> <span class="syn-cls">Duration</span>(<span class="syn-var">milliseconds</span>: <span class="syn-num">350</span>),
+  <span class="syn-var">curve</span>: <span class="syn-cls">Curves</span>.easeInOut,
+  <span class="syn-var">width</span>: _melebar ? <span class="syn-num">220</span> : <span class="syn-num">120</span>,
+  <span class="syn-var">height</span>: <span class="syn-num">50</span>,
+  <span class="syn-var">decoration</span>: <span class="syn-cls">BoxDecoration</span>(
+    <span class="syn-var">color</span>: _melebar ? <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>) : <span class="syn-cls">Colors</span>.blueGrey,
+    <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(_melebar ? <span class="syn-num">25</span> : <span class="syn-num">8</span>),
+  ),
+  <span class="syn-var">child</span>: <span class="syn-kw">const</span> <span class="syn-cls">Center</span>(
+    <span class="syn-var">child</span>: <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Sentuh Saya&#x27;</span>, <span class="syn-var">style</span>: <span class="syn-cls">TextStyle</span>(<span class="syn-var">color</span>: <span class="syn-cls">Colors</span>.white, <span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold)),
+  ),
+)</pre>
+  
+</div>
+
+<h2 id="sec-15-2" data-toc="sec-15-2">15.2 Desain Luwes di Layar HP &amp; Tablet via MediaQuery &amp; LayoutBuilder</h2>
+
+<p class="def-alinea">Aplikasi yang terlihat gagah di layar ponsel ramping bisa tampak kosong merentang aneh saat dibuka di tablet atau mode mendatar (<i>landscape</i>). Untuk menyesuaikan jumlah kolom secara adaptif ibarat air mengisi wadah gelas berbeda bentuk, kamu bisa mengintip lebar layar saat ini lewat <code>MediaQuery.sizeOf(context).width</code> atau membaca sisa lebar ruang kotak induk memakai <code>LayoutBuilder</code> (misalnya menampilkan 1 kolom bila lebar &lt; 600 piksel dan 2 kolom bila layar lebih lebar).</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/bab9_responsive_layout.jpg" alt="Gambar: Analogi air mengalir Desain Responsif—satu basis kode otomatis menyesuaikan tata letak dari ponsel ke tablet lebar." style="max-height:58mm">
+  <div class="figure-caption">Gambar: Analogi air mengalir Desain Responsif—satu basis kode otomatis menyesuaikan tata letak dari ponsel ke tablet lebar.</div>
+</div>
+
+<h2 id="sec-15-3" data-toc="sec-15-3">15.3 Memburu Bug UI dengan Widget Inspector &amp; Tabel Error Pemula</h2>
+
+<p class="def-alinea">Ketika tampilan mendadak memunculkan kotak merah atau elemen berdempetan miring tanpa sebab jelas, jangan buru-buru menghapus seluruh kode! Saat <code>flutter run</code> aktif di terminal, tekan huruf <code>p</code> kecil untuk menyalakan fitur <i>Debug Paint</i>—garis tepi batas kotak setiap Widget langsung tergambar di layar HP, atau klik tab <i>Flutter Inspector</i> di VS Code guna menyorot pohon tata letak secara langsung.</p>
+
+<table class="book-table">
+  <thead><tr><th style="width:30%">Pesan / Gejala Error Pemula</th><th style="width:34%">Penyebab Paling Sering</th><th style="width:36%">Solusi Cepat Memperbaikinya</th></tr></thead>
+  <tbody><tr><td><b>Garis belang kuning-hitam (RenderFlex overflowed)</b></td><td>Anak di <code>Row</code> atau tinggi <code>Column</code> melebihi ukuran layar HP.</td><td>Bungkus teks panjang dengan <code>Expanded</code>, atau bungkus <code>Column</code> dengan <code>SingleChildScrollView</code>.</td></tr><tr><td><b>BoxDecoration + color argument exception</b></td><td>Menaruh properti <code>color</code> di luar padahal <code>decoration</code> sudah dipasang.</td><td>Pindahkan <code>color: ...</code> ke dalam <code>BoxDecoration(...)</code>.</td></tr><tr><td><b>Vertical viewport given unbounded height</b></td><td>Menaruh <code>ListView</code> di dalam <code>Column</code> langsung tanpa batas tinggi.</td><td>Bungkus <code>ListView</code> memakai <code>Expanded</code> atau beri <code>shrinkWrap: true</code>.</td></tr><tr><td><b>Null check operator used on a null value</b></td><td>Memaksa memakai tanda <code>!</code> pada variabel yang ternyata masih kosong.</td><td>Pakai operator aman <code>??</code> atau periksa <code>if (data != null)</code> sebelum diakses.</td></tr><tr><td><b>Unable to load asset</b></td><td>Indentasi <code>pubspec.yaml</code> tidak tepat 2 spasi atau lupa <code>flutter pub get</code>.</td><td>Rapikan spasi YAML lalu tekan <b>Hot Restart (R)</b> penuh.</td></tr></tbody>
+</table>
+
+<h3 class="summary-heading" id="ringkasan-15" data-toc="ringkasan-15">Ringkasan Bab 15</h3>
+<ol>
+<li><code>AnimatedContainer</code> dan <code>Hero</code> memberi animasi halus bermodalkan durasi serta kurva tanpa perhitungan manual.</li>
+<li>Gunakan <code>MediaQuery</code> dan <code>LayoutBuilder</code> agar UI tetap nyaman dari layar ponsel hingga tablet lebar.</li>
+<li>Manfaatkan tombol <code>p</code> (<i>Debug Paint</i>) di terminal dan panduan tabel error untuk memburu bug layout dalam hitungan menit.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-15" data-toc="latihan-15">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Bagaimana cara menampilkan <i>Debug Paint</i> di layar HP saat aplikasi sedang dijalankan via terminal VS Code?</li>
+<li>Mengapa menaruh <code>ListView</code> langsung di dalam <code>Column</code> memicu error <i>unbounded height</i> dan bagaimana memperbaikinya?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 15</div><p>Uji kotak <code>AnimatedContainer</code> di atas di layar HP, lalu aktifkan sejenak tombol <code>p</code> di terminal untuk melihat garis batas padding setiap widget secara visual!</p></div>
+</div>
+
+</section>
+
+
+<section class="chapter" id="bab-16">
+  <div class="chapter-opener" data-toc="bab-16">
+    <div class="bab-badge">
+      <img src="../assets/original/chapter_box.png" alt="BAB 16">
+      <div class="bab-badge-text">BAB 16</div>
+    </div>
+    <h1 class="chapter-title">Proyek Akhir: Aplikasi Catatan Belajar (CatatKu) &amp; Rilis .apk</h1>
+  </div>
+  <p>Selamat datang di garis finis perjalanan belajarmu dari nol mutlak! Kini saatnya menggabungkan seluruh kemampuan Widget, Layout, <code>ListView</code>, <code>StatefulWidget</code>, <code>Form</code>, serta Navigasi ke dalam proyek akhir nyata aplikasi catatan belajar bernama <b>CatatKu</b> sekaligus membungkusnya menjadi file <code>.apk</code> siap pasang.</p>
+
+<h2 id="sec-16-1" data-toc="sec-16-1">16.1 Merancang Wireframe, Alur Layar, &amp; Struktur Folder Proyek</h2>
+
+<p class="def-alinea">Sebelum langsung mengetik seratus baris kode ke satu file tunggal, kebiasaan sehat seorang rekayasawan perangkat lunak adalah memisahkan file sesuai tugasnya seperti memisahkan dapur, ruang tamu, dan kamar tidur di denah rumah—misalnya file khusus kerangka data di <code>models/</code> serta layar utama dan layar tambah catatan di dalam <code>screens/</code>.</p>
+
+<div class="figure-block">
+  <img class="orig-img" src="../assets/original/clean_architecture_diagram.png" alt="Gambar: Gambaran konsep pemisahan tanggung jawab kode rapi ala standar industri (UI, Logika, dan Data terpisah)." style="max-height:52mm">
+  <div class="figure-caption">Gambar: Gambaran konsep pemisahan tanggung jawab kode rapi ala standar industri (UI, Logika, dan Data terpisah).</div>
+</div>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal &amp; Struktur Folder Rapi Proyek Akhir catat_ku/</div>
+  <pre class="term-block">flutter create catat_ku
+cd catat_ku
+
+catat_ku/
+├── lib/
+│   ├── main.dart                  &lt;-- Pintu masuk &amp; MaterialApp tema biru
+│   ├── models/catatan.dart        &lt;-- Cetak biru class Catatan
+│   └── screens/
+│       ├── beranda_screen.dart    &lt;-- Layar daftar catatan + tombol + Tambah
+│       └── tambah_screen.dart     &lt;-- Layar form tervalidasi tambah catatan
+└── pubspec.yaml</pre>
+  
+</div>
+
+<h2 id="sec-16-2" data-toc="sec-16-2">16.2 Membuat Model Data &amp; Halaman Utama CatatKuApp</h2>
+
+<p class="def-alinea">Mari mulai membangun cetakan data <code>Catatan</code> berisi judul materi beserta keterangannya di <code>models/catatan.dart</code>, kemudian kita rakit layar utamanya lengkap kotak ringkasan jumlah catatan di atas, daftar kartu materi memakai <code>ListView.builder</code>, dan tombol melayang <code>FloatingActionButton.extended</code> di pojok bawah.</p>
+
+<div class="code-wrap allow-break">
+  <div class="code-caption">Dart: File lib/models/catatan.dart dan bagian utama beranda_screen.dart</div>
+  <pre class="code-block"><span class="syn-com">// 1. File: lib/models/catatan.dart</span>
+<span class="syn-kw">class</span> <span class="syn-cls">Catatan</span> {
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> judul;
+  <span class="syn-kw">final</span> <span class="syn-cls">String</span> materiBab;
+  <span class="syn-kw">const</span> <span class="syn-cls">Catatan</span>({<span class="syn-kw">required</span> <span class="syn-kw">this</span>.judul, <span class="syn-kw">required</span> <span class="syn-kw">this</span>.materiBab});
+}
+
+<span class="syn-com">// 2. Potongan build() di lib/screens/beranda_screen.dart</span>
+<span class="syn-cls">Scaffold</span>(
+  <span class="syn-var">appBar</span>: <span class="syn-cls">AppBar</span>(
+    <span class="syn-var">backgroundColor</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>),
+    <span class="syn-var">foregroundColor</span>: <span class="syn-cls">Colors</span>.white,
+    <span class="syn-var">title</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;CatatKu — Belajar Flutter&#x27;</span>),
+  ),
+  <span class="syn-var">body</span>: <span class="syn-cls">Padding</span>(
+    <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.all(<span class="syn-num">14</span>),
+    <span class="syn-var">child</span>: <span class="syn-cls">Column</span>(
+      <span class="syn-var">crossAxisAlignment</span>: <span class="syn-cls">CrossAxisAlignment</span>.start,
+      <span class="syn-var">children</span>: [
+        <span class="syn-cls">Container</span>(
+          <span class="syn-var">padding</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.symmetric(<span class="syn-var">horizontal</span>: <span class="syn-num">12</span>, <span class="syn-var">vertical</span>: <span class="syn-num">8</span>),
+          <span class="syn-var">decoration</span>: <span class="syn-cls">BoxDecoration</span>(
+            <span class="syn-var">color</span>: <span class="syn-kw">const</span> <span class="syn-cls">Color</span>(<span class="syn-num">0xFFE0F2FE</span>),
+            <span class="syn-var">borderRadius</span>: <span class="syn-cls">BorderRadius</span>.circular(<span class="syn-num">10</span>),
+          ),
+          <span class="syn-var">child</span>: <span class="syn-cls">Row</span>(
+            <span class="syn-var">children</span>: [
+              <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.menu_book, <span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+              <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">width</span>: <span class="syn-num">8</span>),
+              <span class="syn-cls">Text</span>(
+                <span class="syn-str">&#x27;${_daftarCatatan.length} Catatan Belajar Tersimpan&#x27;</span>,
+                <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.bold),
+              ),
+            ],
+          ),
+        ),
+        <span class="syn-kw">const</span> <span class="syn-cls">SizedBox</span>(<span class="syn-var">height</span>: <span class="syn-num">10</span>),
+        <span class="syn-cls">Expanded</span>(
+          <span class="syn-var">child</span>: <span class="syn-cls">ListView</span>.builder(
+            <span class="syn-var">itemCount</span>: _daftarCatatan.length,
+            <span class="syn-var">itemBuilder</span>: (_, i) =&gt; <span class="syn-cls">Card</span>(
+              <span class="syn-var">margin</span>: <span class="syn-kw">const</span> <span class="syn-cls">EdgeInsets</span>.only(<span class="syn-var">bottom</span>: <span class="syn-num">8</span>),
+              <span class="syn-var">child</span>: <span class="syn-cls">ListTile</span>(
+                <span class="syn-var">leading</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.note_alt, <span class="syn-var">color</span>: <span class="syn-cls">Color</span>(<span class="syn-num">0xFF02569B</span>)),
+                <span class="syn-var">title</span>: <span class="syn-cls">Text</span>(_daftarCatatan[i].judul, <span class="syn-var">style</span>: <span class="syn-kw">const</span> <span class="syn-cls">TextStyle</span>(<span class="syn-var">fontWeight</span>: <span class="syn-cls">FontWeight</span>.w600)),
+                <span class="syn-var">subtitle</span>: <span class="syn-cls">Text</span>(_daftarCatatan[i].materiBab),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  ),
+  <span class="syn-var">floatingActionButton</span>: <span class="syn-cls">FloatingActionButton</span>.extended(
+    <span class="syn-var">onPressed</span>: _bukaLayarTambah,
+    <span class="syn-var">icon</span>: <span class="syn-kw">const</span> <span class="syn-cls">Icon</span>(<span class="syn-cls">Icons</span>.add),
+    <span class="syn-var">label</span>: <span class="syn-kw">const</span> <span class="syn-cls">Text</span>(<span class="syn-str">&#x27;Tambah&#x27;</span>),
+  ),
+)</pre>
+  
+</div>
+
+<h2 id="sec-16-3" data-toc="sec-16-3">16.3 Menambah Layar Form Catatan &amp; Pengujian Lengkap</h2>
+
+<p class="def-alinea">Begitu pengguna menekan tombol <code>+ Tambah</code> di beranda, kita mendorong layar kedua <code>TambahScreen</code> lewat <code>await Navigator.push(...)</code>; setelah pengguna mengisi form ber-<code>GlobalKey</code> valid dan menekan simpan, layar kedua memanggil <code>Navigator.pop(context, catatanBaru)</code> untuk menitipkan objek baru pulang ke beranda lalu langsung muncul di layar via <code>setState()</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Dart: Menangani kembalian data catatan baru di _bukaLayarTambah()</div>
+  <pre class="code-block"><span class="syn-cls">Future</span>&lt;<span class="syn-kw">void</span>&gt; _bukaLayarTambah() <span class="syn-kw">async</span> {
+  <span class="syn-kw">final</span> hasil = <span class="syn-kw">await</span> <span class="syn-cls">Navigator</span>.push&lt;<span class="syn-cls">Catatan</span>&gt;(
+    context,
+    <span class="syn-cls">MaterialPageRoute</span>(<span class="syn-var">builder</span>: (_) =&gt; <span class="syn-kw">const</span> <span class="syn-cls">TambahScreen</span>()),
+  );
+  <span class="syn-kw">if</span> (hasil != <span class="syn-kw">null</span>) {
+    setState(() {
+      _daftarCatatan.add(hasil);
+    });
+  }
+}</pre>
+  
+</div>
+
+<div class="figure-block">
+  <img class="ss-img" src="../assets/screenshots/ss_16_proyek_akhir.png" alt="Screenshot: Tampilan akhir aplikasi CatatKu yang dirender langsung dari kode Flutter 3.50.1 di atas.">
+  <div class="figure-caption">Screenshot: Tampilan akhir aplikasi CatatKu yang dirender langsung dari kode Flutter 3.50.1 di atas.</div>
+</div>
+
+<h2 id="sec-16-4" data-toc="sec-16-4">16.4 Mengompilasi File Installer .apk untuk Ponsel Android Asli</h2>
+
+<p class="def-alinea">Sampai tahap ini kamu sudah menjalankan karya nyata selama tahap uji coba, dan sekarang waktunya menyulap proyekmu menjadi file installer aplikasi Android mandiri berekstensi <code>.apk</code> yang dapat dikirim lewat WhatsApp atau dipasang di ponsel teman tanpa laptop.</p>
+
+<div class="code-wrap">
+  <div class="code-caption">Terminal: Membangun APK ringan siap distribusi per arsitektur prosesor</div>
+  <pre class="term-block"># Memecah file APK khusus arsitektur HP (arm64 modern jadi ~15-18 MB ringan!)
+flutter build apk --split-per-abi</pre>
+  <div class="output-note"><b>Catatan:</b> Setelah build sukses, ambil file <code>build/app/outputs/flutter-apk/app-arm64-v8a-release.apk</code> untuk langsung dipasang di mayoritas smartphone Android modern! Bila kelak ingin mengunggah ke Google Play Store, jalankan <code>flutter build appbundle</code>.</div>
+</div>
+
+<h3 class="summary-heading" id="ringkasan-16" data-toc="ringkasan-16">Ringkasan Bab 16</h3>
+<ol>
+<li>Pisahkan kode model data (<code>models/</code>) dan layar halaman (<code>screens/</code>) agar proyek berkembang mudah dirawat.</li>
+<li>Kombinasi <code>StatefulWidget</code> + <code>ListView.builder</code> + <code>Form</code> + <code>Navigator.push/pop</code> sudah sanggup melahirkan aplikasi catatan utuh yang bermanfaat.</li>
+<li>Perintah <code>flutter build apk --split-per-abi</code> menghasilkan berkas <code>.apk</code> berukuran hemat untuk langsung dibagikan ke ponsel Android.</li>
+</ol>
+
+<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="latihan-16" data-toc="latihan-16">Latihan &amp; Mini Project</h3>
+<ol>
+<li>Mengapa memakai perintah <code>flutter build apk --split-per-abi</code> membuat ukuran berkas <code>.apk</code> menjadi jauh lebih ramping?</li>
+<li>Di folder mana hasil berkas <code>app-arm64-v8a-release.apk</code> disimpan setelah perintah build selesai?</li>
+</ol>
+<div class="callout callout-tip"><div class="callout-title">Mini Project / Tantangan Bab 16</div><p>Lengkapi proyek <b>CatatKu</b> milikmu dengan tombol hapus catatan (<code>Dismissible</code> atau ikon hapus) dan penyimpanan permanen <code>SharedPreferences</code> supaya catatanmu tidak hilang walau aplikasi ditutup penuh, lalu build menjadi file <code>.apk</code> pertamamu!</p></div>
+</div>
+
+</section>
+
+
+<div class="page-break" id="penutup">
+  <h1 class="section-heading-center">KATA PENUTUP PENULIS</h1>
+  <h2>Langkah Selanjutnya Menuju Mobile Developer Andal</h2>
+  <p>Selamat telah menuntaskan seluruh 16 bab perjalanan dari nol mutlak—bahkan bila kamu membuka halaman pertama dengan belum pernah menyentuh sebaris pun kode pemrograman—hingga kini mampu membangun dan mengemas aplikasi Android nyatamu sendiri dalam format <code>.apk</code>.</p>
+  <p>Ingatlah bahwa keahlian rekayasa aplikasi ponsel bertumbuh bukan dari menghafal ribuan nama properti widget di luar kepala, melainkan dari keberanian mengetik kode sendiri, menenangkan diri saat melihat pesan error merah di terminal, serta rutin melatih logika pemecahan masalah langkah demi langkah.</p>
+  <p>Dari pondasi kuat ini, langkah berikutnya yang sangat menarik menantimu: mengeksplorasi penyimpanan database lokal terstruktur <i>SQLite/Hive</i>, otentikasi pengguna modern, manajemen state skala besar (<i>Provider / Riverpod / BLoC</i>), hingga memublikasikan karya orisinal pertamamu ke Google Play Store.</p>
+  <p><b>Teruslah berkarya, dan wujudkan ide-ide digital terbaikmu bersama keluarga besar PERMATA!</b></p>
+</div>
+
+
+<div class="page-break" id="lampiran-a">
+  <h1 class="section-heading-center">LAMPIRAN</h1>
+  <h2>Lampiran A: Referensi Cepat Widget Inti Flutter</h2>
+
+<table class="book-table">
+  <thead><tr><th style="width:20%">Kelompok</th><th style="width:42%">Widget Kunci</th><th style="width:38%">Kegunaan Singkat (Bab)</th></tr></thead>
+  <tbody><tr><td><b>Kerangka Utama</b></td><td><code>MaterialApp</code>, <code>Scaffold</code>, <code>AppBar</code>, <code>FloatingActionButton</code>, <code>SafeArea</code></td><td>Atap aplikasi tema Material 3 dan rangka satu layar standar (Bab 5, 6).</td></tr><tr><td><b>Tata Letak</b></td><td><code>Container</code>, <code>Padding</code>, <code>SizedBox</code>, <code>Center</code>, <code>Row</code>, <code>Column</code>, <code>Expanded</code>, <code>Stack</code>, <code>Positioned</code></td><td>Mengatur kotak, ruang jarak, jajaran sejajar, sisa ruang, dan tumpukan lapisan (Bab 7).</td></tr><tr><td><b>Konten &amp; Aksi</b></td><td><code>Text</code>, <code>Icon</code>, <code>Image.asset</code>, <code>CircleAvatar</code>, <code>ElevatedButton</code>, <code>OutlinedButton</code>, <code>TextButton</code></td><td>Teks bergaya, ikon vektor, foto lokal, serta tiga tingkat penekanan tombol (Bab 8).</td></tr><tr><td><b>Daftar &amp; Kartu</b></td><td><code>ListView.builder</code>, <code>ListView.separated</code>, <code>GridView.builder</code>, <code>Card</code>, <code>ListTile</code>, <code>Divider</code></td><td>Menampilkan puluhan hingga ribuan baris/kotak hemat RAM (Bab 9).</td></tr><tr><td><b>State &amp; Form</b></td><td><code>StatefulWidget</code>, <code>setState()</code>, <code>Form</code>, <code>TextFormField</code>, <code>TextEditingController</code>, <code>Switch</code>, <code>Checkbox</code></td><td>Mengubah UI saat data berubah dan memvalidasi masukan pengguna (Bab 12, 13).</td></tr><tr><td><b>Navigasi &amp; Data</b></td><td><code>Navigator.push/pop</code>, <code>FutureBuilder</code>, <code>AnimatedContainer</code>, <code>MediaQuery</code>, <code>LayoutBuilder</code></td><td>Pindah layar, muat JSON internet, animasi mudah, dan tampilan responsif (Bab 11, 14, 15).</td></tr></tbody>
+</table>
+
+<h2 id="lampiran-b">Lampiran B: Pemecahan Masalah &amp; Error Umum Pemula</h2>
+<table class="book-table">
+  <thead><tr><th style="width:28%">Gejala / Error di Layar atau Terminal</th><th style="width:32%">Penyebab Umum</th><th style="width:40%">Langkah Cepat Perbaikan</th></tr></thead>
+  <tbody><tr><td><b>Garis kuning-hitam (RenderFlex overflowed)</b></td><td>Isi <code>Row</code>/<code>Column</code> melebihi ukuran layar.</td><td>Bungkus anak <code>Row</code> dengan <code>Expanded</code> atau <code>Column</code> dengan <code>SingleChildScrollView</code>.</td></tr><tr><td><b>flutter command not found</b></td><td>Folder <code>flutter/bin</code> belum masuk Environment Variable PATH.</td><td>Tambahkan ke <i>PATH</i> Windows atau <code>~/.bashrc</code> Linux lalu buka ulang terminal (Bab 3).</td></tr><tr><td><b>Unable to load asset</b></td><td>Indentasi <code>pubspec.yaml</code> salah spasi atau salah tulis nama folder/file.</td><td>Pastikan tepat 2 spasi sebelum <code>assets:</code> dan 4 spasi sebelum <code>- assets/...</code> lalu <b>Hot Restart (R)</b>.</td></tr><tr><td><b>Android license status unknown</b></td><td>Persetujuan lisensi Android SDK belum dikonfirmasi.</td><td>Jalankan <code>flutter doctor --android-licenses</code> lalu tekan <code>y</code> berulang kali.</td></tr><tr><td><b>Layar tidak berubah saat variabel ditambah</b></td><td>Mengubah variabel di luar fungsi <code>setState()</code>.</td><td>Bungkus kode pengubah nilai di dalam <code>setState(() { ... });</code> (Bab 12).</td></tr></tbody>
+</table>
+
+<h2 id="lampiran-c">Lampiran C: Cheat Sheet Terminal &amp; Shortcut VS Code</h2>
+<table class="book-table">
+  <thead><tr><th style="width:28%">Perintah / Pintasan</th><th style="width:40%">Fungsi Utama</th><th style="width:32%">Kapan Dipakai</th></tr></thead>
+  <tbody><tr><td><code>flutter doctor -v</code></td><td>Cek lengkap kesiapan SDK, Android, &amp; editor</td><td>Setelah instalasi atau saat error lingkungan</td></tr><tr><td><code>flutter create nama_apk</code></td><td>Membuat folder proyek aplikasi Flutter baru</td><td>Memulai proyek aplikasi baru</td></tr><tr><td><code>flutter pub add nama_paket</code></td><td>Memasang paket pustaka resmi dari <code>pub.dev</code></td><td>Butuh fitur HTTP, penyimpanan lokal, ikon, dll.</td></tr><tr><td><code>r</code> / <code>R</code> / <code>p</code> (saat <code>flutter run</code>)</td><td>Hot Reload / Hot Restart / Debug Paint UI</td><td>Saat memoles antarmuka di layar HP/emulator</td></tr><tr><td><code>stless</code> / <code>stful</code> + Enter</td><td>Snippet kilat kerangka Widget di VS Code</td><td>Setiap membuat komponen Widget baru</td></tr><tr><td><code>Ctrl + .</code> (Quick Fix VS Code)</td><td>Bungkus widget dengan Padding, Center, Column, Expanded</td><td>Setiap saat menata ulang pohon Widget</td></tr></tbody>
+</table>
+
+</div>
+
+
+<div class="page-break" id="glosarium">
+  <h1 class="section-heading-center">GLOSARIUM A–Z &amp; INDEKS</h1>
+  <p>Daftar istilah inti pemrograman Dart dan Flutter bagi pemula, dikelompokkan berdasarkan abjad huruf awal:</p>
+
+<div class="glossary-group">
+  <div class="glossary-letter">A</div>
+  <div class="glossary-entry"><b>APK (Android Package):</b> Berkas installer aplikasi Android siap pasang hasil kompilasi perintah <code>flutter build apk</code>.</div>
+  <div class="glossary-entry"><b>AppBar:</b> Bilah judul di bagian paling atas halaman <code>Scaffold</code> yang biasa memuat nama halaman dan tombol kembali.</div>
+  <div class="glossary-entry"><b>Async & Await:</b> Kata kunci Dart agar fungsi menunggu proses berwaktu (seperti mengambil data internet) tanpa membekukan layar HP.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">B</div>
+  <div class="glossary-entry"><b>BuildContext:</b> Alamat referensi lokasi suatu Widget di dalam pohon hirarki agar dapat mengakses tema atau navigator.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">C</div>
+  <div class="glossary-entry"><b>Class & Object:</b> Cetakan rancangan program (<i>class</i>) dan benda nyata hasil cetakannya (<i>object</i>); seluruh Widget berbentuk class.</div>
+  <div class="glossary-entry"><b>Column & Row:</b> Widget pengatur tata letak satu dimensi; <code>Row</code> menjajar ke samping (horizontal), <code>Column</code> menyusun ke bawah (vertikal).</div>
+  <div class="glossary-entry"><b>Compile:</b> Proses menerjemahkan kode ketikan manusia menjadi bahasa mesin cepat siap jalan di HP.</div>
+  <div class="glossary-entry"><b>Container:</b> Kotak pembungkus serbaguna untuk mengatur warna latar, sudut lengkung, border, padding dalam, dan margin luar.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">D</div>
+  <div class="glossary-entry"><b>Dart:</b> Bahasa pemrograman resmi buatan Google yang dipakai untuk menulis seluruh logika dan tampilan Flutter.</div>
+  <div class="glossary-entry"><b>Dispose:</b> Siklus akhir sebelum halaman ditutup untuk membersihkan controller agar memori tidak bocor.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">E</div>
+  <div class="glossary-entry"><b>Emulator:</b> Perangkat Android tiruan berbasis perangkat lunak di layar komputer untuk menguji aplikasi.</div>
+  <div class="glossary-entry"><b>Expanded:</b> Pembungkus anak di dalam <code>Row</code> atau <code>Column</code> agar menyita sisa ruang tersedia secara adil dan mencegah overflow.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">F</div>
+  <div class="glossary-entry"><b>FutureBuilder:</b> Widget pintar yang memantau proses asinkron <code>Future</code> dan otomatis mengganti tampilan antara loading, error, dan data siap.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">H</div>
+  <div class="glossary-entry"><b>Hot Reload & Hot Restart:</b> <code>Hot Reload (r)</code> menyegarkan kode UI kurang dari 1 detik sambil mempertahankan data aktif; <code>Hot Restart (R)</code> mereset dari awal.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">J</div>
+  <div class="glossary-entry"><b>JSON (JavaScript Object Notation):</b> Format teks ringkas berpasangan kunci-nilai untuk bertukar data antara aplikasi HP dengan server internet.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">L</div>
+  <div class="glossary-entry"><b>List & Map:</b> <code>List</code> menyimpan deretan data berurutan indeks mulai 0, sedangkan <code>Map</code> menyimpan data berpasangan kata kunci dan isi.</div>
+  <div class="glossary-entry"><b>ListView.builder:</b> Daftar gulir efisien yang hanya merender item yang tampak di layar demi menghemat RAM.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">M</div>
+  <div class="glossary-entry"><b>Material 3 & ThemeData:</b> Sistem bahasa desain resmi Google untuk menyeragamkan warna, bentuk tombol, serta mode terang/gelap seluruh aplikasi.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">N</div>
+  <div class="glossary-entry"><b>Navigator (Push & Pop):</b> Mekanisme tumpukan layar; <code>push()</code> menumpuk layar tujuan baru, <code>pop()</code> menutupnya kembali ke layar sebelumnya.</div>
+  <div class="glossary-entry"><b>Null Safety (? & ??):</b> Perlindungan bahasa Dart yang melarang variabel bernilai kosong tak disengaja guna mencegah crash mendadak.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">P</div>
+  <div class="glossary-entry"><b>Pub.dev & Pubspec.yaml:</b> <code>pub.dev</code> adalah gudang paket tambahan komunitas; <code>pubspec.yaml</code> adalah berkas pencatat paket & aset gambar proyek.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">R</div>
+  <div class="glossary-entry"><b>RenderFlex Overflow:</b> Peringatan garis belang kuning-hitam ketika isi Widget lebih lebar atau lebih tinggi daripada ruang layar tersedia.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">S</div>
+  <div class="glossary-entry"><b>Scaffold:</b> Kerangka standar satu layar lengkap berisi ruang untuk <code>appBar</code>, <code>body</code>, dan <code>floatingActionButton</code>.</div>
+  <div class="glossary-entry"><b>SharedPreferences:</b> Paket penyimpan data ringan berkonsep kunci-nilai secara permanen di memori internal HP.</div>
+  <div class="glossary-entry"><b>Stack & Positioned:</b> <code>Stack</code> menumpuk beberapa Widget bertumpuk secara 3D, sementara <code>Positioned</code> menaruh elemen pada koordinat pojok tepat.</div>
+  <div class="glossary-entry"><b>StatefulWidget & setState():</b> Widget dinamis yang tampilannya bisa berubah saat berjalan setiap kali <code>setState()</code> dipanggil memperbarui data.</div>
+  <div class="glossary-entry"><b>StatelessWidget:</b> Widget statis ringan yang tampilannya tetap tidak berubah sendiri selama dipakai.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">V</div>
+  <div class="glossary-entry"><b>Variable (Variabel):</b> Kotak simpanan berlabel di memori untuk menampung teks, angka, atau status benar/salah.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">W</div>
+  <div class="glossary-entry"><b>Widget:</b> Komponen balok pembentuk segala elemen tampilan, jarak, dan posisi di dalam aplikasi Flutter.</div>
+</div>
+
+<h2>Indeks Topik Cepat</h2>
+<div class="index-topics">
+      <b>A–C:</b> AnimatedContainer &amp; Hero (Bab 15.1) &bull; APK Split-ABI (Bab 16.4) &bull; Async/Await &amp; API JSON (Bab 2.5, 14.2) &bull; BuildContext &amp; const (Bab 6.4) &bull; Card &amp; ListTile (Bab 9.2) &bull; Class &amp; Objek (Bab 2.5) &bull; ColorScheme M3 (Bab 10.1) &bull; Container &amp; SizedBox (Bab 7.1).<br>
+      <b>D–G:</b> Dart dari Nol (Bab 2) &bull; Dark Mode Otomatis (Bab 10.2) &bull; Debug Paint &amp; Overflow (Bab 7.5, 15.3) &bull; Dispose &amp; InitState (Bab 12.2) &bull; ElevatedButton / OutlinedButton (Bab 8.3) &bull; Emulator &amp; HP Fisik (Bab 4.3–4.4) &bull; Expanded &amp; Spacer (Bab 7.3) &bull; Flutter Doctor (Bab 3.4) &bull; Form &amp; Validator (Bab 13.2) &bull; FutureBuilder (Bab 14.2) &bull; GridView.builder (Bab 9.3).<br>
+      <b>H–P:</b> Hot Reload vs Restart (Bab 5.3) &bull; Image.asset &amp; pubspec.yaml (Bab 5.2, 8.2) &bull; Instalasi Windows/Linux &amp; PATH (Bab 3.2–3.3) &bull; List &amp; Map (Bab 2.4) &bull; ListView.builder (Bab 9.1) &bull; MediaQuery Responsif (Bab 15.2) &bull; Navigator Push/Pop (Bab 11.1–11.2) &bull; Null Safety ? / ?? (Bab 2.5) &bull; Percabangan if/else &amp; Loop for (Bab 2.3) &bull; Proyek Akhir CatatKu (Bab 16) &bull; Pub.dev (Bab 14.1).<br>
+      <b>R–W:</b> Row &amp; Column (Bab 7.2) &bull; Scaffold &amp; MaterialApp (Bab 6.2) &bull; SharedPreferences (Bab 14.3) &bull; Stack &amp; Positioned (Bab 7.4) &bull; StatefulWidget &amp; setState (Bab 12) &bull; StatelessWidget (Bab 6.3) &bull; TextEditingController &amp; TextField (Bab 13.1) &bull; Variabel &amp; Tipe Data (Bab 2.2) &bull; VS Code UI Guides (Bab 4.2) &bull; Widget Tree (Bab 6.1).
+    </div>
+</div>
+
+</body>
+</html>
